@@ -1,6 +1,5 @@
 <meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500\&family=Nunito:wght@400;600;700\&display=swap" rel="stylesheet">
-{FONTS}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --beige:#F1E7D4; --beige-deep:#E9DBC1; --crema:#FBF5EA; --lav:#ECE4F1; --linea:#E4D7BF;
@@ -24,6 +23,11 @@
   .btn-amatista{background:var(--amatista);color:#fff;box-shadow:0 10px 24px rgba(122,78,155,.26)}
   .btn-ghost{background:transparent;border:1.5px solid var(--amatista);color:var(--amatista)}
   .btn-ghost:hover{background:var(--lav)}
+  .btn-sm{padding:10px 18px;font-size:.92rem}
+  .owner-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--lav);border:1px solid #dccbe6;border-radius:14px;padding:12px 12px 12px 18px;margin:22px 0 0}
+  .owner-bar .ob-txt{color:var(--plum);font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:8px}
+  .owner-bar .ob-txt svg{color:var(--amatista);flex:none}
+  .owner-bar .ob-actions{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
   .sello{display:block}
 
   header.bar{position:sticky;top:0;z-index:20;background:#4B244A;border-bottom:1px solid rgba(224,195,133,.28)}
@@ -148,6 +152,13 @@
 
 <main>
   <div class="aq">
+    <div class="owner-bar">
+      <span class="ob-txt"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>Este es tu perfil: así te ven las personas.</span>
+      <div class="ob-actions">
+        <a class="btn btn-amatista btn-sm" href="create-profile.html?login=1">✎ Editar perfil</a>
+        <a class="btn btn-ghost btn-sm" href="perfil-alquimista.html">Ver perfil público</a>
+      </div>
+    </div>
     <div class="cover"></div>
     <div class="prof-head">
       <div class="avatar-lg">VR</div>
