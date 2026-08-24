@@ -50,7 +50,6 @@
           '<a href="noticias.html"' + activo('noticias.html') + '>Blog</a>' +
         '</nav>' +
         '<div class="nright">' +
-          '<span class="nsel pais">' + PAIS + 'CO</span>' +
           '<span class="nsel">ES</span>' +
           '<a class="navatar" href="registro.html" title="Tu perfil">' + USER + '</a>' +
         '</div>' +
