@@ -52,5 +52,12 @@ footer.site a,#site-footer a{color:var(--purple)}
 .nnav a:hover,.nnav a.active{color:#E0C385}
 .nright{margin-left:auto;display:flex;align-items:center;gap:12px}
 .nsel{display:inline-flex;align-items:center;gap:6px;color:#EEDFEB;font-size:.9rem;font-weight:600;border:1px solid rgba(224,195,133,.34);border-radius:999px;padding:7px 13px}
+.nlang{position:relative}
+.nlang-t{cursor:pointer;background:transparent}
+.nlang-menu{position:absolute;top:calc(100% + 10px);right:0;min-width:150px;background:#fff;border:1px solid #E4D7BF;border-radius:12px;box-shadow:0 16px 40px rgba(42,21,43,.22);padding:6px;display:none;z-index:60}
+.nlang.open .nlang-menu{display:block}
+.nlang-menu a{display:block;padding:9px 12px;border-radius:8px;color:#41313F;font-size:.92rem;font-weight:600;cursor:pointer}
+.nlang-menu a:hover{background:#ECE4F1;color:#7A4E9B}
+.nlang-menu a.on{color:#7A4E9B}
 .navatar{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;color:#E0C385;flex:none}
 @media(max-width:760px){.nnav,.nsel.pais{display:none}}

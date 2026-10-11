@@ -50,11 +50,40 @@
           '<a href="noticias.html"' + activo('noticias.html') + '>Blog</a>' +
         '</nav>' +
         '<div class="nright">' +
-          '<span class="nsel">ES</span>' +
+          '<div class="nlang">' +
+            '<button type="button" class="nsel nlang-t" aria-haspopup="true"><span id="nlangLabel">ES</span>' +
+              '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></button>' +
+            '<div class="nlang-menu">' +
+              '<a data-l="es">Español</a><a data-l="en">English</a><a data-l="nl">Nederlands</a>' +
+            '</div>' +
+          '</div>' +
           '<a class="navatar" href="registro.html" title="Tu perfil">' + USER + '</a>' +
         '</div>' +
       '</div>';
     document.body.insertBefore(bar, document.body.firstChild);
+    wireLang(bar);
+  }
+
+  function wireLang(bar) {
+    var cur = (window.I18N && window.I18N.lang) ? window.I18N.lang : 'es';
+    var lbl = bar.querySelector('#nlangLabel');
+    if (lbl) lbl.textContent = cur.toUpperCase();
+    var box = bar.querySelector('.nlang');
+    var trig = bar.querySelector('.nlang-t');
+    if (trig) trig.addEventListener('click', function (e) {
+      e.stopPropagation();
+      box.classList.toggle('open');
+    });
+    bar.querySelectorAll('.nlang-menu a').forEach(function (a) {
+      if (a.getAttribute('data-l') === cur) a.classList.add('on');
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var l = a.getAttribute('data-l');
+        if (window.I18N && window.I18N.set) window.I18N.set(l);   // guarda en alq_lang y recarga
+        else { try { localStorage.setItem('alq_lang', l); } catch (er) {} location.reload(); }
+      });
+    });
+    document.addEventListener('click', function () { if (box) box.classList.remove('open'); });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
