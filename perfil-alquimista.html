@@ -84,6 +84,11 @@
   .testi{border-left:3px solid var(--oro);padding:4px 0 4px 16px;margin-bottom:18px}
   .testi p{font-family:var(--serif);font-style:italic;font-size:1.08rem;color:var(--tinta)}
   .testi cite{display:block;font-style:normal;color:var(--muted);font-size:.9rem;margin-top:6px;font-weight:600}
+  .testi-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .stars{color:var(--oro);font-size:.95rem;letter-spacing:2px}
+  .testi-badge{display:inline-flex;align-items:center;gap:5px;color:var(--esmeralda);font-size:.78rem;font-weight:700;background:#eaf7ef;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .testi-badge svg{flex:none}
+  .testi-meta{display:block;color:var(--muted);font-size:.84rem;margin-top:6px}
 
   aside .panel{background:var(--crema);border:1px solid var(--linea);border-radius:18px;padding:22px;margin-bottom:20px}
   aside .panel.verif-panel{background:#fff;border-color:#cdeede}
@@ -98,6 +103,13 @@
   .reto .eyebrow{color:var(--amatista)}
   .reto b{display:block;font-family:var(--serif);font-size:1.25rem;color:var(--plum);margin:6px 0 4px}
   .reto p{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+
+  .cal-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--linea);font-size:.9rem}
+  .cal-row:first-of-type{border-top:none}
+  .cal-day{color:var(--tinta);font-weight:700}
+  .cal-day span{display:block;color:var(--muted);font-weight:400;font-size:.8rem;margin-top:1px}
+  .cal-time{color:var(--oro-osc);font-weight:700;font-family:var(--serif);white-space:nowrap}
+  .cal-note{color:var(--muted);font-size:.82rem;margin-top:12px}
 
   @media (max-width:820px){
     nav.main,.selector.pais{display:none}
@@ -251,12 +263,22 @@
         <div class="block">
           <h2>Testimonios</h2>
           <div class="testi">
+            <div class="testi-top">
+              <span class="stars">★★★★★</span>
+              <span class="testi-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Reserva verificada</span>
+            </div>
             <p>"Salí de la sesión como si hubiera dormido tres días. Valentina sostiene un espacio segurísimo."</p>
             <cite>— María P., Medellín</cite>
+            <span class="testi-meta">Reservó: Sesión individual de sonido · hace 3 semanas</span>
           </div>
           <div class="testi">
+            <div class="testi-top">
+              <span class="stars">★★★★★</span>
+              <span class="testi-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Reserva verificada</span>
+            </div>
             <p>"El breathwork me destrabó algo que llevaba años cargando. Sin juicios, con muchísima calidez."</p>
             <cite>— Andrés G., Utrecht</cite>
+            <span class="testi-meta">Reservó: Breathwork 1:1 · hace 2 meses</span>
           </div>
         </div>
       </div>
@@ -268,6 +290,15 @@
           <div class="vrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>3 certificados confirmados</div>
           <div class="vrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Curada por el equipo de Alquimia</div>
           <p style="color:var(--muted);font-size:.82rem;margin-top:8px">Sin cifras infladas: mostramos solo lo real.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Próxima disponibilidad</h3>
+          <div class="cal-row"><div class="cal-day">Lun 14 oct<span>Online</span></div><div class="cal-time">10:00–13:00</div></div>
+          <div class="cal-row"><div class="cal-day">Mié 16 oct<span>Presencial · Medellín</span></div><div class="cal-time">15:00–18:00</div></div>
+          <div class="cal-row"><div class="cal-day">Vie 18 oct<span>Online</span></div><div class="cal-time">09:00–12:00</div></div>
+          <p class="cal-note">Elige un horario y coordina los detalles por mensaje.</p>
+          <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:10px">Coordinar por mensaje</button>
         </div>
 
         <div class="panel">
