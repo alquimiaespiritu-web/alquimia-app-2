@@ -363,7 +363,12 @@
     (async () => {
       try {
         const u = await A.authUser();
-        if (u && ADMIN_EMAILS.indexOf(String(u.email || "").toLowerCase()) >= 0) {
+        const isAdmin = !!(u && ADMIN_EMAILS.indexOf(String(u.email || "").toLowerCase()) >= 0);
+        // Marca ligera para que la barra nueva (reskin-nuevo.js) y el home (index.html)
+        // sepan abrir la "puerta" del logo sin cargar Supabase. El acceso REAL lo sigue
+        // protegiendo el candado de admin.html (Supabase), no esta marca.
+        try { if (isAdmin) localStorage.setItem("alq_admin", "1"); else localStorage.removeItem("alq_admin"); } catch (e) {}
+        if (isAdmin) {
           const bl = document.getElementById("brandLogo");
           if (bl) { bl.setAttribute("href", "admin.html"); bl.setAttribute("title", "Panel de administración"); bl.classList.add("brand-admin"); }
         }

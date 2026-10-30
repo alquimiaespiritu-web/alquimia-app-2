@@ -62,6 +62,33 @@
       '</div>';
     document.body.insertBefore(bar, document.body.firstChild);
     wireLang(bar);
+    wireAdminLogo(bar);
+  }
+
+  // El logo de la barra lleva al PANEL de administración cuando la sesión es la
+  // de la dueña (Alquimia). Para todo el mundo, el logo sigue yendo al inicio.
+  // Esto solo abre la puerta visible; el acceso real lo protege admin.html (Supabase).
+  var ADMIN_EMAILS = ['alquimiaespiritu@gmail.com']; // debe coincidir con ADMIN_EMAILS en app.js
+  function wireAdminLogo(bar) {
+    var brand = bar.querySelector('.nbrand');
+    if (!brand) return;
+    function abrirPuerta() {
+      brand.setAttribute('href', 'admin.html');
+      brand.setAttribute('title', 'Panel de administración');
+    }
+    // 1) Marca ligera (instantánea) por si app.js ya reconoció a la admin antes.
+    try { if (localStorage.getItem('alq_admin') === '1') abrirPuerta(); } catch (e) {}
+    // 2) Confirmación real contra la sesión de Supabase.
+    try {
+      var A = window.ALQ;
+      if (A && A.authUser) {
+        Promise.resolve(A.authUser()).then(function (u) {
+          var ok = !!(u && ADMIN_EMAILS.indexOf(String(u.email || '').toLowerCase()) >= 0);
+          if (ok) { abrirPuerta(); try { localStorage.setItem('alq_admin', '1'); } catch (e) {} }
+          else { try { localStorage.removeItem('alq_admin'); } catch (e) {} }
+        }).catch(function () {});
+      }
+    } catch (e) {}
   }
 
   function wireLang(bar) {

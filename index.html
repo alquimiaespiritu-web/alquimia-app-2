@@ -408,6 +408,15 @@
 </footer>
 
 <script>
+  // Puerta del logo al panel: si app.js ya reconoció a la admin (deja una marca ligera),
+  // el logo del home abre el panel de administración. Para el resto, el logo se queda igual.
+  // El acceso real lo protege admin.html con Supabase, no esta marca.
+  try {
+    if (localStorage.getItem('alq_admin') === '1') {
+      var _brand = document.querySelector('.brand');
+      if (_brand) { _brand.setAttribute('href', 'admin.html'); _brand.setAttribute('title', 'Panel de administración'); }
+    }
+  } catch (e) {}
   var DICT = {
     es:{
       "nav.alquimistas":"Alquimistas","nav.experiencias":"Experiencias","nav.blog":"Blog","nav.comunidad":"Comunidad",
