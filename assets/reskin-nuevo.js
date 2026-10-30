@@ -63,6 +63,12 @@
     document.body.insertBefore(bar, document.body.firstChild);
     wireLang(bar);
     wireAdminLogo(bar);
+    // Carga el menú móvil compartido (botón ☰) para esta barra.
+    if (!document.getElementById('mm-js')) {
+      var mm = document.createElement('script');
+      mm.id = 'mm-js'; mm.src = 'assets/menu-movil.js'; mm.defer = true;
+      document.head.appendChild(mm);
+    }
   }
 
   // El logo de la barra lleva al PANEL de administración cuando la sesión es la
