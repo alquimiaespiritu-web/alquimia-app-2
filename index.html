@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alquimia Soy | Productos esotéricos, libros y arte con intención</title>
-<meta name="description" content="Velas rituales, piedras, tarot, libros y arte de creadores de Latinoamérica y Europa. Próximamente en Alquimia Soy.">
+<meta name="description" content="Cuencos tibetanos, instrumentos rituales, piedras y joyería, tarot, libros, arte, hierbas y sahumerios de creadores de Latinoamérica y Europa.">
 <link rel="canonical" href="https://alquimiasoy.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alquimia Soy">
 <meta property="og:title" content="Alquimia Soy | Productos esotéricos, libros y arte con intención">
-<meta property="og:description" content="Velas rituales, piedras, tarot, libros y arte de creadores de Latinoamérica y Europa. Próximamente en Alquimia Soy.">
+<meta property="og:description" content="Cuencos tibetanos, instrumentos rituales, piedras y joyería, tarot, libros, arte, hierbas y sahumerios de creadores de Latinoamérica y Europa.">
 <meta property="og:url" content="https://alquimiasoy.com/">
 <meta property="og:image" content="https://alquimiasoy.com/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -212,13 +212,22 @@
   }
   @media (max-width:560px){ .grid-alq{grid-template-columns:1fr} .foot-bottom{flex-direction:column} }
   /* Categorías de la tienda: las cinco dimensiones del sello */
-  .cats{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:10px}
-  .cat{flex:1 1 190px;max-width:260px;background:var(--crema);border:1px solid var(--linea);border-radius:20px;padding:26px 20px;text-align:center}
+  .cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:10px}
+  .cat{display:flex;flex-direction:column;align-items:center;background:var(--crema);border:1px solid var(--linea);border-radius:20px;padding:30px 22px 24px;text-align:center;color:inherit}
+  .cat .pil{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:7px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--oro-osc)}
+  .cat .pil svg{color:currentColor}
+  @media (max-width:900px){.cats{grid-template-columns:repeat(2,1fr)}}
+  /* Intenciones del hero (llevan al Primer Paso) */
+  .intenciones{display:flex;flex-wrap:wrap;gap:9px}
+  .int{border:1px solid var(--linea);border-radius:999px;padding:8px 15px;font-weight:600;font-size:.93rem;color:var(--plum);transition:border-color .2s ease,color .2s ease,box-shadow .2s ease}
+  .int:hover{border-color:var(--oro);color:var(--oro-osc);box-shadow:0 0 18px rgba(198,161,91,.25)}
+  .btn-ghost-oro{background:transparent;border:1.5px solid var(--oro);color:var(--oro-osc)}
   .cat svg{color:var(--oro-osc)}
   .cat h3{font-size:1.25rem;margin:12px 0 6px}
   .cat .fr{font-family:var(--serif);font-style:italic;color:var(--amatista);font-size:1rem;line-height:1.4}
   .cat .pr{color:var(--muted);font-size:.92rem;line-height:1.55;margin-top:10px}
-  @media (max-width:520px){.cat{flex-basis:100%;max-width:none}}
+  @media (max-width:560px){.cats{grid-template-columns:1fr}}
+  @media (max-width:680px){.intenciones{justify-content:center}}
 </style>
 <link rel="stylesheet" href="assets/magia.css">
 </head>
@@ -256,19 +265,21 @@
     <a class="brand" href="#"><svg class="sello"><use href="#sello"/></svg><b>ALQUIMIA&nbsp;SOY</b></a>
     <nav class="main">
       <div class="dd">
-        <a href="#" class="dd-trig" data-dd><span data-i18n="nav.alquimistas">Alquimistas</span><svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></a>
+        <a href="marketplace.html" class="dd-trig" data-dd><span data-i18n="nav.tienda">Tienda</span><svg class="chev" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></a>
         <div class="dd-menu">
-          <div class="mut" data-i18n="dd.portipo">Por tipo</div>
-          <a href="marketplace.html" data-i18n="tipo.terapeutas">Terapeutas</a>
-          <a href="marketplace.html" data-i18n="tipo.coaches">Coaches</a>
-          <a href="marketplace.html" data-i18n="tipo.marcas">Marcas conscientes</a>
-          <a href="marketplace.html" data-i18n="tipo.proyectos">Proyectos de Planeta</a>
+          <div class="mut" data-i18n="dd.categorias">Categorías</div>
+          <a href="marketplace.html#cuencos" data-i18n="cat.cuencos.h">Cuencos e instrumentos rituales</a>
+          <a href="marketplace.html#piedras" data-i18n="cat.piedras.h">Piedras y joyería</a>
+          <a href="marketplace.html#tarot" data-i18n="cat.tarot.h">Tarot y oráculos</a>
+          <a href="marketplace.html#libros" data-i18n="cat.libros.h">Libros</a>
+          <a href="marketplace.html#arte" data-i18n="cat.arte.h">Arte</a>
+          <a href="marketplace.html#hierbas" data-i18n="cat.hierbas.h">Hierbas y sahumerios</a>
           <div class="dd-sep"></div>
-          <a href="marketplace.html" data-i18n="alq.vertodos">Ver todos los alquimistas</a>
+          <a href="marketplace.html" data-i18n="dd.vertienda">Ver toda la tienda</a>
         </div>
       </div>
-      <a href="experiencias.html" data-i18n="nav.experiencias">Experiencias</a>
-      <a href="comunidad.html" data-i18n="nav.comunidad">Comunidad</a>
+      <a href="primer-paso.html" data-i18n="nav.primerpaso">Primer Paso</a>
+      <a href="registro.html" data-i18n="nav.creadores">Creadores</a>
       <a href="noticias.html" data-i18n="nav.blog">Blog</a>
     </nav>
     <div class="bar-right">
@@ -288,15 +299,22 @@
 <section class="hero">
   <div class="aq hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow">El Primer Paso</span>
-      <h1 data-i18n-html="hero.h1">¿No sabes por dónde empezar?<br><em>Empieza por ti.</em></h1>
-      <p class="lede" data-i18n="hero.lede">Cuéntame cómo te sientes hoy. Una lectura íntima —hecha con cuidado y con alma— te conecta con el alquimista ideal para tu momento.</p>
+      <span class="eyebrow" data-i18n="hero.eyebrow">Tienda esotérica</span>
+      <h1 data-i18n-html="hero.h1">Herramientas para tu ritual,<br><em>elegidas con intención.</em></h1>
+      <p class="lede" data-i18n="hero.lede">Cuencos tibetanos, instrumentos rituales, piedras y joyería, tarot, libros, arte, hierbas y sahumerios de creadores de Latinoamérica y Europa.</p>
       <div class="primer-paso">
-        <label data-i18n="pp.label">Tu primer paso</label>
-        <textarea id="ppHomeText" placeholder="Hoy me siento…" data-i18n-ph="pp.ph"></textarea>
+        <label data-i18n="pp.label">¿Qué intención traes hoy?</label>
+        <div class="intenciones">
+          <a class="int" href="primer-paso.html?intencion=limpieza" data-i18n="int.limpieza">Limpieza</a>
+          <a class="int" href="primer-paso.html?intencion=proteccion" data-i18n="int.proteccion">Protección</a>
+          <a class="int" href="primer-paso.html?intencion=abundancia" data-i18n="int.abundancia">Abundancia</a>
+          <a class="int" href="primer-paso.html?intencion=amor-propio" data-i18n="int.amor">Amor propio</a>
+          <a class="int" href="primer-paso.html?intencion=abrir-caminos" data-i18n="int.caminos">Abrir caminos</a>
+          <a class="int" href="primer-paso.html?intencion=calma" data-i18n="int.calma">Calma</a>
+        </div>
         <div class="pp-row">
-          <span class="pp-note" data-i18n="pp.note">Gratis · privado · sin juicios</span>
-          <a class="btn btn-amatista" id="ppHomeBtn" href="primer-paso.html"><span data-i18n="pp.btn">Iniciar mi lectura</span>
+          <span class="pp-note" data-i18n="pp.note">Elige una y te mostramos qué acompaña tu ritual</span>
+          <a class="btn btn-amatista" href="marketplace.html"><span data-i18n="pp.btn">Explorar la tienda</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -330,7 +348,7 @@
       </svg>
       <div class="pilar-caption">
         <b id="pilarName">Cuerpo</b>
-        <span id="pilarSub">cuidado del cuerpo</span>
+        <span id="pilarSub">conexión con el cuerpo</span>
       </div>
     </div>
   </div>
@@ -339,28 +357,71 @@
 <section>
   <div class="aq">
     <div class="sec-head">
-      <span class="eyebrow" data-i18n="rec.eyebrow">Tu recorrido</span>
-      <h2 data-i18n="rec.title">De cómo te sientes, a cómo quieres estar</h2>
-      <p data-i18n="rec.sub">Tres pasos simples. Sin laberintos, sin diagnósticos fríos.</p>
+      <span class="eyebrow" data-i18n="cats.eyebrow">La tienda</span>
+      <h2 data-i18n="cats.title">Lo que encontrarás</h2>
+      <p data-i18n="cats.sub">Seis caminos para tu práctica. Cada pieza lleva el símbolo del pilar al que acompaña.</p>
+    </div>
+    <div class="cats">
+      <a class="cat" href="marketplace.html#cuencos">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8.5 20.5h7"/><path d="M15.5 3.5l4 4"/><path d="M7 14.5c1.5 1 3.2 1.5 5 1.5"/></svg>
+        <h3 data-i18n="cat.cuencos.h">Cuencos e instrumentos rituales</h3><p class="fr" data-i18n="cat.cuencos.f">Lo que suena y vibra</p><p class="pr" data-i18n="cat.cuencos.p">Cuencos tibetanos, campanas, tambores, sonajeros y diapasones</p>
+        <span class="pil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg><span data-i18n="pilar.alma">Alma</span></span>
+      </a>
+      <a class="cat" href="marketplace.html#piedras">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><polygon points="7,3 17,3 21,9 12,21 3,9"/><line x1="3" y1="9" x2="21" y2="9"/><polyline points="7,3 9.5,9 12,21 14.5,9 17,3"/></svg>
+        <h3 data-i18n="cat.piedras.h">Piedras y joyería</h3><p class="fr" data-i18n="cat.piedras.f">Lo que llevas contigo</p><p class="pr" data-i18n="cat.piedras.p">Cuarzos, minerales, pulseras, collares y péndulos</p>
+        <span class="pil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/></svg><span data-i18n="pilar.cuerpo">Cuerpo</span></span>
+      </a>
+      <a class="cat" href="marketplace.html#tarot">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="10" height="15" rx="1.5" transform="rotate(-10 8.5 12.5)"/><rect x="10" y="3.5" width="10" height="15" rx="1.5"/><path d="M15 8l1 2.2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/></svg>
+        <h3 data-i18n="cat.tarot.h">Tarot y oráculos</h3><p class="fr" data-i18n="cat.tarot.f">Lo que te ayuda a mirar adentro</p><p class="pr" data-i18n="cat.tarot.p">Barajas de tarot, oráculos, runas y paños de lectura</p>
+        <span class="pil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12,3 21,20 3,20"/><line x1="8.8" y1="9" x2="15.2" y2="9"/></svg><span data-i18n="pilar.mente">Mente</span></span>
+      </a>
+      <a class="cat" href="marketplace.html#libros">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5c3.2-1.2 6.6-.9 9.5 1 2.9-1.9 6.3-2.2 9.5-1v13.5c-3.2-1.2-6.6-.9-9.5 1-2.9-1.9-6.3-2.2-9.5-1z"/><line x1="12" y1="6.5" x2="12" y2="20"/></svg>
+        <h3 data-i18n="cat.libros.h">Libros</h3><p class="fr" data-i18n="cat.libros.f">Lo que aclara</p><p class="pr" data-i18n="cat.libros.p">Tarot, astrología, rituales, plantas y crecimiento personal</p>
+        <span class="pil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="12,3 21,20 3,20"/><line x1="8.8" y1="9" x2="15.2" y2="9"/></svg><span data-i18n="pilar.mente">Mente</span></span>
+      </a>
+      <a class="cat" href="marketplace.html#arte">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.6"/></svg>
+        <h3 data-i18n="cat.arte.h">Arte</h3><p class="fr" data-i18n="cat.arte.f">Lo que nos une</p><p class="pr" data-i18n="cat.arte.p">Pinturas, ilustraciones, tejidos y piezas de autora</p>
+        <span class="pil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="3,5 21,5 12,21"/></svg><span data-i18n="pilar.comunidad">Comunidad</span></span>
+      </a>
+      <a class="cat" href="marketplace.html#hierbas">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21c0-6 3-10 10-11-1 7-4.5 10.5-10 11z"/><path d="M5 21c2.5-3.5 5-6 8-8"/><path d="M16 2.5c-1.4 1.4 1.4 2.8 0 4.2"/><path d="M19.5 3.5c-1.1 1.1 1.1 2.2 0 3.3"/></svg>
+        <h3 data-i18n="cat.hierbas.h">Hierbas y sahumerios</h3><p class="fr" data-i18n="cat.hierbas.f">Lo que nace de la tierra</p><p class="pr" data-i18n="cat.hierbas.p">Sahumerios, copal, inciensos, resinas y hierbas para baños</p>
+        <span class="pil"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="3,4 21,4 12,21"/><line x1="9.35" y1="16" x2="14.65" y2="16"/></svg><span data-i18n="pilar.planeta">Tierra</span></span>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:40px"><a class="btn btn-amatista" href="marketplace.html" data-i18n="cats.btn">Ver toda la tienda</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="aq">
+    <div class="sec-head">
+      <span class="eyebrow" data-i18n="rec.eyebrow">Cómo funciona</span>
+      <h2 data-i18n="rec.title">De tu intención a tu casa</h2>
+      <p data-i18n="rec.sub">Tres pasos sencillos.</p>
     </div>
     <div class="pasos">
       <div class="paso">
         <div class="num">1</div>
         <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15z"/></svg></div>
-        <h3>El Primer Paso</h3>
-        <p data-i18n="paso1.p">Escribe cómo te sientes. Recibes una lectura personalizada que te devuelve claridad, no etiquetas.</p>
+        <h3 data-i18n="paso1.h">Elige tu intención</h3>
+        <p data-i18n="paso1.p">Limpieza, protección, calma… El Primer Paso te muestra qué herramientas acompañan tu ritual.</p>
       </div>
       <div class="paso">
         <div class="num">2</div>
-        <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="9" r="3.2"/><circle cx="16" cy="9" r="3.2"/><path d="M2.5 20c0-3 2.5-4.6 5.5-4.6M21.5 20c0-3-2.5-4.6-5.5-4.6"/></svg></div>
-        <h3 data-i18n="paso2.h">Conecta con tu alquimista</h3>
-        <p data-i18n="paso2.p">Te presentamos a la persona o proyecto ideal para ti: terapeutas, coaches, marcas y proyectos de planeta.</p>
+        <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="7,3 17,3 21,9 12,21 3,9"/><line x1="3" y1="9" x2="21" y2="9"/></svg></div>
+        <h3 data-i18n="paso2.h">Encuentra tu pieza</h3>
+        <p data-i18n="paso2.p">Productos elegidos uno a uno, de creadores reales y con su origen claro.</p>
       </div>
       <div class="paso">
         <div class="num">3</div>
-        <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c0-5 0-8 0-11"/><path d="M12 10c-2.5 0-5-1.8-5-5 3 0 5 1.8 5 5z"/><path d="M12 13c2.5 0 5-1.8 5-5-3 0-5 1.8-5 5z"/></svg></div>
-        <h3 data-i18n="paso3.h">Transforma</h3>
-        <p data-i18n="paso3.p">Reserva sesiones, entra a la Escuela y camina acompañada por la Comunidad.</p>
+        <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><line x1="12" y1="13" x2="12" y2="21"/></svg></div>
+        <h3 data-i18n="paso3.h">Recíbela en casa</h3>
+        <p data-i18n="paso3.p">Cada creadora prepara y envía tu pedido, en Europa y Sudamérica.</p>
       </div>
     </div>
   </div>
@@ -369,34 +430,17 @@
 <section class="alq">
   <div class="aq">
     <div class="sec-head">
-      <span class="eyebrow" data-i18n="nav.alquimistas">Alquimistas</span>
-      <h2 data-i18n="alq.title">Encuentra tu alquimista</h2>
-      <p data-i18n="alq.p">No es solo terapia. Un alquimista puede ser una terapeuta, una coach, una marca consciente o un proyecto que cuida el planeta.</p>
+      <span class="eyebrow" data-i18n="nav.creadores">Creadores</span>
+      <h2 data-i18n="alq.title">Detrás de cada pieza hay una persona</h2>
+      <p data-i18n="alq.p">Artesanas, talleres y marcas de Latinoamérica y Europa que trabajan con intención y respeto por la tradición.</p>
     </div>
     <div class="chips">
-      <span class="chip" data-i18n="tipo.terapeutas">Terapeutas</span>
-      <span class="chip" data-i18n="tipo.coaches">Coaches</span>
+      <span class="chip" data-i18n="tipo.artesanas">Artesanas</span>
+      <span class="chip" data-i18n="tipo.talleres">Talleres</span>
       <span class="chip" data-i18n="tipo.marcas">Marcas conscientes</span>
-      <span class="chip" data-i18n="tipo.proyectos">Proyectos de Planeta</span>
+      <span class="chip" data-i18n="tipo.artistas">Artistas y autoras</span>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="aq">
-    <div class="sec-head">
-      <span class="eyebrow" data-i18n="dest.eyebrow">Marcas fundadoras</span>
-      <h2 data-i18n="dest.title">Estamos eligiendo a nuestras marcas fundadoras</h2>
-      <p data-i18n="dest.p">Pronto encontrarás aquí productos esotéricos, libros y arte de creadores de Latinoamérica y Europa. ¿Quieres ser una de las primeras marcas?</p>
-    </div>
-    <div class="cats">
-      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/></svg><h3 data-i18n="pilar.cuerpo">Cuerpo</h3><p class="fr" data-i18n="cat.cuerpo.f">Lo que llevas y lo que te cuida</p><p class="pr" data-i18n="cat.cuerpo.p">Joyas de piedras, jabones, sales y baños de hierbas</p></div>
-      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 21,20 3,20"/><line x1="8.8" y1="9" x2="15.2" y2="9"/></svg><h3 data-i18n="pilar.mente">Mente</h3><p class="fr" data-i18n="cat.mente.f">Lo que aclara</p><p class="pr" data-i18n="cat.mente.p">Libros, diarios, inciensos y meditaciones</p></div>
-      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg><h3 data-i18n="pilar.alma">Alma</h3><p class="fr" data-i18n="cat.alma.f">Lo que enciende</p><p class="pr" data-i18n="cat.alma.p">Velas rituales, tarot, péndulos y cuencos tibetanos</p></div>
-      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="3,4 21,4 12,21"/><line x1="9.35" y1="16" x2="14.65" y2="16"/></svg><h3 data-i18n="pilar.planeta">Planeta</h3><p class="fr" data-i18n="cat.planeta.f">Lo que nace de la tierra</p><p class="pr" data-i18n="cat.planeta.p">Minerales, hierbas, sahumerios y cerámica</p></div>
-      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="3,5 21,5 12,21"/></svg><h3 data-i18n="pilar.comunidad">Comunidad</h3><p class="fr" data-i18n="cat.comunidad.f">Lo que nos une</p><p class="pr" data-i18n="cat.comunidad.p">Arte, tejidos, piezas de autora y regalos</p></div>
-    </div>
-    <div style="text-align:center;margin-top:40px"><a class="btn btn-amatista" href="registro.html" data-i18n="dest.btn">Quiero participar</a></div>
+    <div style="text-align:center;margin-top:34px"><a class="btn btn-ghost-oro" href="registro.html" data-i18n="alq.btn">Quiero vender en Alquimia</a></div>
   </div>
 </section>
 
@@ -404,10 +448,10 @@
   <div class="aq">
     <span class="eyebrow" data-i18n="hon.eyebrow">Nuestro sello</span>
     <h2 data-i18n="hon.title">La honestidad es el diferencial</h2>
-    <p class="lede" data-i18n="hon.p">Preferimos empezar con pocas marcas y conocerlas bien. Aquí solo verás personas y productos reales.</p>
+    <p class="lede" data-i18n="hon.p">Preferimos empezar con pocas creadoras y conocerlas bien. Aquí solo verás personas y productos reales.</p>
     <div class="valores">
-      <span class="valor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="val1">Personas y marcas reales</span></span>
-      <span class="valor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="val2">Origen claro de cada producto</span></span>
+      <span class="valor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="val1">Creadoras y productos reales</span></span>
+      <span class="valor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="val2">Origen claro de cada pieza</span></span>
       <span class="valor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="val3">Sin promesas milagrosas</span></span>
     </div>
   </div>
@@ -416,9 +460,9 @@
 <section class="cierre">
   <div class="aq">
     <div class="breathe"><svg class="sello"><use href="#sello"/></svg></div>
-    <h2 data-i18n-html="cierre.title">Todo empieza <em>por ti.</em></h2>
-    <p data-i18n="cierre.p">Un minuto contigo misma puede cambiar el rumbo. Da el primer paso.</p>
-    <a class="btn btn-amatista" href="primer-paso.html"><span data-i18n="cierre.btn">Dar el primer paso</span>
+    <h2 data-i18n-html="cierre.title">Todo ritual empieza <em>por ti.</em></h2>
+    <p data-i18n="cierre.p">Elige tu intención y encuentra lo que la acompaña.</p>
+    <a class="btn btn-amatista" href="primer-paso.html"><span data-i18n="cierre.btn">Elegir mi intención</span>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
     </a>
   </div>
@@ -432,17 +476,16 @@
         <div><b>ALQUIMIA&nbsp;SOY</b><span data-i18n="foot.lema">Transformar propósito en impacto</span></div>
       </div>
       <div class="foot-links">
-        <a href="marketplace.html" data-i18n="nav.alquimistas">Alquimistas</a>
-        <a href="#" data-i18n="foot.escuela">Escuela</a>
-        <a href="comunidad.html" data-i18n="nav.comunidad">Comunidad</a>
-        <a href="#" data-i18n="foot.eventos">Eventos</a>
+        <a href="marketplace.html" data-i18n="nav.tienda">Tienda</a>
+        <a href="primer-paso.html" data-i18n="nav.primerpaso">Primer Paso</a>
+        <a href="registro.html" data-i18n="nav.creadores">Creadores</a>
         <a href="noticias.html" data-i18n="nav.blog">Blog</a>
         <a href="contacto.html" data-i18n="foot.contacto">Contacto</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span data-i18n="foot.puente">Puente entre Latinoamérica y Europa</span>
-      <span data-i18n="foot.pilares">Cuerpo · Mente · Alma · Planeta · Comunidad</span>
+      <span data-i18n="foot.pilares">Cuerpo · Mente · Alma · Tierra · Comunidad</span>
     </div>
   </div>
 </footer>
@@ -459,73 +502,91 @@
   } catch (e) {}
   var DICT = {
     es:{
-      "nav.alquimistas":"Alquimistas","nav.experiencias":"Experiencias","nav.blog":"Blog","nav.comunidad":"Comunidad",
-      "dd.portipo":"Por tipo","tipo.terapeutas":"Terapeutas","tipo.coaches":"Coaches","tipo.marcas":"Marcas conscientes","tipo.proyectos":"Proyectos de Planeta",
-      "alq.vertodos":"Ver todos los alquimistas","dd.latam":"Latinoamérica","dd.europa":"Europa","pais.nl":"Países Bajos","dd.todospaises":"Todos los países",
-      "barnote":"Mockup de la home · el ícono del carrito solo aparece cuando hay una compra",
-      "hero.h1":"¿No sabes por dónde empezar?<br><em>Empieza por ti.</em>",
-      "hero.lede":"Cuéntame cómo te sientes hoy. Una lectura íntima —hecha con cuidado y con alma— te conecta con el alquimista ideal para tu momento.",
-      "pp.label":"Tu primer paso","pp.ph":"Hoy me siento…","pp.note":"Gratis · privado · sin juicios","pp.btn":"Iniciar mi lectura",
-      "rec.eyebrow":"Tu recorrido","rec.title":"De cómo te sientes, a cómo quieres estar","rec.sub":"Tres pasos simples. Sin laberintos, sin diagnósticos fríos.",
-      "paso1.p":"Escribe cómo te sientes. Recibes una lectura personalizada que te devuelve claridad, no etiquetas.",
-      "paso2.h":"Conecta con tu alquimista","paso2.p":"Te presentamos a la persona o proyecto ideal para ti: terapeutas, coaches, marcas y proyectos de planeta.",
-      "paso3.h":"Transforma","paso3.p":"Reserva sesiones, entra a la Escuela y camina acompañada por la Comunidad.",
-      "alq.title":"Encuentra tu alquimista","alq.p":"No es solo terapia. Un alquimista puede ser una terapeuta, una coach, una marca consciente o un proyecto que cuida el planeta.",
-      "pilar.cuerpo":"Cuerpo","pilar.mente":"Mente","pilar.alma":"Alma","pilar.planeta":"Planeta","pilar.comunidad":"Comunidad",
-      "dest.btn":"Quiero participar","cat.cuerpo.f":"Lo que llevas y lo que te cuida","cat.cuerpo.p":"Joyas de piedras, jabones, sales y baños de hierbas","cat.mente.f":"Lo que aclara","cat.mente.p":"Libros, diarios, inciensos y meditaciones","cat.alma.f":"Lo que enciende","cat.alma.p":"Velas rituales, tarot, péndulos y cuencos tibetanos","cat.planeta.f":"Lo que nace de la tierra","cat.planeta.p":"Minerales, hierbas, sahumerios y cerámica","cat.comunidad.f":"Lo que nos une","cat.comunidad.p":"Arte, tejidos, piezas de autora y regalos",
-      "dest.eyebrow":"Marcas fundadoras","dest.title":"Estamos eligiendo a nuestras marcas fundadoras","dest.p":"Pronto encontrarás aquí productos esotéricos, libros y arte de creadores de Latinoamérica y Europa. ¿Quieres ser una de las primeras marcas?",
-      "hon.eyebrow":"Nuestro sello","hon.title":"La honestidad es el diferencial","hon.p":"Preferimos empezar con pocas marcas y conocerlas bien. Aquí solo verás personas y productos reales.",
-      "val1":"Personas y marcas reales","val2":"Origen claro de cada producto","val3":"Sin promesas milagrosas",
-      "cierre.title":"Todo empieza <em>por ti.</em>","cierre.p":"Un minuto contigo misma puede cambiar el rumbo. Da el primer paso.","cierre.btn":"Dar el primer paso",
-      "foot.lema":"Transformar propósito en impacto","foot.escuela":"Escuela","foot.eventos":"Eventos","foot.contacto":"Contacto",
-      "foot.puente":"Puente entre Latinoamérica y Europa","foot.pilares":"Cuerpo · Mente · Alma · Planeta · Comunidad",
-      "pilares":[["Cuerpo","cuidado del cuerpo","sym-left"],["Mente","cuidado de la mente","sym-eye"],["Alma","cuidado del alma","sym-soul"],["Planeta","cuidado del planeta","sym-right"],["Comunidad","creando comunidad","sym-tri"]]
+      "nav.tienda":"Tienda","nav.primerpaso":"Primer Paso","nav.creadores":"Creadores","nav.blog":"Blog",
+      "dd.categorias":"Categorías","dd.vertienda":"Ver toda la tienda",
+      "hero.eyebrow":"Tienda esotérica",
+      "hero.h1":"Herramientas para tu ritual,<br><em>elegidas con intención.</em>",
+      "hero.lede":"Cuencos tibetanos, instrumentos rituales, piedras y joyería, tarot, libros, arte, hierbas y sahumerios de creadores de Latinoamérica y Europa.",
+      "pp.label":"¿Qué intención traes hoy?","pp.note":"Elige una y te mostramos qué acompaña tu ritual","pp.btn":"Explorar la tienda",
+      "int.limpieza":"Limpieza","int.proteccion":"Protección","int.abundancia":"Abundancia","int.amor":"Amor propio","int.caminos":"Abrir caminos","int.calma":"Calma",
+      "cats.eyebrow":"La tienda","cats.title":"Lo que encontrarás","cats.sub":"Seis caminos para tu práctica. Cada pieza lleva el símbolo del pilar al que acompaña.","cats.btn":"Ver toda la tienda",
+      "cat.cuencos.h":"Cuencos e instrumentos rituales","cat.cuencos.f":"Lo que suena y vibra","cat.cuencos.p":"Cuencos tibetanos, campanas, tambores, sonajeros y diapasones",
+      "cat.piedras.h":"Piedras y joyería","cat.piedras.f":"Lo que llevas contigo","cat.piedras.p":"Cuarzos, minerales, pulseras, collares y péndulos",
+      "cat.tarot.h":"Tarot y oráculos","cat.tarot.f":"Lo que te ayuda a mirar adentro","cat.tarot.p":"Barajas de tarot, oráculos, runas y paños de lectura",
+      "cat.libros.h":"Libros","cat.libros.f":"Lo que aclara","cat.libros.p":"Tarot, astrología, rituales, plantas y crecimiento personal",
+      "cat.arte.h":"Arte","cat.arte.f":"Lo que nos une","cat.arte.p":"Pinturas, ilustraciones, tejidos y piezas de autora",
+      "cat.hierbas.h":"Hierbas y sahumerios","cat.hierbas.f":"Lo que nace de la tierra","cat.hierbas.p":"Sahumerios, copal, inciensos, resinas y hierbas para baños",
+      "pilar.cuerpo":"Cuerpo","pilar.mente":"Mente","pilar.alma":"Alma","pilar.planeta":"Tierra","pilar.comunidad":"Comunidad",
+      "rec.eyebrow":"Cómo funciona","rec.title":"De tu intención a tu casa","rec.sub":"Tres pasos sencillos.",
+      "paso1.h":"Elige tu intención","paso1.p":"Limpieza, protección, calma… El Primer Paso te muestra qué herramientas acompañan tu ritual.",
+      "paso2.h":"Encuentra tu pieza","paso2.p":"Productos elegidos uno a uno, de creadores reales y con su origen claro.",
+      "paso3.h":"Recíbela en casa","paso3.p":"Cada creadora prepara y envía tu pedido, en Europa y Sudamérica.",
+      "alq.title":"Detrás de cada pieza hay una persona","alq.p":"Artesanas, talleres y marcas de Latinoamérica y Europa que trabajan con intención y respeto por la tradición.","alq.btn":"Quiero vender en Alquimia",
+      "tipo.artesanas":"Artesanas","tipo.talleres":"Talleres","tipo.marcas":"Marcas conscientes","tipo.artistas":"Artistas y autoras",
+      "hon.eyebrow":"Nuestro sello","hon.title":"La honestidad es el diferencial","hon.p":"Preferimos empezar con pocas creadoras y conocerlas bien. Aquí solo verás personas y productos reales.",
+      "val1":"Creadoras y productos reales","val2":"Origen claro de cada pieza","val3":"Sin promesas milagrosas",
+      "cierre.title":"Todo ritual empieza <em>por ti.</em>","cierre.p":"Elige tu intención y encuentra lo que la acompaña.","cierre.btn":"Elegir mi intención",
+      "foot.lema":"Transformar propósito en impacto","foot.contacto":"Contacto",
+      "foot.puente":"Puente entre Latinoamérica y Europa","foot.pilares":"Cuerpo · Mente · Alma · Tierra · Comunidad",
+      "pilares":[["Cuerpo","conexión con el cuerpo","sym-left"],["Mente","conexión con la mente","sym-eye"],["Alma","conexión con el alma","sym-soul"],["Tierra","conexión con la tierra","sym-right"],["Comunidad","conexión con la comunidad","sym-tri"]]
     },
     en:{
-      "nav.alquimistas":"Alchemists","nav.experiencias":"Experiences","nav.blog":"Blog","nav.comunidad":"Community",
-      "dd.portipo":"By type","tipo.terapeutas":"Therapists","tipo.coaches":"Coaches","tipo.marcas":"Conscious brands","tipo.proyectos":"Planet projects",
-      "alq.vertodos":"See all alchemists","dd.latam":"Latin America","dd.europa":"Europe","pais.nl":"Netherlands","dd.todospaises":"All countries",
-      "barnote":"Home mockup · the cart icon only appears when there's a purchase",
-      "hero.h1":"Not sure where to start?<br><em>Start with you.</em>",
-      "hero.lede":"Tell me how you feel today. An intimate reading —made with care and with soul— connects you with the ideal alchemist for your moment.",
-      "pp.label":"Your first step","pp.ph":"Today I feel…","pp.note":"Free · private · no judgment","pp.btn":"Start my reading",
-      "rec.eyebrow":"Your journey","rec.title":"From how you feel, to how you want to be","rec.sub":"Three simple steps. No mazes, no cold diagnoses.",
-      "paso1.p":"Write how you feel. You get a personalized reading that gives you clarity, not labels.",
-      "paso2.h":"Connect with your alchemist","paso2.p":"We introduce you to the ideal person or project for you: therapists, coaches, brands and planet projects.",
-      "paso3.h":"Transform","paso3.p":"Book sessions, join the School and walk accompanied by the Community.",
-      "alq.title":"Find your alchemist","alq.p":"It's not just therapy. An alchemist can be a therapist, a coach, a conscious brand or a project that cares for the planet.",
-      "pilar.cuerpo":"Body","pilar.mente":"Mind","pilar.alma":"Soul","pilar.planeta":"Planet","pilar.comunidad":"Community",
-      "dest.btn":"I want to take part","cat.cuerpo.f":"What you wear and what cares for you","cat.cuerpo.p":"Stone jewellery, soaps, salts and herbal baths","cat.mente.f":"What brings clarity","cat.mente.p":"Books, journals, incense and meditations","cat.alma.f":"What lights you up","cat.alma.p":"Ritual candles, tarot, pendulums and singing bowls","cat.planeta.f":"What is born of the earth","cat.planeta.p":"Minerals, herbs, smudge bundles and ceramics","cat.comunidad.f":"What brings us together","cat.comunidad.p":"Art, textiles, one-of-a-kind pieces and gifts",
-      "dest.eyebrow":"Founding brands","dest.title":"We are choosing our founding brands","dest.p":"Soon you will find esoteric products, books and art here, by makers from Latin America and Europe. Would you like to be one of the first brands?",
-      "hon.eyebrow":"Our seal","hon.title":"Honesty is the difference","hon.p":"We would rather start with a few brands and get to know them well. You will only see real people and products here.",
-      "val1":"Real people and brands","val2":"Clear origin for every product","val3":"No miracle promises",
-      "cierre.title":"It all starts <em>with you.</em>","cierre.p":"A minute with yourself can change your course. Take the first step.","cierre.btn":"Take the first step",
-      "foot.lema":"Turning purpose into impact","foot.escuela":"School","foot.eventos":"Events","foot.contacto":"Contact",
-      "foot.puente":"A bridge between Latin America and Europe","foot.pilares":"Body · Mind · Soul · Planet · Community",
-      "pilares":[["Body","care of the body","sym-left"],["Mind","care of the mind","sym-eye"],["Soul","care of the soul","sym-soul"],["Planet","care of the planet","sym-right"],["Community","creating community","sym-tri"]]
+      "nav.tienda":"Shop","nav.primerpaso":"First Step","nav.creadores":"Makers","nav.blog":"Blog",
+      "dd.categorias":"Categories","dd.vertienda":"See the whole shop",
+      "hero.eyebrow":"Esoteric shop",
+      "hero.h1":"Tools for your ritual,<br><em>chosen with intention.</em>",
+      "hero.lede":"Tibetan singing bowls, ritual instruments, stones and jewellery, tarot, books, art, herbs and smudging, by makers from Latin America and Europe.",
+      "pp.label":"What intention do you bring today?","pp.note":"Choose one and we'll show you what goes with your ritual","pp.btn":"Explore the shop",
+      "int.limpieza":"Cleansing","int.proteccion":"Protection","int.abundancia":"Abundance","int.amor":"Self-love","int.caminos":"Opening paths","int.calma":"Calm",
+      "cats.eyebrow":"The shop","cats.title":"What you'll find","cats.sub":"Six paths for your practice. Each piece carries the symbol of the pillar it belongs to.","cats.btn":"See the whole shop",
+      "cat.cuencos.h":"Singing bowls and ritual instruments","cat.cuencos.f":"What sounds and resonates","cat.cuencos.p":"Tibetan singing bowls, bells, drums, rattles and tuning forks",
+      "cat.piedras.h":"Stones and jewellery","cat.piedras.f":"What you carry with you","cat.piedras.p":"Quartz, minerals, bracelets, necklaces and pendulums",
+      "cat.tarot.h":"Tarot and oracles","cat.tarot.f":"What helps you look within","cat.tarot.p":"Tarot decks, oracle cards, runes and reading cloths",
+      "cat.libros.h":"Books","cat.libros.f":"What brings clarity","cat.libros.p":"Tarot, astrology, rituals, plants and personal growth",
+      "cat.arte.h":"Art","cat.arte.f":"What brings us together","cat.arte.p":"Paintings, illustrations, textiles and one-of-a-kind pieces",
+      "cat.hierbas.h":"Herbs and smudging","cat.hierbas.f":"What is born of the earth","cat.hierbas.p":"Smudge bundles, copal, incense, resins and herbs for baths",
+      "pilar.cuerpo":"Body","pilar.mente":"Mind","pilar.alma":"Soul","pilar.planeta":"Earth","pilar.comunidad":"Community",
+      "rec.eyebrow":"How it works","rec.title":"From your intention to your home","rec.sub":"Three simple steps.",
+      "paso1.h":"Choose your intention","paso1.p":"Cleansing, protection, calm… The First Step shows you which tools go with your ritual.",
+      "paso2.h":"Find your piece","paso2.p":"Products chosen one by one, from real makers, with a clear origin.",
+      "paso3.h":"Receive it at home","paso3.p":"Each maker prepares and ships your order, in Europe and South America.",
+      "alq.title":"Behind every piece there is a person","alq.p":"Artisans, workshops and brands from Latin America and Europe who work with intention and respect for tradition.","alq.btn":"I want to sell on Alquimia",
+      "tipo.artesanas":"Artisans","tipo.talleres":"Workshops","tipo.marcas":"Conscious brands","tipo.artistas":"Artists and authors",
+      "hon.eyebrow":"Our seal","hon.title":"Honesty is the difference","hon.p":"We would rather start with a few makers and get to know them well. You will only see real people and products here.",
+      "val1":"Real makers and products","val2":"Clear origin for every piece","val3":"No miracle promises",
+      "cierre.title":"Every ritual starts <em>with you.</em>","cierre.p":"Choose your intention and find what goes with it.","cierre.btn":"Choose my intention",
+      "foot.lema":"Turning purpose into impact","foot.contacto":"Contact",
+      "foot.puente":"A bridge between Latin America and Europe","foot.pilares":"Body · Mind · Soul · Earth · Community",
+      "pilares":[["Body","connection with the body","sym-left"],["Mind","connection with the mind","sym-eye"],["Soul","connection with the soul","sym-soul"],["Earth","connection with the earth","sym-right"],["Community","connection with the community","sym-tri"]]
     },
     nl:{
-      "nav.alquimistas":"Alchemisten","nav.experiencias":"Ervaringen","nav.blog":"Blog","nav.comunidad":"Gemeenschap",
-      "dd.portipo":"Op type","tipo.terapeutas":"Therapeuten","tipo.coaches":"Coaches","tipo.marcas":"Bewuste merken","tipo.proyectos":"Planeet-projecten",
-      "alq.vertodos":"Alle alchemisten","dd.latam":"Latijns-Amerika","dd.europa":"Europa","pais.nl":"Nederland","dd.todospaises":"Alle landen",
-      "barnote":"Home-mockup · het winkelmandje verschijnt alleen bij een aankoop",
-      "hero.h1":"Weet je niet waar te beginnen?<br><em>Begin bij jezelf.</em>",
-      "hero.lede":"Vertel me hoe je je vandaag voelt. Een intieme lezing —gemaakt met zorg en met ziel— verbindt je met de ideale alchemist voor jouw moment.",
-      "pp.label":"Jouw eerste stap","pp.ph":"Vandaag voel ik me…","pp.note":"Gratis · privé · zonder oordeel","pp.btn":"Start mijn lezing",
-      "rec.eyebrow":"Jouw reis","rec.title":"Van hoe je je voelt, naar hoe je wilt zijn","rec.sub":"Drie eenvoudige stappen. Geen doolhof, geen koude diagnoses.",
-      "paso1.p":"Schrijf hoe je je voelt. Je krijgt een persoonlijke lezing die je helderheid geeft, geen etiketten.",
-      "paso2.h":"Verbind met jouw alchemist","paso2.p":"We stellen je voor aan de ideale persoon of project voor jou: therapeuten, coaches, merken en planeet-projecten.",
-      "paso3.h":"Transformeer","paso3.p":"Boek sessies, ga naar de School en loop begeleid door de Gemeenschap.",
-      "alq.title":"Vind jouw alchemist","alq.p":"Het is niet alleen therapie. Een alchemist kan een therapeut, een coach, een bewust merk of een project zijn dat voor de planeet zorgt.",
-      "pilar.cuerpo":"Lichaam","pilar.mente":"Geest","pilar.alma":"Ziel","pilar.planeta":"Planeet","pilar.comunidad":"Gemeenschap",
-      "dest.btn":"Ik doe mee","cat.cuerpo.f":"Wat je draagt en wat voor je zorgt","cat.cuerpo.p":"Sieraden met stenen, zepen, zouten en kruidenbaden","cat.mente.f":"Wat helderheid geeft","cat.mente.p":"Boeken, dagboeken, wierook en meditaties","cat.alma.f":"Wat je raakt","cat.alma.p":"Rituele kaarsen, tarot, pendels en klankschalen","cat.planeta.f":"Wat uit de aarde komt","cat.planeta.p":"Mineralen, kruiden, rookbundels en keramiek","cat.comunidad.f":"Wat ons verbindt","cat.comunidad.p":"Kunst, textiel, unieke stukken en cadeaus",
-      "dest.eyebrow":"Eerste merken","dest.title":"We kiezen onze eerste merken","dest.p":"Binnenkort vind je hier esoterische producten, boeken en kunst van makers uit Latijns-Amerika en Europa. Wil jij een van de eerste merken zijn?",
-      "hon.eyebrow":"Ons zegel","hon.title":"Eerlijkheid is het verschil","hon.p":"We beginnen liever met een paar merken die we goed leren kennen. Je ziet hier alleen echte mensen en producten.",
-      "val1":"Echte mensen en merken","val2":"Duidelijke herkomst van elk product","val3":"Geen wonderbeloftes",
-      "cierre.title":"Alles begint <em>bij jou.</em>","cierre.p":"Een minuut met jezelf kan je koers veranderen. Zet de eerste stap.","cierre.btn":"Zet de eerste stap",
-      "foot.lema":"Doel omzetten in impact","foot.escuela":"School","foot.eventos":"Evenementen","foot.contacto":"Contact",
-      "foot.puente":"Een brug tussen Latijns-Amerika en Europa","foot.pilares":"Lichaam · Geest · Ziel · Planeet · Gemeenschap",
-      "pilares":[["Lichaam","zorg voor het lichaam","sym-left"],["Geest","zorg voor de geest","sym-eye"],["Ziel","zorg voor de ziel","sym-soul"],["Planeet","zorg voor de planeet","sym-right"],["Gemeenschap","gemeenschap creëren","sym-tri"]]
+      "nav.tienda":"Winkel","nav.primerpaso":"Eerste Stap","nav.creadores":"Makers","nav.blog":"Blog",
+      "dd.categorias":"Categorieën","dd.vertienda":"Bekijk de hele winkel",
+      "hero.eyebrow":"Esoterische winkel",
+      "hero.h1":"Hulpmiddelen voor je ritueel,<br><em>met intentie gekozen.</em>",
+      "hero.lede":"Tibetaanse klankschalen, rituele instrumenten, stenen en sieraden, tarot, boeken, kunst, kruiden en rookwerk van makers uit Latijns-Amerika en Europa.",
+      "pp.label":"Met welke intentie kom je vandaag?","pp.note":"Kies er een en we laten zien wat bij je ritueel past","pp.btn":"Ontdek de winkel",
+      "int.limpieza":"Reiniging","int.proteccion":"Bescherming","int.abundancia":"Overvloed","int.amor":"Zelfliefde","int.caminos":"Wegen openen","int.calma":"Rust",
+      "cats.eyebrow":"De winkel","cats.title":"Wat je vindt","cats.sub":"Zes wegen voor je praktijk. Elk stuk draagt het symbool van de pijler waar het bij hoort.","cats.btn":"Bekijk de hele winkel",
+      "cat.cuencos.h":"Klankschalen en rituele instrumenten","cat.cuencos.f":"Wat klinkt en trilt","cat.cuencos.p":"Tibetaanse klankschalen, belletjes, trommels, rammelaars en stemvorken",
+      "cat.piedras.h":"Stenen en sieraden","cat.piedras.f":"Wat je bij je draagt","cat.piedras.p":"Kwarts, mineralen, armbanden, kettingen en pendels",
+      "cat.tarot.h":"Tarot en orakels","cat.tarot.f":"Wat je helpt naar binnen te kijken","cat.tarot.p":"Tarotkaarten, orakelkaarten, runen en leesdoeken",
+      "cat.libros.h":"Boeken","cat.libros.f":"Wat helderheid geeft","cat.libros.p":"Tarot, astrologie, rituelen, planten en persoonlijke groei",
+      "cat.arte.h":"Kunst","cat.arte.f":"Wat ons verbindt","cat.arte.p":"Schilderijen, illustraties, textiel en unieke stukken",
+      "cat.hierbas.h":"Kruiden en rookwerk","cat.hierbas.f":"Wat uit de aarde komt","cat.hierbas.p":"Rookbundels, copal, wierook, harsen en kruiden voor baden",
+      "pilar.cuerpo":"Lichaam","pilar.mente":"Geest","pilar.alma":"Ziel","pilar.planeta":"Aarde","pilar.comunidad":"Gemeenschap",
+      "rec.eyebrow":"Hoe het werkt","rec.title":"Van je intentie naar je huis","rec.sub":"Drie eenvoudige stappen.",
+      "paso1.h":"Kies je intentie","paso1.p":"Reiniging, bescherming, rust… De Eerste Stap laat zien welke hulpmiddelen bij je ritueel passen.",
+      "paso2.h":"Vind jouw stuk","paso2.p":"Producten één voor één gekozen, van echte makers en met een duidelijke herkomst.",
+      "paso3.h":"Ontvang het thuis","paso3.p":"Elke maker bereidt en verstuurt je bestelling, in Europa en Zuid-Amerika.",
+      "alq.title":"Achter elk stuk staat een mens","alq.p":"Ambachtslieden, ateliers en merken uit Latijns-Amerika en Europa die werken met intentie en respect voor traditie.","alq.btn":"Ik wil verkopen op Alquimia",
+      "tipo.artesanas":"Ambachtslieden","tipo.talleres":"Ateliers","tipo.marcas":"Bewuste merken","tipo.artistas":"Kunstenaars en auteurs",
+      "hon.eyebrow":"Ons zegel","hon.title":"Eerlijkheid is het verschil","hon.p":"We beginnen liever met een paar makers die we goed leren kennen. Je ziet hier alleen echte mensen en producten.",
+      "val1":"Echte makers en producten","val2":"Duidelijke herkomst van elk stuk","val3":"Geen wonderbeloftes",
+      "cierre.title":"Elk ritueel begint <em>bij jou.</em>","cierre.p":"Kies je intentie en vind wat erbij past.","cierre.btn":"Kies mijn intentie",
+      "foot.lema":"Doel omzetten in impact","foot.contacto":"Contact",
+      "foot.puente":"Een brug tussen Latijns-Amerika en Europa","foot.pilares":"Lichaam · Geest · Ziel · Aarde · Gemeenschap",
+      "pilares":[["Lichaam","verbinding met het lichaam","sym-left"],["Geest","verbinding met de geest","sym-eye"],["Ziel","verbinding met de ziel","sym-soul"],["Aarde","verbinding met de aarde","sym-right"],["Gemeenschap","verbinding met de gemeenschap","sym-tri"]]
     }
   };
   var cur='es';
@@ -547,13 +608,6 @@
   document.addEventListener('click',function(){document.querySelectorAll('.dd.open').forEach(function(o){o.classList.remove('open');});});
   applyLang('es');
 
-  // El Primer Paso: guarda lo que la persona escribe (queda en su navegador) y va a la lectura
-  (function(){
-    var ta=document.getElementById('ppHomeText'), btn=document.getElementById('ppHomeBtn');
-    if(ta&&btn){ btn.addEventListener('click',function(){
-      try{ localStorage.setItem('primerPaso', ta.value.trim()); }catch(e){}
-    }); }
-  })();
 </script>
 
 <script src="assets/menu-movil.js" defer></script>

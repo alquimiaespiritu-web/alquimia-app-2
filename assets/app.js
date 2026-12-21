@@ -817,7 +817,7 @@
       sal:    { name: "Cuerpo",    color: "#E0876B", key: "body" },
       aire:   { name: "Mente",     color: "#A57BC9", key: "mind" },
       sol:    { name: "Alma",      color: "#D8B86A", key: "soul" },
-      tierra: { name: "Planeta",   color: "#3FBF7A", key: "planet" },
+      tierra: { name: "Tierra",   color: "#3FBF7A", key: "planet" },
       agua:   { name: "Comunidad", color: "#5BBFD6", key: "community" }
     };
     const seq = ["sal", "aire", "sol", "tierra", "agua"];

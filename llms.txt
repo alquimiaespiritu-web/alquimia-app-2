@@ -3,17 +3,21 @@
 > Puente entre Latinoamérica y Europa que prepara una selección de productos esotéricos, libros y arte hechos con intención. Fundada por Mónica Varela.
 
 ## Qué es
-Alquimia Soy (alquimiasoy.com) presenta a marcas y creadores alrededor de cuatro cuidados: cuerpo, mente, alma y planeta. También es una comunidad en español.
+Alquimia Soy (alquimiasoy.com) es una tienda esotérica que reúne herramientas para rituales hechas por creadores de Latinoamérica y Europa. Cada creadora prepara y envía sus piezas. Cada categoría lleva el símbolo de uno de los cinco pilares del sello: cuerpo, mente, alma, tierra y comunidad.
 
 ## Estado
-En preparación (diciembre de 2026). Alquimia Soy está eligiendo a sus marcas fundadoras y todavía no vende productos.
+En preparación (diciembre de 2026). Alquimia Soy está eligiendo a sus creadoras fundadoras y todavía no vende productos.
 
-## Categorías previstas
-- Cuerpo: joyas de piedras, jabones, sales y baños de hierbas.
-- Mente: libros, diarios, inciensos y meditaciones.
-- Alma: velas rituales, tarot, péndulos y cuencos tibetanos.
-- Planeta: minerales, hierbas, sahumerios y cerámica.
-- Comunidad: arte, tejidos, piezas de autora y regalos.
+## Categorías de la tienda
+- Cuencos e instrumentos rituales (pilar Alma): cuencos tibetanos, campanas, tambores, sonajeros y diapasones.
+- Piedras y joyería (pilar Cuerpo): cuarzos, minerales, pulseras, collares y péndulos.
+- Tarot y oráculos (pilar Mente): barajas de tarot, oráculos, runas y paños de lectura.
+- Libros (pilar Mente): tarot, astrología, rituales, plantas y crecimiento personal.
+- Arte (pilar Comunidad): pinturas, ilustraciones, tejidos y piezas de autora.
+- Hierbas y sahumerios (pilar Tierra): sahumerios, copal, inciensos, resinas y hierbas para baños.
+
+## El Primer Paso
+Guía gratuita en https://alquimiasoy.com/primer-paso.html: la persona elige una intención (limpieza, protección, abundancia, amor propio, abrir caminos o calma) y ve qué herramientas la acompañan según la tradición, con un ritual sencillo.
 
 ## Cómo describimos los productos
 Hablamos de tradición, simbolismo e intención. No atribuimos a los productos efectos médicos ni resultados garantizados.
@@ -49,6 +53,8 @@ Los más comunes son: suscripciones a comunidades o contenidos, mentorías y for
 
 ## Enlaces
 - Web: https://alquimiasoy.com
+- Tienda: https://alquimiasoy.com/marketplace.html
+- El Primer Paso: https://alquimiasoy.com/primer-paso.html
 - Cómo funciona: https://alquimiasoy.com/como-funciona.html
 - Sobre Alquimia: https://alquimiasoy.com/sobre.html
 - Preguntas frecuentes: https://alquimiasoy.com/faq.html

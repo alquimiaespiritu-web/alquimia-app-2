@@ -44,9 +44,9 @@
       '<div class="naq">' +
         '<a class="nbrand" href="index.html">' + LOGO + '<b>ALQUIMIA SOY</b></a>' +
         '<nav class="nnav">' +
-          '<a href="marketplace.html"' + activo('marketplace.html') + '>Alquimistas</a>' +
-          '<a href="experiencias.html"' + activo('experiencias.html') + '>Experiencias</a>' +
-          '<a href="comunidad.html"' + activo('comunidad.html') + '>Comunidad</a>' +
+          '<a href="marketplace.html"' + activo('marketplace.html') + '>Tienda</a>' +
+          '<a href="primer-paso.html"' + activo('primer-paso.html') + '>Primer Paso</a>' +
+          '<a href="registro.html"' + activo('registro.html') + '>Creadores</a>' +
           '<a href="noticias.html"' + activo('noticias.html') + '>Blog</a>' +
         '</nav>' +
         '<div class="nright">' +
