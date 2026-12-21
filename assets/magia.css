@@ -1,0 +1,167 @@
+/* ============================================================
+   NOCHE ALQUÍMICA — tema oscuro y efectos de todo el sitio.
+   Se carga al final del <head> de cada página pública, así que
+   pisa los colores claros sin tocar el contenido de cada página.
+   Los efectos en movimiento los pone assets/magia.js.
+   Quien pide "menos movimiento" en su sistema ve la página quieta.
+   ============================================================ */
+
+/* ---------- 1. Paleta de noche ---------- */
+html:root{
+  /* Páginas nuevas (index, marketplace, comunidad…) */
+  --beige:#120A1A; --beige-deep:#170D21; --crema:rgba(38,22,52,.62); --lav:#1A0F27;
+  --linea:rgba(224,195,133,.20);
+  --oro:#C6A15B; --oro-osc:#E0C385; --oro-claro:#F1D99C;
+  --amatista:#C9A8E8; --amatista-soft:#B48AD6;
+  --plum:#F4E6C6; --tinta:#E9DFEC; --muted:#B9A8C2;
+  /* Páginas del motor viejo (reskin-nuevo.css) */
+  --ink:#120A1A; --ink-2:rgba(38,22,52,.62); --purple:#C9A8E8; --purple-soft:#24152F;
+  --gold-2:#E6CB8E; --parchment:#F1E7D4; --parchment-dim:rgba(241,231,212,.80); --parchment-faint:rgba(241,231,212,.58);
+  --line:rgba(198,161,91,.22); --line-strong:rgba(198,161,91,.45);
+  /* Propias de la magia */
+  --noche:#0D0714; --noche-2:#1B0E26; --brillo:#F4DC93;
+  color-scheme:dark;
+}
+/* El cielo de fondo vive en <html>; <body> queda transparente para que
+   el lienzo de estrellas (z-index:-1) se vea detrás de todo el contenido. */
+html{background:
+  radial-gradient(1200px 700px at 78% -8%,rgba(122,78,155,.28),transparent 60%),
+  radial-gradient(900px 600px at 0% 40%,rgba(75,36,74,.30),transparent 65%),
+  linear-gradient(180deg,#120A1A 0%,#0D0714 100%) fixed !important;background-color:var(--noche) !important}
+body{background:transparent !important;color:var(--tinta)}
+::selection{background:var(--oro);color:#2a1606}
+
+/* ---------- 2. Fondos de secciones: transparentes sobre el cielo ---------- */
+.hero,.head,.top,.cierre,.cta,.alq,.honestidad,section{background:transparent !important}
+.alq,.honestidad{background:linear-gradient(180deg,transparent,rgba(75,36,74,.22) 30%,rgba(75,36,74,.22) 70%,transparent) !important}
+footer,footer.site,#site-footer{background:rgba(10,5,16,.72) !important;border-top:1px solid var(--linea) !important;color:var(--tinta) !important;backdrop-filter:blur(6px)}
+footer a:hover{color:var(--oro-claro) !important}
+
+/* Barra superior: noche con filo dorado */
+header.bar,.nbar{background:rgba(18,9,26,.78) !important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(224,195,133,.30) !important;box-shadow:0 1px 0 rgba(224,195,133,.06),0 10px 30px rgba(0,0,0,.35)}
+
+/* ---------- 3. Superficies de cristal (antes blancas o crema) ---------- */
+.primer-paso,.chip,.valor,.vitem,.fchip,.reading,.ask,.step,.paso,.card,.cat,.choice,.post,.exp,.rc,.info,.box,.panel,
+[class~="card"]{
+  background:linear-gradient(160deg,rgba(52,30,70,.55),rgba(24,13,34,.55)) !important;
+  border:1px solid rgba(224,195,133,.20) !important;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 18px 40px rgba(0,0,0,.28)}
+/* Paneles con fondo blanco escrito directamente en el HTML */
+[style*="background:#fff"],[style*="background: #fff"],[style*="background:#FFF"],[style*="background:white"]{
+  background:linear-gradient(160deg,rgba(52,30,70,.55),rgba(24,13,34,.55)) !important;
+  border-color:rgba(224,195,133,.20) !important;backdrop-filter:blur(8px)}
+.chip,.fchip,.valor,.vitem{color:var(--plum) !important}
+.fchip.active{background:linear-gradient(180deg,#8E5BB0,#5E3680) !important;border-color:var(--oro) !important;color:#fff !important}
+.founder,.choice.seller .ico{background:rgba(198,161,91,.12) !important}
+.ico,.pill-ico,.info .ico,.choice .ico{background-color:rgba(122,78,155,.18)}
+.paso .ico,.cat .ico,.pilar .ico{background:none}
+.verif,.valor svg,.vitem svg{color:#7FD6A4 !important}
+
+/* Menús desplegables */
+.dd-menu,.nlang-menu{background:rgba(24,13,34,.96) !important;border:1px solid rgba(224,195,133,.25) !important;backdrop-filter:blur(12px)}
+.dd-menu a,.nlang-menu a{color:var(--tinta) !important}
+.dd-menu a:hover,.nlang-menu a:hover{background:rgba(198,161,91,.12) !important;color:var(--oro-claro) !important}
+
+/* Campos de formulario */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.search input,.field input,.field textarea,.primer-paso textarea{
+  background:rgba(13,7,20,.65) !important;border:1px solid rgba(224,195,133,.28) !important;
+  color:#F4ECDD !important;-webkit-text-fill-color:#F4ECDD !important}
+input::placeholder,textarea::placeholder{color:rgba(224,195,133,.55) !important;-webkit-text-fill-color:rgba(224,195,133,.55) !important}
+input:focus,textarea:focus,select:focus{border-color:var(--oro) !important;outline:none;box-shadow:0 0 0 3px rgba(198,161,91,.18),0 0 24px rgba(198,161,91,.18) !important}
+option{background:#1B0E26;color:#F4ECDD}
+
+/* ---------- 4. Tipografía y oro ---------- */
+h1,h2,h3,h4{color:var(--plum)}
+h1 em,h2 em,.hero h1 em,.cierre h2 em{
+  background:linear-gradient(100deg,#A9803F 0%,#F4DC93 35%,#C6A15B 55%,#F7E6B0 75%,#A9803F 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent !important;
+  -webkit-text-fill-color:transparent}
+.eyebrow{color:var(--oro-osc) !important}
+
+/* ---------- 5. Botones con brillo de oro ---------- */
+.btn-amatista,.btn-primary{position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#8E5BB0,#5E3680) !important;color:#fff !important;
+  border:1px solid rgba(224,195,133,.55) !important;
+  box-shadow:0 0 0 1px rgba(0,0,0,.2),0 10px 30px rgba(122,78,155,.40),0 0 22px rgba(198,161,91,.16) !important}
+.btn-ghost{border-color:var(--oro) !important;color:var(--oro-claro) !important}
+.btn-gold,.btn-oro{color:#2a1606 !important}
+.btn-amatista::after,.btn-primary::after,.btn-gold::after,.btn-oro::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,240,200,.45) 50%,transparent 65%);
+  transform:translateX(-120%)}
+.btn-gold,.btn-oro{position:relative;overflow:hidden}
+.btn:hover{box-shadow:0 0 0 1px rgba(224,195,133,.6),0 12px 34px rgba(122,78,155,.5),0 0 34px rgba(244,220,147,.35) !important}
+
+/* ---------- 6. Sello del inicio ---------- */
+.hero-art{position:relative}
+.hero-logo .wm,.hero-logo .soy-in,.hero-logo g[fill="#A9803F"]{fill:#E0C385}
+.hero-logo{filter:drop-shadow(0 0 18px rgba(198,161,91,.25))}
+.sym-active{stroke:var(--brillo) !important;filter:drop-shadow(0 0 7px rgba(244,220,147,.95)) !important}
+.pilar-caption b{color:var(--oro-claro) !important}
+
+/* Círculo de transmutación que gira detrás del sello (lo dibuja magia.js) */
+.magia-orbita{position:absolute;left:50%;top:50%;width:300px;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:-1;opacity:.9}
+.magia-orbita svg{width:100%;height:100%;overflow:visible}
+.magia-orbita .anillo{fill:none;stroke:rgba(198,161,91,.30);stroke-width:.6}
+.magia-orbita .anillo.fino{stroke:rgba(198,161,91,.16);stroke-dasharray:1 5}
+.magia-orbita .pilar-orb{fill:none;stroke:#E0C385;stroke-width:1.1;stroke-linejoin:round}
+.magia-orbita .pilar-orb .lleno{fill:#E0C385;stroke:none}
+.magia-orbita .halo{fill:url(#magiaHalo)}
+
+/* ---------- 7. Íconos de las 5 categorías ---------- */
+.cat{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease,border-color .5s ease}
+.cat svg{color:var(--oro-claro) !important;filter:drop-shadow(0 0 6px rgba(224,195,133,.35));transition:filter .4s ease,transform .6s ease}
+.cat:hover{border-color:rgba(244,220,147,.6) !important;box-shadow:0 0 0 1px rgba(244,220,147,.25),0 24px 60px rgba(0,0,0,.4),0 0 50px rgba(198,161,91,.22) !important}
+.cat:hover svg{filter:drop-shadow(0 0 12px rgba(244,220,147,.95));transform:scale(1.12) rotate(-6deg)}
+.cat .fr{color:#D7BCEF !important}
+
+/* Tarjetas que se inclinan con el ratón (magia.js) */
+.magia-tilt{transform-style:preserve-3d;will-change:transform}
+.magia-tilt .magia-luz{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(244,220,147,.16),transparent 60%)}
+.magia-tilt:hover .magia-luz{opacity:1}
+
+/* ---------- 8. Separador dorado entre secciones ---------- */
+.magia-sep{display:flex;align-items:center;justify-content:center;gap:16px;max-width:520px;margin:0 auto;padding:6px 24px;opacity:.85}
+.magia-sep::before,.magia-sep::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(224,195,133,.55))}
+.magia-sep::after{background:linear-gradient(90deg,rgba(224,195,133,.55),transparent)}
+.magia-sep svg{width:22px;height:22px;color:#E0C385;filter:drop-shadow(0 0 6px rgba(224,195,133,.6))}
+
+/* ---------- 9. Cielo, cursor y chispas ---------- */
+#magia-cielo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#magia-cursor{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;pointer-events:none;z-index:9999;
+  opacity:0;transition:opacity .4s ease,width .3s ease,height .3s ease,margin .3s ease;mix-blend-mode:screen}
+#magia-cursor svg{width:100%;height:100%;overflow:visible}
+#magia-cursor.on{opacity:1}
+#magia-cursor.sobre{width:70px;height:70px;margin:-35px 0 0 -35px}
+.magia-chispa{position:fixed;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;pointer-events:none;z-index:9998;
+  background:radial-gradient(circle,#FFF4D0 0%,#E0C385 45%,rgba(198,161,91,0) 70%)}
+
+/* ---------- 10. Aparecer al bajar ---------- */
+.magia-oculto{opacity:0;transform:translateY(26px);filter:blur(4px)}
+.magia-visible{opacity:1;transform:none;filter:none;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.8,.2,1),filter 1s ease;transition-delay:var(--retraso,0s)}
+
+/* ---------- 11. Animaciones (solo si la persona no pidió menos movimiento) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  h1 em,h2 em{animation:magiaOro 7s ease-in-out infinite}
+  @keyframes magiaOro{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .btn-amatista::after,.btn-primary::after,.btn-gold::after,.btn-oro::after{animation:magiaDestello 5.5s ease-in-out infinite}
+  .btn:hover::after{animation-duration:1.2s}
+  @keyframes magiaDestello{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+  .magia-orbita .gira{transform-origin:50% 50%;animation:magiaGiro 90s linear infinite}
+  .magia-orbita .gira-inv{transform-origin:50% 50%;animation:magiaGiro 140s linear infinite reverse}
+  .magia-orbita .pilar-orb{animation:magiaLate 4.2s ease-in-out infinite}
+  @keyframes magiaGiro{to{transform:rotate(360deg)}}
+  @keyframes magiaLate{0%,100%{opacity:.55}50%{opacity:1}}
+  /* El sello se dibuja trazo a trazo al entrar */
+  .magia-dibuja .seal-g > *{stroke-dasharray:var(--largo);stroke-dashoffset:var(--largo);animation:magiaTrazo 2.6s cubic-bezier(.6,.1,.2,1) forwards;animation-delay:var(--retraso,0s)}
+  .magia-dibuja g[fill]:not(.seal-g),.magia-dibuja > circle[fill]{opacity:0;animation:magiaAparece 1.4s ease forwards 2.1s}
+  @keyframes magiaTrazo{to{stroke-dashoffset:0}}
+  @keyframes magiaAparece{to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce){
+  .magia-oculto{opacity:1;transform:none;filter:none}
+}
+@media (hover:none),(pointer:coarse){#magia-cursor{display:none}}
