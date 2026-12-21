@@ -1,7 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Primer Paso: tu lectura gratuita | Alquimia Soy</title>
+<meta name="description" content="Escribe cómo te sientes hoy y recibe una lectura cálida y gratuita. Una guía personal, no un diagnóstico.">
+<link rel="canonical" href="https://alquimiasoy.com/primer-paso.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alquimia Soy">
+<meta property="og:title" content="El Primer Paso: tu lectura gratuita | Alquimia Soy">
+<meta property="og:description" content="Escribe cómo te sientes hoy y recibe una lectura cálida y gratuita. Una guía personal, no un diagnóstico.">
+<meta property="og:url" content="https://alquimiasoy.com/primer-paso.html">
+<meta property="og:image" content="https://alquimiasoy.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<title>El Primer Paso — Alquimia Soy</title>
 <style>
   :root{
     --beige:#F1E7D4; --beige-deep:#E9DBC1; --crema:#FBF5EA; --lav:#ECE4F1; --linea:#E4D7BF;
@@ -96,6 +108,8 @@
     .reading{padding:26px 22px}
   }
 </style>
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sello" viewBox="130 30 420 320">
@@ -185,10 +199,10 @@
 
       <div class="rec">
         <div class="rec-head">
-          <h3>Alquimistas para tu momento</h3>
-          <p>Personas verificadas que acompañan justo lo que hoy pide tu atención.</p>
+          <h3>Para acompañar tu momento</h3>
+          <p>Estamos eligiendo a las primeras personas y marcas de Alquimia. Si quieres, te avisamos cuando estén aquí.</p>
         </div>
-        <div class="rec-grid" id="recGrid"></div>
+        <a class="btn btn-ghost" href="registro.html">Quiero que me avisen</a>
       </div>
 
       <div class="next">
@@ -205,7 +219,7 @@
       </div>
 
       <div class="cierre">
-        <a class="btn btn-gold" href="marketplace.html">Ver todos los alquimistas</a>
+        <a class="btn btn-gold" href="sobre.html">Conocer Alquimia</a>
         <button class="btn btn-ghost" id="againBtn">Hacer otra lectura</button>
       </div>
     </div>
@@ -236,28 +250,19 @@
   var PILAR = {
     cuerpo:{ name:'Cuerpo',
       title:'Tu cuerpo te está pidiendo atención.',
-      body:'Lo que sientes hoy también vive en el cuerpo: el cansancio, la tensión, el sueño que no descansa. No es debilidad, es una señal. El primer paso puede ser volver a habitarte con suavidad —respirar, moverte, dormir, nutrirte—. Aquí hay alquimistas que acompañan ese regreso al cuerpo con calma y sin exigencias.' },
+      body:'Lo que sientes hoy también vive en el cuerpo: el cansancio, la tensión, el sueño que no descansa. No es debilidad, es una señal. El primer paso puede ser volver a habitarte con suavidad —respirar, moverte, dormir, nutrirte—. Empieza por un gesto pequeño, con calma y sin exigencias.' },
     mente:{ name:'Mente',
       title:'Tu mente ha estado cargando de más.',
-      body:'Se nota una mente que no para: pensamientos que dan vueltas, decisiones que pesan, un ruido que cuesta acallar. No estás sola en eso. El primer paso es poner un poco de orden y claridad, a tu ritmo. Estos alquimistas trabajan la mente y el propósito para que vuelvas a sentir foco y calma.' },
+      body:'Se nota una mente que no para: pensamientos que dan vueltas, decisiones que pesan, un ruido que cuesta acallar. No estás sola en eso. El primer paso es poner un poco de orden y claridad, a tu ritmo. Hoy basta con elegir una sola cosa.' },
     alma:{ name:'Alma',
       title:'Algo en ti pide sentido y silencio.',
-      body:'Hay momentos en que lo que duele no tiene nombre: un vacío, una búsqueda, un duelo, la sensación de estar un poco perdida. Eso también merece cuidado. El primer paso es hacerle espacio a tu mundo interior, sin prisa. Estos alquimistas acompañan el alma con presencia y ternura.' },
+      body:'Hay momentos en que lo que duele no tiene nombre: un vacío, una búsqueda, un duelo, la sensación de estar un poco perdida. Eso también merece cuidado. El primer paso es hacerle espacio a tu mundo interior, sin prisa. Trátate hoy con la ternura que le darías a alguien que quieres.' },
     planeta:{ name:'Planeta',
       title:'Tu bienestar y el de la tierra van juntos.',
       body:'Sientes el llamado de lo natural, de vivir más consciente y en coherencia con lo que te rodea. Ese vínculo con la tierra también sana. El primer paso es acercarte a prácticas y proyectos que cuidan el planeta mientras te cuidan a ti.' },
     comunidad:{ name:'Comunidad',
       title:'No tienes que sostenerlo sola.',
-      body:'Debajo de lo que sientes hay una necesidad muy humana: ser escuchada, acompañada, pertenecer. Buscar apoyo no te hace débil, te hace sabia. El primer paso es dejar de caminar en soledad. Aquí hay comunidad y personas listas para sostenerte.' }
-  };
-
-  // Alquimistas de ejemplo por pilar (2 c/u) → todos abren perfil-alquimista.html
-  var ALQ = {
-    cuerpo:[['Lucía Fernández','Terapeuta · Cuerpo','LF'],['Amara Wellness','Marca · Cuerpo','AW']],
-    mente:[['Daniel Ocampo','Coach · Mente','DO'],['María Torres','Coach · Mente','MT']],
-    alma:[['Valentina Ríos','Terapeuta · Alma','VR'],['Sofía Mejía','Terapeuta · Alma','SM']],
-    planeta:[['Raíz Consciente','Marca · Planeta','RC'],['Bosque Vivo','Proyecto · Planeta','BV']],
-    comunidad:[['Colectivo Semilla','Proyecto · Comunidad','CS'],['Tejido Común','Proyecto · Comunidad','TC']]
+      body:'Debajo de lo que sientes hay una necesidad muy humana: ser escuchada, acompañada, pertenecer. Buscar apoyo no te hace débil, te hace sabia. El primer paso es dejar de caminar en soledad. Hoy puedes empezar por escribir a alguien de confianza.' }
   };
 
   // Palabras clave → pilar (sin tildes, minúsculas)
@@ -298,15 +303,6 @@
       ? data.body
       : 'Leímos tus palabras con cuidado. Como cada persona es un mundo, empecemos suave por el Alma —tu centro— y desde ahí encontramos tu camino. '+data.body;
 
-    var grid = document.getElementById('recGrid');
-    grid.innerHTML = ALQ[pilar].map(function(a){
-      return '<a class="rc" href="perfil-alquimista.html">'
-        + '<span class="ava">'+a[2]+'</span>'
-        + '<span><span class="rn">'+a[0]+'</span><span class="rt">'+a[1]+'</span></span>'
-        + '<span class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
-        + '</a>';
-    }).join('');
-
     document.getElementById('askBox').classList.add('hidden');
     document.getElementById('resultBox').classList.remove('hidden');
     document.getElementById('topTitle').innerHTML = 'Tu lectura <em>está lista.</em>';
@@ -346,3 +342,6 @@
 </script>
 
 <script src="assets/menu-movil.js" defer></script>
+
+</body>
+</html>

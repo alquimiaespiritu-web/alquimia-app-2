@@ -1,7 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcas y creadores conscientes | Alquimia Soy</title>
+<meta name="description" content="Alquimia Soy está eligiendo a sus marcas fundadoras: velas, hierbas, piedras, cuencos, tarot, libros y arte de Latinoamérica y Europa.">
+<link rel="canonical" href="https://alquimiasoy.com/marketplace.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alquimia Soy">
+<meta property="og:title" content="Marcas y creadores conscientes | Alquimia Soy">
+<meta property="og:description" content="Alquimia Soy está eligiendo a sus marcas fundadoras: velas, hierbas, piedras, cuencos, tarot, libros y arte de Latinoamérica y Europa.">
+<meta property="og:url" content="https://alquimiasoy.com/marketplace.html">
+<meta property="og:image" content="https://alquimiasoy.com/icons/icon-512.png">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-<title>Alquimistas — Alquimia Soy</title>
 <style>
   :root{
     --beige:#F1E7D4; --beige-deep:#E9DBC1; --crema:#FBF5EA; --lav:#ECE4F1; --linea:#E4D7BF;
@@ -79,6 +91,8 @@
   @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} nav.main,.selector.pais{display:none} }
   @media (max-width:600px){ .grid{grid-template-columns:1fr} }
 </style>
+</head>
+<body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sello" viewBox="130 30 420 320">
@@ -127,140 +141,29 @@
   <div class="aq">
     <span class="eyebrow">Alquimistas</span>
     <h1>Encuentra tu alquimista</h1>
-    <p class="sub">Terapeutas, coaches, marcas conscientes y proyectos de planeta. Todos verificados de verdad.</p>
-    <div class="search">
-      <input type="text" id="q" placeholder="Busca por nombre, especialidad o ciudad…">
-      <button class="btn btn-amatista">Buscar</button>
-    </div>
-    <p class="hint">¿No sabes a quién elegir? Empieza por <a href="index.html">El Primer Paso</a> y te recomendamos.</p>
+    <p class="sub">Terapeutas, coaches, marcas conscientes y proyectos de planeta.</p>
+    <p class="hint">¿Buscas algo para ti? Empieza por <a href="primer-paso.html">El Primer Paso</a>.</p>
   </div>
 </section>
 
-<div class="filters">
-  <div class="aq">
-    <div class="frow">
-      <span class="flabel">Tipo</span>
-      <span class="fchip active" data-cat="todos">Todos</span>
-      <span class="fchip" data-cat="terapeuta">Terapeutas</span>
-      <span class="fchip" data-cat="coach">Coaches</span>
-      <span class="fchip" data-cat="marca">Marcas conscientes</span>
-      <span class="fchip" data-cat="proyecto">Proyectos de Planeta</span>
-    </div>
-    <div class="frow">
-      <span class="flabel">Pilar</span>
-      <span class="fchip active" data-pilar="todos">Todos</span>
-      <span class="fchip" data-pilar="cuerpo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/></svg>Cuerpo</span>
-      <span class="fchip" data-pilar="mente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="12,3 21,20 3,20"/><line x1="8.8" y1="9" x2="15.2" y2="9"/></svg>Mente</span>
-      <span class="fchip" data-pilar="alma"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>Alma</span>
-      <span class="fchip" data-pilar="planeta"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="3,4 21,4 12,21"/><line x1="9.35" y1="16" x2="14.65" y2="16"/></svg>Planeta</span>
-      <span class="fchip" data-pilar="comunidad"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><polygon points="3,5 21,5 12,21"/></svg>Comunidad</span>
-    </div>
-  </div>
-</div>
-
 <div class="aq">
-  <div class="count"><span id="count">10</span> alquimistas</div>
-  <div class="grid" id="grid">
-
-    <a class="card" href="perfil-alquimista.html" data-cat="terapeuta" data-pilar="alma">
-      <div class="top"><span class="ava">VR</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificada</span></div>
-      <h3>Valentina Ríos</h3><div class="tipo">Terapeuta · Alma</div>
-      <p class="desc">Sanación con sonido y respiración consciente.</p>
-      <p class="meta">Medellín · Online y presencial</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="coach" data-pilar="mente">
-      <div class="top"><span class="ava">DO</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificado</span></div>
-      <h3>Daniel Ocampo</h3><div class="tipo">Coach · Mente</div>
-      <p class="desc">Propósito y claridad para emprender sin quemarte.</p>
-      <p class="meta">Utrecht · Online</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="marca" data-pilar="planeta">
-      <div class="top"><span class="ava">RC</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificada</span></div>
-      <h3>Raíz Consciente</h3><div class="tipo">Marca · Planeta</div>
-      <p class="desc">Cosmética natural, sin residuos y sin crueldad.</p>
-      <p class="meta">Colombia · Envíos a la UE</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="proyecto" data-pilar="comunidad">
-      <div class="top"><span class="ava">CS</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificado</span></div>
-      <h3>Colectivo Semilla</h3><div class="tipo">Proyecto · Comunidad</div>
-      <p class="desc">Reforestación y educación ambiental en comunidad.</p>
-      <p class="meta">Latinoamérica</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="terapeuta" data-pilar="cuerpo">
-      <div class="top"><span class="ava">LF</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificada</span></div>
-      <h3>Lucía Fernández</h3><div class="tipo">Terapeuta · Cuerpo</div>
-      <p class="desc">Yoga terapéutico y movimiento consciente.</p>
-      <p class="meta">Buenos Aires · Online</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="coach" data-pilar="mente">
-      <div class="top"><span class="ava">MT</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificada</span></div>
-      <h3>María Torres</h3><div class="tipo">Coach · Mente</div>
-      <p class="desc">Claridad emocional y manejo del estrés.</p>
-      <p class="meta">Ciudad de México · Online</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="proyecto" data-pilar="planeta">
-      <div class="top"><span class="ava">BV</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificado</span></div>
-      <h3>Bosque Vivo</h3><div class="tipo">Proyecto · Planeta</div>
-      <p class="desc">Conservación y turismo regenerativo.</p>
-      <p class="meta">Chile</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="marca" data-pilar="cuerpo">
-      <div class="top"><span class="ava">AW</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificada</span></div>
-      <h3>Amara Wellness</h3><div class="tipo">Marca · Cuerpo</div>
-      <p class="desc">Suplementos naturales y rituales de bienestar.</p>
-      <p class="meta">España · Envíos a la UE</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="terapeuta" data-pilar="alma">
-      <div class="top"><span class="ava">SM</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificada</span></div>
-      <h3>Sofía Mejía</h3><div class="tipo">Terapeuta · Alma</div>
-      <p class="desc">Constelaciones familiares y acompañamiento en duelo.</p>
-      <p class="meta">Medellín · Presencial</p><span class="ver">Ver perfil →</span>
-    </a>
-
-    <a class="card" href="perfil-alquimista.html" data-cat="proyecto" data-pilar="comunidad">
-      <div class="top"><span class="ava">TC</span><span class="verif"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>Verificado</span></div>
-      <h3>Tejido Común</h3><div class="tipo">Proyecto · Comunidad</div>
-      <p class="desc">Círculos de mujeres y redes de apoyo mutuo.</p>
-      <p class="meta">Latinoamérica</p><span class="ver">Ver perfil →</span>
-    </a>
-
+  <div style="background:#fff;border:1px solid var(--linea);border-radius:22px;padding:54px 28px;margin:34px 0 70px;text-align:center">
+    <h2 style="font-size:1.7rem;margin-bottom:12px">Estamos eligiendo a nuestras marcas fundadoras</h2>
+    <p style="color:var(--muted);max-width:54ch;margin:0 auto 26px">Pronto encontrarás aquí velas rituales, hierbas, piedras, cuencos, tarot, libros y arte de creadores de Latinoamérica y Europa. ¿Quieres ser una de las primeras?</p>
+    <a class="btn btn-amatista" href="registro.html">Quiero participar</a>
   </div>
 </div>
 
 <footer>
   <div class="aq foot">
     <span style="display:flex;align-items:center;gap:10px"><svg class="sello" style="width:34px;height:34px"><use href="#sello"/></svg><b>ALQUIMIA SOY</b></span>
-    <span>Verificación real · sin cifras infladas</span>
+    <span>Transformar propósito en impacto</span>
   </div>
 </footer>
 
-<script>
-  var curCat='todos', curPilar='todos';
-  var cards=[].slice.call(document.querySelectorAll('.card'));
-  var q=document.getElementById('q'), countEl=document.getElementById('count'), grid=document.getElementById('grid');
-  function apply(){
-    var term=(q.value||'').toLowerCase().trim(); var shown=0;
-    cards.forEach(function(c){
-      var okCat=curCat==='todos'||c.getAttribute('data-cat')===curCat;
-      var okPil=curPilar==='todos'||c.getAttribute('data-pilar')===curPilar;
-      var okQ=!term||c.textContent.toLowerCase().indexOf(term)>-1;
-      var show=okCat&&okPil&&okQ; c.style.display=show?'':'none'; if(show)shown++;
-    });
-    countEl.textContent=shown;
-    var e=document.getElementById('empty'); if(e)e.remove();
-    if(shown===0){var d=document.createElement('div');d.className='empty';d.id='empty';d.textContent='No hay alquimistas con esos filtros todavía. Prueba con otros.';grid.appendChild(d);}
-  }
-  document.querySelectorAll('.fchip[data-cat]').forEach(function(ch){ch.addEventListener('click',function(){curCat=ch.getAttribute('data-cat');document.querySelectorAll('.fchip[data-cat]').forEach(function(x){x.classList.remove('active');});ch.classList.add('active');apply();});});
-  document.querySelectorAll('[data-pilar].fchip').forEach(function(ch){ch.addEventListener('click',function(){curPilar=ch.getAttribute('data-pilar');document.querySelectorAll('[data-pilar].fchip').forEach(function(x){x.classList.remove('active');});ch.classList.add('active');apply();});});
-  q.addEventListener('input',apply);
-</script>
+
 
 <script src="assets/menu-movil.js" defer></script>
+
+</body>
+</html>

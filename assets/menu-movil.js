@@ -33,6 +33,13 @@
         '.mm-nav.mm-open{display:flex !important}' +
         '.mm-nav a{padding:13px 2px;font-size:1.06rem;width:100%;border-top:1px solid rgba(224,195,133,.14)}' +
         '.mm-nav a:first-child{border-top:none}' +
+      '}' +
+      // En teléfonos estrechos, compacta la barra para que el botón del menú quepa en pantalla
+      '@media(max-width:480px){' +
+        'header.bar .bar-in,.nbar .naq{gap:8px}' +
+        'header.bar .brand{gap:7px}header.bar .brand b{font-size:.95rem;letter-spacing:.05em}header.bar .brand .sello{width:30px;height:30px}' +
+        'header.bar .bar-right{gap:7px}header.bar .selector{padding:5px 9px;font-size:.82rem}' +
+        'header.bar .avatar,header.bar .avatar-nav{width:33px;height:33px}.mm-btn{padding:4px;margin-left:0}' +
       '}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
