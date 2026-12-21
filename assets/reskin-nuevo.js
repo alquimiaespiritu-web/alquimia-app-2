@@ -46,7 +46,6 @@
         '<nav class="nnav">' +
           '<a href="marketplace.html"' + activo('marketplace.html') + '>Tienda</a>' +
           '<a href="primer-paso.html"' + activo('primer-paso.html') + '>Primer Paso</a>' +
-          '<a href="registro.html"' + activo('registro.html') + '>Creadores</a>' +
           '<a href="noticias.html"' + activo('noticias.html') + '>Blog</a>' +
         '</nav>' +
         '<div class="nright">' +

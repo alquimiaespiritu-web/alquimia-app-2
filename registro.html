@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vende tus piezas en Alquimia | Creadores | Alquimia Soy</title>
-<meta name="description" content="Artesanas, talleres y marcas de Latinoamérica y Europa: presenta tus herramientas para el ritual en la tienda de Alquimia Soy.">
+<title>Trabaja con Alquimia | Alquimia Soy</title>
+<meta name="description" content="¿Creas piezas con intención? Artesanas, talleres y marcas de Latinoamérica y Europa: cuéntanos qué haces para la tienda de Alquimia Soy.">
 <link rel="canonical" href="https://alquimiasoy.com/registro.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Alquimia Soy">
-<meta property="og:title" content="Vende tus piezas en Alquimia | Creadores | Alquimia Soy">
-<meta property="og:description" content="Artesanas, talleres y marcas de Latinoamérica y Europa: presenta tus herramientas para el ritual en la tienda de Alquimia Soy.">
+<meta property="og:title" content="Trabaja con Alquimia | Alquimia Soy">
+<meta property="og:description" content="¿Creas piezas con intención? Artesanas, talleres y marcas de Latinoamérica y Europa: cuéntanos qué haces para la tienda de Alquimia Soy.">
 <meta property="og:url" content="https://alquimiasoy.com/registro.html">
 <meta property="og:image" content="https://alquimiasoy.com/icons/icon-512.png">
 <meta name="twitter:card" content="summary">
@@ -74,12 +74,29 @@
   .step h4{font-family:var(--serif);color:var(--plum);font-size:1.15rem;font-weight:500}
   .step p{color:var(--muted);font-size:.94rem;margin-top:8px}
 
+  .trabaja{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:start;padding:40px 0 80px}
+  .trabaja-txt h2{font-size:1.6rem;margin-bottom:14px}
+  .trabaja-txt ul{list-style:none;padding:0;margin:0}
+  .trabaja-txt li{padding:8px 0 8px 26px;position:relative;color:var(--tinta)}
+  .trabaja-txt li::before{content:"✦";position:absolute;left:0;color:var(--oro)}
+  .trabaja-txt .nota{color:var(--muted);font-size:.94rem;margin-top:18px}
+  .panel{background:var(--crema);border:1px solid var(--linea);border-radius:22px;padding:30px}
+  .field{margin-bottom:16px;border:none;padding:0}
+  .field label,.field legend{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oro-osc);font-weight:700;margin-bottom:7px}
+  .field input,.field textarea{width:100%;border:1px solid var(--linea);border-radius:14px;padding:12px 15px;font-family:var(--sans);font-size:1rem}
+  .field textarea{resize:vertical;min-height:120px}
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .opcs{display:flex;flex-wrap:wrap;gap:8px}
+  .field label.opc{display:inline-flex;margin:0;align-items:center;gap:7px;border:1px solid rgba(224,195,133,.3);border-radius:999px;padding:7px 13px;font-size:.9rem;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:600;color:var(--tinta)}
+  .field label.opc input{width:auto;padding:0;margin:0;accent-color:var(--oro)}
+  .ok{margin-top:14px;text-align:center;color:var(--oro-claro);font-weight:700}
   footer{background:var(--beige-deep);border-top:1px solid var(--linea);padding:40px 0}
   .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.9rem}
   .foot b{font-family:var(--serif);color:var(--plum);letter-spacing:.12em}
-  @media (max-width:820px){ .choices{grid-template-columns:1fr} .steps{grid-template-columns:1fr} nav.main,.selector.pais{display:none} }
+  @media (max-width:820px){ .trabaja,.dos{grid-template-columns:1fr} .choices{grid-template-columns:1fr} .steps{grid-template-columns:1fr} nav.main,.selector.pais{display:none} }
 </style>
 <link rel="stylesheet" href="assets/magia.css">
+<link rel="stylesheet" href="assets/tienda.css">
 </head>
 <body>
 
@@ -116,7 +133,6 @@
     <nav class="main">
       <a href="marketplace.html">Tienda</a>
       <a href="primer-paso.html">Primer Paso</a>
-      <a href="registro.html" class="active">Creadores</a>
       <a href="noticias.html">Blog</a>
     </nav>
     <div class="bar-right">
@@ -128,58 +144,46 @@
 
 <section class="head">
   <div class="aq">
-    <span class="eyebrow">Creadores</span>
-    <h1>Vende tus piezas en Alquimia</h1>
-    <p class="sub">Buscamos artesanas, talleres y marcas de Latinoamérica y Europa que crean herramientas para el ritual con intención y respeto por la tradición.</p>
+    <span class="eyebrow">Trabaja con Alquimia</span>
+    <h1>¿Creas piezas con intención?</h1>
+    <p class="sub">Elegimos a mano cada producto de la tienda. Si eres artesana, taller o marca de Latinoamérica o Europa, cuéntanos qué haces y te escribimos si encaja con Alquimia.</p>
   </div>
 </section>
 
 <div class="aq">
-  <div class="choices">
-
-    <div class="choice seller">
-      <span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l1.9 5.2L19 9l-4.2 3 1.5 5.4L12 14.7 7.7 17.4 9.2 12 5 9l5.1-.8L12 3z"/></svg></span>
-      <span class="eyebrow" style="margin-bottom:6px">Creadora</span>
-      <h2>Vengo a vender</h2>
-      <p class="lead"><strong style="color:var(--plum)">Creo piezas con intención.</strong> Crea tu perfil con tu historia y tus productos. Lo revisamos y, si encaja con Alquimia, tus piezas aparecen en la tienda.</p>
+  <div class="trabaja">
+    <div class="trabaja-txt">
+      <h2>Cómo elegimos</h2>
       <ul>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Tu perfil de creadora, con tu historia y tu origen</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Tus productos en la categoría que les corresponde</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Tú preparas y envías cada pedido</li>
+        <li>Piezas hechas con intención y respeto por la tradición</li>
+        <li>Origen claro: quién la hace, dónde y con qué</li>
+        <li>Sin promesas milagrosas ni curas</li>
+        <li>Capacidad de enviar a Europa o Sudamérica</li>
       </ul>
-      <div class="founder">✦ Programa Fundadores: las primeras 20 personas, 0% de comisión por 3 meses</div>
-      <div class="cta"><a class="btn btn-oro btn-block" style="width:100%" href="create-profile.html">Crear mi perfil de creadora</a></div>
+      <p class="nota">Leemos cada mensaje. Si tu propuesta encaja, te escribimos para conocer tus piezas y acordar las condiciones.</p>
     </div>
 
-    <div class="choice">
-      <span class="ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4-3-7-5.4-7-9a3.6 3.6 0 0 1 7-1.2A3.6 3.6 0 0 1 19 12c0 3.6-3 6-7 9z"/></svg></span>
-      <span class="eyebrow" style="margin-bottom:6px">Compradora</span>
-      <h2>Vengo a comprar</h2>
-      <p class="lead"><strong style="color:var(--plum)">Busco herramientas para mi ritual.</strong> Crea tu cuenta y sé de las primeras en conocer la tienda.</p>
-      <ul>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Piezas de creadoras reales, con origen claro</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Una guía según la intención de tu ritual</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>Envíos en Europa y Sudamérica</li>
-      </ul>
-      <div class="cta"><a class="btn btn-amatista btn-block" style="width:100%" href="comprador.html">Crear mi cuenta</a></div>
-    </div>
-
+    <form name="trabaja" method="POST" action="/registro.html?enviado=1" data-netlify="true" netlify-honeypot="bot-field" class="panel">
+      <input type="hidden" name="form-name" value="trabaja">
+      <p hidden><label>No llenar: <input name="bot-field"></label></p>
+      <div class="field"><label for="f-nombre">Tu nombre</label><input id="f-nombre" type="text" name="nombre" required maxlength="80" autocomplete="name"></div>
+      <div class="field"><label for="f-marca">Marca o taller</label><input id="f-marca" type="text" name="marca" maxlength="80"></div>
+      <div class="dos">
+        <div class="field"><label for="f-email">Correo</label><input id="f-email" type="email" name="email" required maxlength="120" autocomplete="email"></div>
+        <div class="field"><label for="f-pais">País</label><input id="f-pais" type="text" name="pais" required maxlength="60" autocomplete="country-name"></div>
+      </div>
+      <fieldset class="field"><legend>¿Qué creas?</legend><div class="opcs"><label class="opc"><input type="checkbox" name="categorias" value="cuencos"><span>Cuencos e instrumentos rituales</span></label><label class="opc"><input type="checkbox" name="categorias" value="piedras"><span>Piedras y joyería</span></label><label class="opc"><input type="checkbox" name="categorias" value="tarot"><span>Tarot y oráculos</span></label><label class="opc"><input type="checkbox" name="categorias" value="libros"><span>Libros</span></label><label class="opc"><input type="checkbox" name="categorias" value="arte"><span>Arte</span></label><label class="opc"><input type="checkbox" name="categorias" value="hierbas"><span>Hierbas y sahumerios</span></label></div></fieldset>
+      <div class="field"><label for="f-web">Instagram o web</label><input id="f-web" type="text" name="web" maxlength="200" placeholder="@tumarca o https://..."></div>
+      <div class="field"><label for="f-msg">Cuéntanos de tus piezas</label><textarea id="f-msg" name="mensaje" rows="5" required maxlength="2000" placeholder="Qué haces, cómo lo haces y de dónde viene."></textarea></div>
+      <button type="submit" class="btn btn-oro" style="width:100%;justify-content:center">Enviar mi propuesta</button>
+      <p class="ok" id="f-ok" hidden>Gracias. Recibimos tu propuesta y te escribimos pronto.</p>
+    </form>
   </div>
 </div>
 
-<section class="how">
-  <div class="aq">
-    <div class="sec-head">
-      <span class="eyebrow">Cómo funciona</span>
-      <h2>De tu taller a la tienda</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="num">01</div><h4>Crea tu perfil</h4><p>Cuenta tu historia, sube fotos y presenta tus piezas.</p></div>
-      <div class="step"><div class="num">02</div><h4>Lo revisamos</h4><p>Conocemos cada marca antes de que entre: origen claro y sin promesas milagrosas.</p></div>
-      <div class="step"><div class="num">03</div><h4>Vende con intención</h4><p>Tus piezas aparecen en la tienda. Tú preparas y envías cada pedido, en Europa o Sudamérica.</p></div>
-    </div>
-  </div>
-</section>
+<script>
+  if (new URLSearchParams(location.search).get('enviado')) { var ok=document.getElementById('f-ok'); if (ok) { ok.hidden=false; ok.scrollIntoView({block:'center'}); } }
+</script>
 
 <footer>
   <div class="aq foot">
@@ -191,5 +195,6 @@
 <script src="assets/menu-movil.js" defer></script>
 
 <script src="assets/magia.js" defer></script>
+<script src="assets/tienda.js" defer></script>
 </body>
 </html>
