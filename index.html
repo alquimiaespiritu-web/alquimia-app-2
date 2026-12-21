@@ -211,6 +211,14 @@
     nav.main,.selector.pais{display:none}
   }
   @media (max-width:560px){ .grid-alq{grid-template-columns:1fr} .foot-bottom{flex-direction:column} }
+  /* Categorías de la tienda: las cinco dimensiones del sello */
+  .cats{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:10px}
+  .cat{flex:1 1 190px;max-width:260px;background:var(--crema);border:1px solid var(--linea);border-radius:20px;padding:26px 20px;text-align:center}
+  .cat svg{color:var(--oro-osc)}
+  .cat h3{font-size:1.25rem;margin:12px 0 6px}
+  .cat .fr{font-family:var(--serif);font-style:italic;color:var(--amatista);font-size:1rem;line-height:1.4}
+  .cat .pr{color:var(--muted);font-size:.92rem;line-height:1.55;margin-top:10px}
+  @media (max-width:520px){.cat{flex-basis:100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -370,13 +378,6 @@
       <span class="chip" data-i18n="tipo.marcas">Marcas conscientes</span>
       <span class="chip" data-i18n="tipo.proyectos">Proyectos de Planeta</span>
     </div>
-    <div class="pilares">
-      <div class="pilar"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/></svg></span><span data-i18n="pilar.cuerpo">Cuerpo</span></div>
-      <div class="pilar"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="12,3 21,20 3,20"/><line x1="8.8" y1="9" x2="15.2" y2="9"/></svg></span><span data-i18n="pilar.mente">Mente</span></div>
-      <div class="pilar"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg></span><span data-i18n="pilar.alma">Alma</span></div>
-      <div class="pilar"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="3,4 21,4 12,21"/><line x1="9.35" y1="16" x2="14.65" y2="16"/></svg></span><span data-i18n="pilar.planeta">Planeta</span></div>
-      <div class="pilar"><span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><polygon points="3,5 21,5 12,21"/></svg></span><span data-i18n="pilar.comunidad">Comunidad</span></div>
-    </div>
   </div>
 </section>
 
@@ -387,14 +388,12 @@
       <h2 data-i18n="dest.title">Estamos eligiendo a nuestras marcas fundadoras</h2>
       <p data-i18n="dest.p">Pronto encontrarás aquí productos esotéricos, libros y arte de creadores de Latinoamérica y Europa. ¿Quieres ser una de las primeras marcas?</p>
     </div>
-    <div class="chips">
-      <span class="chip" data-i18n="cat.velas">Velas rituales</span>
-      <span class="chip" data-i18n="cat.hierbas">Hierbas</span>
-      <span class="chip" data-i18n="cat.piedras">Piedras y joyas</span>
-      <span class="chip" data-i18n="cat.cuencos">Cuencos</span>
-      <span class="chip" data-i18n="cat.tarot">Tarot y oráculos</span>
-      <span class="chip" data-i18n="cat.libros">Libros</span>
-      <span class="chip" data-i18n="cat.arte">Arte</span>
+    <div class="cats">
+      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/></svg><h3 data-i18n="pilar.cuerpo">Cuerpo</h3><p class="fr" data-i18n="cat.cuerpo.f">Lo que llevas y lo que te cuida</p><p class="pr" data-i18n="cat.cuerpo.p">Joyas de piedras, jabones, sales y baños de hierbas</p></div>
+      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 21,20 3,20"/><line x1="8.8" y1="9" x2="15.2" y2="9"/></svg><h3 data-i18n="pilar.mente">Mente</h3><p class="fr" data-i18n="cat.mente.f">Lo que aclara</p><p class="pr" data-i18n="cat.mente.p">Libros, diarios, inciensos y meditaciones</p></div>
+      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg><h3 data-i18n="pilar.alma">Alma</h3><p class="fr" data-i18n="cat.alma.f">Lo que enciende</p><p class="pr" data-i18n="cat.alma.p">Velas rituales, tarot, péndulos y cuencos tibetanos</p></div>
+      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="3,4 21,4 12,21"/><line x1="9.35" y1="16" x2="14.65" y2="16"/></svg><h3 data-i18n="pilar.planeta">Planeta</h3><p class="fr" data-i18n="cat.planeta.f">Lo que nace de la tierra</p><p class="pr" data-i18n="cat.planeta.p">Minerales, hierbas, sahumerios y cerámica</p></div>
+      <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="3,5 21,5 12,21"/></svg><h3 data-i18n="pilar.comunidad">Comunidad</h3><p class="fr" data-i18n="cat.comunidad.f">Lo que nos une</p><p class="pr" data-i18n="cat.comunidad.p">Arte, tejidos, piezas de autora y regalos</p></div>
     </div>
     <div style="text-align:center;margin-top:40px"><a class="btn btn-amatista" href="registro.html" data-i18n="dest.btn">Quiero participar</a></div>
   </div>
@@ -472,7 +471,7 @@
       "paso3.h":"Transforma","paso3.p":"Reserva sesiones, entra a la Escuela y camina acompañada por la Comunidad.",
       "alq.title":"Encuentra tu alquimista","alq.p":"No es solo terapia. Un alquimista puede ser una terapeuta, una coach, una marca consciente o un proyecto que cuida el planeta.",
       "pilar.cuerpo":"Cuerpo","pilar.mente":"Mente","pilar.alma":"Alma","pilar.planeta":"Planeta","pilar.comunidad":"Comunidad",
-      "dest.btn":"Quiero participar","cat.velas":"Velas rituales","cat.hierbas":"Hierbas","cat.piedras":"Piedras y joyas","cat.cuencos":"Cuencos","cat.tarot":"Tarot y oráculos","cat.libros":"Libros","cat.arte":"Arte",
+      "dest.btn":"Quiero participar","cat.cuerpo.f":"Lo que llevas y lo que te cuida","cat.cuerpo.p":"Joyas de piedras, jabones, sales y baños de hierbas","cat.mente.f":"Lo que aclara","cat.mente.p":"Libros, diarios, inciensos y meditaciones","cat.alma.f":"Lo que enciende","cat.alma.p":"Velas rituales, tarot, péndulos y cuencos tibetanos","cat.planeta.f":"Lo que nace de la tierra","cat.planeta.p":"Minerales, hierbas, sahumerios y cerámica","cat.comunidad.f":"Lo que nos une","cat.comunidad.p":"Arte, tejidos, piezas de autora y regalos",
       "dest.eyebrow":"Marcas fundadoras","dest.title":"Estamos eligiendo a nuestras marcas fundadoras","dest.p":"Pronto encontrarás aquí productos esotéricos, libros y arte de creadores de Latinoamérica y Europa. ¿Quieres ser una de las primeras marcas?",
       "hon.eyebrow":"Nuestro sello","hon.title":"La honestidad es el diferencial","hon.p":"Preferimos empezar con pocas marcas y conocerlas bien. Aquí solo verás personas y productos reales.",
       "val1":"Personas y marcas reales","val2":"Origen claro de cada producto","val3":"Sin promesas milagrosas",
@@ -495,7 +494,7 @@
       "paso3.h":"Transform","paso3.p":"Book sessions, join the School and walk accompanied by the Community.",
       "alq.title":"Find your alchemist","alq.p":"It's not just therapy. An alchemist can be a therapist, a coach, a conscious brand or a project that cares for the planet.",
       "pilar.cuerpo":"Body","pilar.mente":"Mind","pilar.alma":"Soul","pilar.planeta":"Planet","pilar.comunidad":"Community",
-      "dest.btn":"I want to take part","cat.velas":"Ritual candles","cat.hierbas":"Herbs","cat.piedras":"Stones and jewellery","cat.cuencos":"Singing bowls","cat.tarot":"Tarot and oracles","cat.libros":"Books","cat.arte":"Art",
+      "dest.btn":"I want to take part","cat.cuerpo.f":"What you wear and what cares for you","cat.cuerpo.p":"Stone jewellery, soaps, salts and herbal baths","cat.mente.f":"What brings clarity","cat.mente.p":"Books, journals, incense and meditations","cat.alma.f":"What lights you up","cat.alma.p":"Ritual candles, tarot, pendulums and singing bowls","cat.planeta.f":"What is born of the earth","cat.planeta.p":"Minerals, herbs, smudge bundles and ceramics","cat.comunidad.f":"What brings us together","cat.comunidad.p":"Art, textiles, one-of-a-kind pieces and gifts",
       "dest.eyebrow":"Founding brands","dest.title":"We are choosing our founding brands","dest.p":"Soon you will find esoteric products, books and art here, by makers from Latin America and Europe. Would you like to be one of the first brands?",
       "hon.eyebrow":"Our seal","hon.title":"Honesty is the difference","hon.p":"We would rather start with a few brands and get to know them well. You will only see real people and products here.",
       "val1":"Real people and brands","val2":"Clear origin for every product","val3":"No miracle promises",
@@ -518,7 +517,7 @@
       "paso3.h":"Transformeer","paso3.p":"Boek sessies, ga naar de School en loop begeleid door de Gemeenschap.",
       "alq.title":"Vind jouw alchemist","alq.p":"Het is niet alleen therapie. Een alchemist kan een therapeut, een coach, een bewust merk of een project zijn dat voor de planeet zorgt.",
       "pilar.cuerpo":"Lichaam","pilar.mente":"Geest","pilar.alma":"Ziel","pilar.planeta":"Planeet","pilar.comunidad":"Gemeenschap",
-      "dest.btn":"Ik doe mee","cat.velas":"Rituele kaarsen","cat.hierbas":"Kruiden","cat.piedras":"Stenen en sieraden","cat.cuencos":"Klankschalen","cat.tarot":"Tarot en orakels","cat.libros":"Boeken","cat.arte":"Kunst",
+      "dest.btn":"Ik doe mee","cat.cuerpo.f":"Wat je draagt en wat voor je zorgt","cat.cuerpo.p":"Sieraden met stenen, zepen, zouten en kruidenbaden","cat.mente.f":"Wat helderheid geeft","cat.mente.p":"Boeken, dagboeken, wierook en meditaties","cat.alma.f":"Wat je raakt","cat.alma.p":"Rituele kaarsen, tarot, pendels en klankschalen","cat.planeta.f":"Wat uit de aarde komt","cat.planeta.p":"Mineralen, kruiden, rookbundels en keramiek","cat.comunidad.f":"Wat ons verbindt","cat.comunidad.p":"Kunst, textiel, unieke stukken en cadeaus",
       "dest.eyebrow":"Eerste merken","dest.title":"We kiezen onze eerste merken","dest.p":"Binnenkort vind je hier esoterische producten, boeken en kunst van makers uit Latijns-Amerika en Europa. Wil jij een van de eerste merken zijn?",
       "hon.eyebrow":"Ons zegel","hon.title":"Eerlijkheid is het verschil","hon.p":"We beginnen liever met een paar merken die we goed leren kennen. Je ziet hier alleen echte mensen en producten.",
       "val1":"Echte mensen en merken","val2":"Duidelijke herkomst van elk product","val3":"Geen wonderbeloftes",

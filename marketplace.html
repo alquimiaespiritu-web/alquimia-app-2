@@ -90,6 +90,14 @@
 
   @media (max-width:900px){ .grid{grid-template-columns:repeat(2,1fr)} nav.main,.selector.pais{display:none} }
   @media (max-width:600px){ .grid{grid-template-columns:1fr} }
+  /* Categorías de la tienda: las cinco dimensiones del sello */
+  .cats{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin-top:10px}
+  .cat{flex:1 1 190px;max-width:260px;background:var(--crema);border:1px solid var(--linea);border-radius:20px;padding:26px 20px;text-align:center}
+  .cat svg{color:var(--oro-osc)}
+  .cat h3{font-size:1.25rem;margin:12px 0 6px}
+  .cat .fr{font-family:var(--serif);font-style:italic;color:var(--amatista);font-size:1rem;line-height:1.4}
+  .cat .pr{color:var(--muted);font-size:.92rem;line-height:1.55;margin-top:10px}
+  @media (max-width:520px){.cat{flex-basis:100%;max-width:none}}
 </style>
 </head>
 <body>
@@ -145,6 +153,16 @@
     <p class="hint">¿Buscas algo para ti? Empieza por <a href="primer-paso.html">El Primer Paso</a>.</p>
   </div>
 </section>
+
+<div class="aq" style="padding-top:34px">
+  <div class="cats">
+    <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/></svg><h3>Cuerpo</h3><p class="fr">Lo que llevas y lo que te cuida</p><p class="pr">Joyas de piedras, jabones, sales y baños de hierbas</p></div>
+    <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="12,3 21,20 3,20"/><line x1="8.8" y1="9" x2="15.2" y2="9"/></svg><h3>Mente</h3><p class="fr">Lo que aclara</p><p class="pr">Libros, diarios, inciensos y meditaciones</p></div>
+    <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg><h3>Alma</h3><p class="fr">Lo que enciende</p><p class="pr">Velas rituales, tarot, péndulos y cuencos tibetanos</p></div>
+    <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="3,4 21,4 12,21"/><line x1="9.35" y1="16" x2="14.65" y2="16"/></svg><h3>Planeta</h3><p class="fr">Lo que nace de la tierra</p><p class="pr">Minerales, hierbas, sahumerios y cerámica</p></div>
+    <div class="cat"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><polygon points="3,5 21,5 12,21"/></svg><h3>Comunidad</h3><p class="fr">Lo que nos une</p><p class="pr">Arte, tejidos, piezas de autora y regalos</p></div>
+  </div>
+</div>
 
 <div class="aq">
   <div style="background:#fff;border:1px solid var(--linea);border-radius:22px;padding:54px 28px;margin:34px 0 70px;text-align:center">
