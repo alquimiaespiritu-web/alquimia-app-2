@@ -21,9 +21,57 @@
     'El Primer Paso: elige la intención de tu ritual': 'The First Step: choose the intention of your ritual',
     'Blog de bienestar y propósito': 'Wellbeing and purpose blog', 'Producto': 'Product',
 
+    /* Comunidad */
+    'Comunidad consciente en español': 'A conscious community',
+    'Conoce otros': 'Meet other',
+    'alquimistas': 'alchemists',
+    'Haz preguntas, conversa y encuentra personas que recorren su propio camino.': 'Ask questions, talk and find people walking their own path.',
+    'Haz preguntas, conversa y encuentra personas que recorren su propio camino. Aquí nadie camina en soledad.': 'Ask questions, talk and find people walking their own path. Here, nobody walks alone.',
+    'Entrar a la comunidad': 'Enter the community',
+    'Cómo nos acompañamos': 'How we support each other',
+    'Formas de estar en comunidad': 'Ways to be in community',
+    'Distintas puertas para conectar, según lo que necesites hoy.': 'Different doors to connect, depending on what you need today.',
+    'Conversaciones': 'Conversations',
+    'Un lugar para hablar sin juicios, hacer preguntas y encontrar respuestas en compañía.': 'A place to talk without judgement, ask questions and find answers together.',
+    'Círculos de apoyo': 'Support circles',
+    'Encuentros para compartir lo que llevas dentro y sentir compañía de verdad.': 'Gatherings to share what you carry inside and feel truly accompanied.',
+    'Encuentros y eventos': 'Gatherings and events',
+    'Talleres, charlas y celebraciones para tejer comunidad, en línea y en persona.': 'Workshops, talks and celebrations to weave community, online and in person.',
+    'Muy pronto': 'Coming soon',
+    'Nuestros acuerdos': 'Our agreements',
+    'Un espacio seguro': 'A safe space',
+    'Sin juicios': 'No judgement',
+    'Confidencialidad': 'Confidentiality',
+    'Escucha real': 'Real listening',
+    'Apoyo mutuo': 'Mutual support',
+    'Trata a las demás personas con respeto. No se permiten insultos, acoso ni discriminación.': 'Treat others with respect. Insults, harassment and discrimination are not allowed.',
+    'Lo que se cuenta aquí se queda aquí: no copies ni compartas fuera mensajes, imágenes o datos de otras personas.': 'What is shared here stays here: do not copy or share messages, images or details of other people elsewhere.',
+    'Habla desde tu experiencia y la tradición. No prometas curas ni resultados.': 'Speak from your experience and tradition. Do not promise cures or results.',
+    'La comunidad no reemplaza a profesionales de la salud. Si estás en peligro o en crisis, llama al número de emergencias de tu país (112 en la Unión Europea).': 'The community does not replace health professionals. If you are in danger or in crisis, call the emergency number in your country (112 in the European Union).',
+    'Sube solo imágenes tuyas o que puedas compartir. No se permite contenido sexual, violento ni ilegal.': 'Only upload images that are yours or that you may share. Sexual, violent or illegal content is not allowed.',
+    'No se permite publicidad ni spam.': 'Advertising and spam are not allowed.',
+    'Es un espacio para personas de 18 años o más.': 'This is a space for people aged 18 or over.',
+    'Puedes reportar cualquier mensaje. Alquimia puede borrar contenido o bloquear a quien no cumpla estas normas. Si crees que fue un error, escríbenos a alquimiaespiritu@gmail.com.': 'You can report any message. Alquimia may delete content or block anyone who breaks these rules. If you think it was a mistake, write to alquimiaespiritu@gmail.com.',
+    'Cargando…': 'Loading…',
+    'Comunidad que se acompaña': 'A community that supports each other',
+
     /* Pilares e intenciones */
     'Cuerpo': 'Body', 'Mente': 'Mind', 'Alma': 'Soul', 'Tierra': 'Earth', 'Comunidad': 'Community',
     'Limpieza': 'Cleansing', 'Protección': 'Protection', 'Abundancia': 'Abundance', 'Amor propio': 'Self-love', 'Abrir caminos': 'Opening paths', 'Calma': 'Calm',
+
+    /* Buscadores y guía de la tienda */
+    'Rituales, espiritualidad y productos esotéricos': 'Rituals, spirituality and esoteric products',
+    'Tienda esotérica online: tarot, piedras, incienso y rituales': 'Online esoteric shop: tarot, stones, incense and rituals',
+    'El Primer Paso: rituales de limpieza, protección y abundancia': 'The First Step: rituals for cleansing, protection and abundance',
+    'Blog de autoconocimiento y crecimiento personal': 'Self-knowledge and personal growth blog',
+    'Qué encontrarás en nuestra tienda esotérica': 'What you will find in our esoteric shop',
+    'Estamos preparando una selección para acompañar tus rituales y tu conexión con el cuerpo, la mente, el alma y la tierra. Elegimos cada pieza con intención, entre Latinoamérica y Europa.': 'We are preparing a selection to accompany your rituals and your connection with the body, the mind, the soul and the earth. We choose each piece with intention, between Latin America and Europe.',
+    'Hablamos de tradición e intención: ninguna pieza cura ni garantiza resultados. ¿No sabes por dónde empezar?': 'We speak of tradition and intention: no piece cures or guarantees results. Not sure where to start?',
+    'Cartas del tarot, oráculos y runas para hacerte buenas preguntas y mirar hacia adentro.': 'Tarot cards, oracles and runes to ask yourself good questions and look within.',
+    'Minerales en bruto o pulidos y joyas hechas a mano, como cuarzo rosa, amatista o turmalina negra, cada uno con su historia y su tradición.': 'Raw or polished minerals and handmade jewellery, such as rose quartz, amethyst or black tourmaline, each with its own history and tradition.',
+    'Sahumerios, incienso, copal y resinas que muchas tradiciones usan en sus rituales de limpieza.': 'Smudging bundles, incense, copal and resins that many traditions use in their cleansing rituals.',
+    'Campanas, tingshas y tambores para abrir un ritual, meditar o cerrar una práctica.': 'Bells, tingshas and drums to open a ritual, meditate or close a practice.',
+    'Libros de tarot, astrología, espiritualidad, plantas y crecimiento personal.': 'Books on tarot, astrology, spirituality, plants and personal growth.',
 
     /* Categorías */
     'Instrumentos ritualísticos': 'Ritual instruments',
@@ -151,12 +199,15 @@
     return s.match(/^\s*/)[0] + v + s.match(/\s*$/)[0]; // conserva los espacios de los lados
   }
   function atributos(el) {
+    if (el.closest('[data-notrad]')) return;
     ['placeholder', 'aria-label', 'title'].forEach(function (a) {
       var v = el.getAttribute(a), n = v && trad(v);
       if (n && n !== v) el.setAttribute(a, n);
     });
   }
   function recorrer(raiz) {
+    var e = raiz.nodeType === 3 ? raiz.parentNode : raiz;
+    if (e && e.closest && e.closest('[data-notrad]')) return; // lo que escriben las personas no se traduce
     if (raiz.nodeType === 3) {
       var p = raiz.parentNode;
       if (!p || /^(SCRIPT|STYLE)$/.test(p.nodeName) || (p.closest && p.closest('.brand,.foot b'))) return;

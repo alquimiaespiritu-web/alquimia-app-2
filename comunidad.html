@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://images.unsplash.com https://cxmpypestxedhwymxsdl.supabase.co; connect-src 'self' https://cxmpypestxedhwymxsdl.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comunidad consciente en español | Alquimia Soy</title>
 <meta name="description" content="Un espacio para conversar, escucharse y sostenerse, con personas de Latinoamérica y Europa.">
@@ -84,6 +85,7 @@
 </style>
 <link rel="stylesheet" href="assets/magia.css">
 <link rel="stylesheet" href="assets/tienda.css">
+<link rel="stylesheet" href="assets/comunidad.css">
 </head>
 <body>
 
@@ -120,6 +122,7 @@
     <nav class="main">
       <a href="marketplace.html">Tienda</a>
       <a href="primer-paso.html">Primer Paso</a>
+      <a href="comunidad.html" class="active">Comunidad</a>
       <a href="noticias.html">Blog</a>
     </nav>
     <div class="bar-right">
@@ -129,17 +132,23 @@
   </div>
 </header>
 
+<div id="com-visita">
 <section class="hero">
   <div class="aq hero-grid">
     <div>
       <span class="eyebrow">Comunidad</span>
-      <h1>No caminas <em>sola.</em></h1>
-      <p class="lede">Un espacio para conversar, escucharnos y sostenernos. Aquí encuentras apoyo real de personas que también están en su propio camino.</p>
-      <a class="btn btn-amatista" href="marketplace.html#avisame">Unirme a la comunidad</a>
+      <h1>Conoce otros <em>alquimistas</em></h1>
+      <p class="lede">Haz preguntas, conversa y encuentra personas que recorren su propio camino. Aquí nadie camina en soledad.</p>
+      <a class="btn btn-amatista" href="#acceso">Entrar a la comunidad</a>
     </div>
     <div class="hero-img"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1000&q=80" alt="Comunidad que se acompaña"></div>
   </div>
 </section>
+
+<section id="acceso">
+  <div class="aq"><div class="card com-puerta" id="com-puerta" data-notrad><p>Cargando…</p></div></div>
+</section>
+
 
 <section>
   <div class="aq">
@@ -151,21 +160,25 @@
     <div class="grid3">
       <div class="cc">
         <div class="ph"><img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&q=80" alt="Conversaciones"></div>
-        <div class="body"><h3>Conversaciones</h3><p>Un lugar para hablar sin juicios, hacer preguntas y encontrar respuestas juntas.</p></div>
+        <div class="body"><h3>Conversaciones</h3><p>Un lugar para hablar sin juicios, hacer preguntas y encontrar respuestas en compañía.</p></div>
       </div>
       <div class="cc">
         <div class="ph"><img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80" alt="Círculos de apoyo"></div>
-        <div class="body"><h3>Círculos de apoyo</h3><p>Encuentros para compartir lo que llevas dentro y sentirte acompañada de verdad.</p></div>
+        <div class="body"><h3>Círculos de apoyo</h3><span class="com-tema">Muy pronto</span><p>Encuentros para compartir lo que llevas dentro y sentir compañía de verdad.</p></div>
       </div>
       <div class="cc">
         <div class="ph"><img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=800&q=80" alt="Encuentros y eventos"></div>
-        <div class="body"><h3>Encuentros y eventos</h3><p>Talleres, charlas y celebraciones para tejer comunidad, en línea y en persona.</p></div>
+        <div class="body"><h3>Encuentros y eventos</h3><span class="com-tema">Muy pronto</span><p>Talleres, charlas y celebraciones para tejer comunidad, en línea y en persona.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="valores">
+</div>
+
+<div class="aq" id="com-app" data-notrad hidden></div>
+
+<section class="valores" id="normas">
   <div class="aq">
     <div class="sec-head">
       <span class="eyebrow">Nuestros acuerdos</span>
@@ -177,15 +190,16 @@
       <span class="vitem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Escucha real</span>
       <span class="vitem"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Apoyo mutuo</span>
     </div>
-  </div>
-</section>
-
-<section class="cta">
-  <div class="aq">
-    <div class="breathe" style="width:64px;margin:0 auto 18px"><svg class="sello"><use href="#sello"/></svg></div>
-    <h2>Tu lugar ya está aquí</h2>
-    <p>Da el paso de no hacerlo sola. Únete a la comunidad de Alquimia.</p>
-    <a class="btn btn-amatista" href="marketplace.html#avisame">Unirme a la comunidad</a>
+    <ul class="com-normas">
+      <li>Trata a las demás personas con respeto. No se permiten insultos, acoso ni discriminación.</li>
+      <li>Lo que se cuenta aquí se queda aquí: no copies ni compartas fuera mensajes, imágenes o datos de otras personas.</li>
+      <li>Habla desde tu experiencia y la tradición. No prometas curas ni resultados.</li>
+      <li>La comunidad no reemplaza a profesionales de la salud. Si estás en peligro o en crisis, llama al número de emergencias de tu país (112 en la Unión Europea).</li>
+      <li>Sube solo imágenes tuyas o que puedas compartir. No se permite contenido sexual, violento ni ilegal.</li>
+      <li>No se permite publicidad ni spam.</li>
+      <li>Es un espacio para personas de 18 años o más.</li>
+      <li>Puedes reportar cualquier mensaje. Alquimia puede borrar contenido o bloquear a quien no cumpla estas normas. Si crees que fue un error, escríbenos a alquimiaespiritu@gmail.com.</li>
+    </ul>
   </div>
 </section>
 
@@ -200,5 +214,8 @@
 
 <script src="assets/magia.js" defer></script>
 <script src="assets/tienda.js" defer></script>
+<script src="assets/idioma.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous" defer></script>
+<script src="assets/comunidad.js" defer></script>
 </body>
 </html>
