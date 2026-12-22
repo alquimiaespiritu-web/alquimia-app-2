@@ -1,10 +1,6 @@
 /* Alquimia — Envío de notificaciones push.
-   Se usa desde el PANEL de administración (admin.html) para:
-     · "broadcast": mandar un aviso a todo el mundo o a un tema (noticias, promos…).
-     · "seller-approved": avisar a una vendedora que su perfil ya está publicado.
-       Las dos exigen la sesión de administración de Mónica Y la clave de avisos.
-     · "event": aviso automático a Mónica de una vendedora nueva. Mensaje fijo; exige
-       una sesión abierta con el código del correo.
+   Se usa desde el PANEL de administración (admin.html) con "broadcast": mandar un aviso
+   a todo el mundo o a un tema. Exige la sesión de Mónica Y la clave de avisos.
 
    Variables de entorno en Netlify (Project configuration → Environment variables):
      · VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY  (obligatorias) — las llaves de notificaciones.
@@ -15,7 +11,7 @@
 */
 import webpush from "web-push";
 import { createClient } from "@supabase/supabase-js";
-import { secure, checkOrigin, readJson, limit, requireVerifiedUser, requireAdmin, sameSecret, HttpError } from "../lib/seguridad.mjs";
+import { secure, checkOrigin, readJson, limit, requireAdmin, sameSecret, HttpError } from "../lib/seguridad.mjs";
 
 const SB_URL = process.env.SUPABASE_URL || "https://cxmpypestxedhwymxsdl.supabase.co";
 const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY || "";
@@ -71,16 +67,9 @@ export default secure("push-send", async (req, context) => {
   limit("push:" + context.ip, 30, 3600000);
   const p = await readJson(req, 8192);
 
-  if (p.action === "event") {
-    if (p.type !== "new-seller") throw new HttpError(400, "Tipo de evento no válido.");
-    const user = await requireVerifiedUser(req);
-    limit("push:" + user.id, 2, 86400000);
-  } else if (p.action === "broadcast" || p.action === "seller-approved") {
-    await requireAdmin(req);
-    if (!sameSecret(p.token, process.env.ADMIN_PUSH_TOKEN || "")) throw new HttpError(401, "La clave de avisos no es correcta.");
-  } else {
-    throw new HttpError(400, "Acción no válida.");
-  }
+  if (p.action !== "broadcast") throw new HttpError(400, "Acción no válida.");
+  await requireAdmin(req);
+  if (!sameSecret(p.token, process.env.ADMIN_PUSH_TOKEN || "")) throw new HttpError(401, "La clave de avisos no es correcta.");
 
   // Los datos se revisan antes de tocar la base o enviar nada.
   const subs = q => q.then(({ data, error }) => { if (error) throw new Error(error.message); return data || []; });
@@ -91,30 +80,14 @@ export default secure("push-send", async (req, context) => {
   };
   const icon = "icons/icon-192.png";
 
-  if (p.action === "event") {
-    const rows = await subs(all().contains("topics", ["admin"]));
-    await sendTo(rows, { title: "Nueva vendedora en Alquimia ✨", body: "Alguien acaba de registrarse. Revísala para aprobarla.", url: "admin.html", icon, tag: p.type });
-    return { ok: true };
-  }
-
-  if (p.action === "broadcast") {
-    const topic = String(p.topic || "general");
-    if (!/^[a-z0-9_-]{1,40}$/i.test(topic)) throw new HttpError(400, "Tema no válido.");
-    const title = String(p.title || "Alquimia").slice(0, 100);
-    const body = String(p.body || "").slice(0, 300);
-    const url = ownUrl(p.url, "index.html");
-    const q = all();
-    const rows = await subs(topic === "all" ? q : q.contains("topics", [topic]));
-    return sendTo(rows, { title, body, url, icon, tag: "broadcast-" + topic });
-  }
-
-  const sellerId = String(p.sellerId || "");
-  if (!/^[\w-]{1,64}$/.test(sellerId)) throw new HttpError(400, "Perfil no válido.");
-  const title = String(p.title || "¡Tu perfil ya está en Alquimia! ✨").slice(0, 100);
-  const body = String(p.body || "Tu perfil fue aprobado y ya es visible para toda la comunidad.").slice(0, 300);
-  const url = ownUrl(p.url, "profile.html?id=" + sellerId);
-  const rows = await subs(all().eq("seller_id", sellerId));
-  return sendTo(rows, { title, body, url, icon, tag: "approved" });
+  const topic = String(p.topic || "general");
+  if (!/^[a-z0-9_-]{1,40}$/i.test(topic)) throw new HttpError(400, "Tema no válido.");
+  const title = String(p.title || "Alquimia").slice(0, 100);
+  const body = String(p.body || "").slice(0, 300);
+  const url = ownUrl(p.url, "index.html");
+  const q = all();
+  const rows = await subs(topic === "all" ? q : q.contains("topics", [topic]));
+  return sendTo(rows, { title, body, url, icon, tag: "broadcast-" + topic });
 });
 
 export const config = { path: "/api/push-send" };

@@ -25,3 +25,138 @@
   for = "/admin.html"
   [headers.values]
     X-Robots-Tag = "noindex"
+
+# Páginas del modelo anterior (perfiles de creadoras), cerradas el 22/12/2026.
+# Los archivos siguen en el repositorio; para reabrir una, borra su regla.
+
+[[redirects]]
+  from = "/create-profile.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/create-profile"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/dashboard.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/dashboard"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/profile.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/profile"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/listing.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/listing"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/cart.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/cart"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/checkout.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/checkout"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/connect-payout.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/connect-payout"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/perfil-alquimista.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/perfil-alquimista"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/perfil-instagram-demo.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/perfil-instagram-demo"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/registro-anterior.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/registro-anterior"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/marketplace-anterior.html"
+  to = "/marketplace.html"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/marketplace-anterior"
+  to = "/marketplace.html"
+  status = 302
+  force = true

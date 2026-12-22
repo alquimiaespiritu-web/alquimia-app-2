@@ -10,7 +10,6 @@ process.env.VAPID_PUBLIC_KEY = vapid.publicKey; process.env.VAPID_PRIVATE_KEY = 
 console.error = () => {}; // los fallos simulados se registran; aquí no hace falta verlos
 
 const ai = (await import("../functions/ai.mjs")).default;
-const welcome = (await import("../functions/welcome-email.mjs")).default;
 const resend = (await import("../functions/resend-welcome.mjs")).default;
 const push = (await import("../functions/push-send.mjs")).default;
 
@@ -22,7 +21,7 @@ test.beforeEach(() => {
   const id = Math.random().toString(36).slice(2);
   users = { [CODE]: { id, email: "ana@ejemplo.com" }, [PASS]: { id, email: "victima@ejemplo.com" }, [ADMIN]: { id, email: "alquimiaespiritu@gmail.com" } };
   sent = []; queries = [];
-  provider = () => Response.json({ id: "x", choices: [{ message: { content: '{"title":"Hola","desc":"Texto"}' } }] });
+  provider = () => Response.json({ id: "x", choices: [{ message: { content: "Respuesta" } }] });
 });
 globalThis.fetch = async (url, o = {}) => {
   if (String(url).includes("/auth/v1/user")) {
@@ -44,7 +43,8 @@ async function call(fn, body, { token, origin = "https://alquimiasoy.com", metho
   return { status: res.status, body: await res.json() };
 }
 
-const all = { ai: [ai, { action: "seller", title: "x" }], welcome: [welcome, {}], resend: [resend, { type: "suscriptora" }], push: [push, { action: "event", type: "new-seller" }] };
+const BC = { action: "broadcast", topic: "all", title: "t", body: "b", token: "falsa-ADMIN_PUSH_TOKEN" };
+const all = { ai: [ai, { action: "admin", question: "x" }], resend: [resend, { type: "suscriptora" }], push: [push, BC] };
 for (const [name, [fn, ok]] of Object.entries(all)) {
   test(name + ": rechaza método, origen, formato y tamaño indebidos", async () => {
     assert.equal((await call(fn, null, { method: "GET" })).status, 405);
@@ -58,75 +58,55 @@ for (const [name, [fn, ok]] of Object.entries(all)) {
   });
 }
 
-for (const name of ["welcome", "resend", "push"]) {
-  const [fn, ok] = all[name];
-  test(name + ": sin sesión, con sesión falsa o sin correo confirmado no envía nada", async () => {
+test("sin sesión, con sesión falsa o con otra cuenta no se envía nada", async () => {
+  for (const [fn, ok] of Object.values(all)) {
     assert.equal((await call(fn, { ...ok, email: "ajeno@ejemplo.com" })).status, 401);
     assert.equal((await call(fn, ok, { token: jwt([{ method: "otp", inventado: 1 }]) })).status, 401);
-    assert.equal((await call(fn, ok, { token: PASS })).status, 403);
-    assert.equal(sent.length, 0);
-  });
-}
-
-test("welcome: escribe solo al correo de la sesión, sin enlaces en el nombre", async () => {
-  const r = await call(welcome, { email: "ajeno@ejemplo.com", name: "Ana <b> https://malo.com/x premio.com" }, { token: CODE });
-  assert.equal(r.status, 200);
-  assert.deepEqual(sent[0].body.to, ["ana@ejemplo.com"]);
-  assert.ok(sent[0].headers["Idempotency-Key"]);
-  assert.match(sent[0].body.html, /Hola Ana b,/);
-  assert.doesNotMatch(sent[0].body.html, /malo|premio/);
+    assert.equal((await call(fn, ok, { token: PASS })).status, 403); // correo sin confirmar
+  }
+  for (const [fn, ok] of [all.ai, all.push]) assert.equal((await call(fn, ok, { token: CODE })).status, 403);
+  assert.equal(sent.length + queries.length, 0);
 });
 
-test("resend: suscriptora usa el correo de la sesión; aliada solo la admin", async () => {
-  assert.equal((await call(resend, { type: "suscriptora", email: "ajeno@ejemplo.com", name: "Ana" }, { token: CODE })).status, 200);
+test("resend: usa el correo de la sesión, sin enlaces en el nombre", async () => {
+  assert.equal((await call(resend, { type: "suscriptora", email: "ajeno@ejemplo.com", name: "https://malo.com Ana" }, { token: CODE })).status, 200);
   assert.ok(sent.length === 2 && sent.every(s => s.body.email === "ana@ejemplo.com"));
-  sent = [];
-  const aliada = { type: "aliada", email: "Vende@Ejemplo.com", name: "Vera", instagram: "@vera", producto: "Velas" };
-  assert.equal((await call(resend, aliada)).status, 401);
-  assert.equal((await call(resend, aliada, { token: CODE })).status, 403);
-  assert.equal(sent.length, 0);
-  assert.equal((await call(resend, { ...aliada, email: "a@b.com,c@d.com" }, { token: ADMIN })).status, 400);
-  assert.equal((await call(resend, aliada, { token: ADMIN })).status, 200);
-  assert.deepEqual(sent[1].body, { event: "aliada.aprobada", email: "vende@ejemplo.com", payload: { producto: "Velas", instagram: "@vera" } });
+  assert.equal(sent[0].body.first_name, "Ana");
+});
+
+test("las acciones del modelo de perfiles ya no existen", async () => {
+  for (const action of ["seller", "buyer", "coach", "constructor"]) assert.equal((await call(ai, { action }, { token: ADMIN })).status, 400);
+  for (const action of ["event", "seller-approved"]) assert.equal((await call(push, { ...BC, action, type: "new-seller", sellerId: "u-1" }, { token: ADMIN })).status, 400);
+  assert.equal((await call(resend, { type: "aliada", email: "a@b.com" }, { token: ADMIN })).status, 400);
+  assert.equal(sent.length + queries.length, 0);
 });
 
 test("límites: por cuenta en correos y por IP en la IA", async () => {
-  assert.equal((await call(welcome, {}, { token: CODE })).status, 200);
-  assert.equal((await call(welcome, {}, { token: CODE })).status, 200);
-  assert.equal((await call(welcome, {}, { token: CODE })).status, 429);
-  let last; for (let i = 0; i < 61; i++) last = await call(ai, { action: "seller", title: "x" }, { ip: "9.9.9.9" });
+  const w = () => call(resend, { type: "suscriptora" }, { token: CODE });
+  assert.equal((await w()).status, 200);
+  assert.equal((await w()).status, 200);
+  assert.equal((await w()).status, 429);
+  let last; for (let i = 0; i < 61; i++) last = await call(ai, all.ai[1], { token: ADMIN, ip: "9.9.9.9" });
   assert.equal(last.status, 429);
 });
 
 test("los errores del proveedor no salen en la respuesta", async () => {
   provider = () => Response.json({ message: "DETALLE-INTERNO", error: { message: "DETALLE-INTERNO" } }, { status: 401 });
-  for (const [fn, b] of [all.ai, all.welcome, all.resend]) {
-    const r = await call(fn, b, { token: CODE });
+  for (const [[fn, b], token] of [[all.ai, ADMIN], [all.resend, CODE]]) {
+    const r = await call(fn, b, { token });
     assert.equal(r.status, 500);
     assert.doesNotMatch(JSON.stringify(r.body), /DETALLE|falsa|Resend|API/);
   }
 });
 
-test("ai: vendedora funciona sin sesión; admin exige la cuenta de Mónica", async () => {
-  assert.deepEqual((await call(ai, { action: "seller", title: "x" })).body, { title: "Hola", desc: "Texto" });
-  for (const token of [undefined, CODE]) assert.ok([401, 403].includes((await call(ai, { action: "admin", question: "x" }, { token })).status));
-  assert.equal((await call(ai, { action: "admin", question: "x" }, { token: ADMIN })).status, 200);
-  assert.equal((await call(ai, { action: "constructor" })).status, 400);
-  assert.equal((await call(ai, { action: "coach", messages: "roto" })).status, 200);
+test("ai: el asesor responde a la cuenta de Mónica", async () => {
+  assert.deepEqual((await call(ai, all.ai[1], { token: ADMIN })).body, { reply: "Respuesta" });
 });
 
-test("push: difundir exige admin y clave, y solo enlaces propios", async () => {
-  const b = { action: "broadcast", topic: "all", title: "t", body: "b", token: "falsa-ADMIN_PUSH_TOKEN" };
-  assert.equal((await call(push, b)).status, 401);
-  assert.equal((await call(push, b, { token: CODE })).status, 403);
-  assert.equal((await call(push, { ...b, token: "mala" }, { token: ADMIN })).status, 401);
-  assert.equal((await call(push, { ...b, token: undefined }, { token: ADMIN })).status, 401);
-  for (const url of ["https://malo.com", "//malo.com", "javascript:alert(1)"]) assert.equal((await call(push, { ...b, url }, { token: ADMIN })).status, 400);
-  assert.equal((await call(push, { ...b, topic: "a},b" }, { token: ADMIN })).status, 400);
+test("push: difundir exige la clave y solo enlaces propios", async () => {
+  for (const token of ["mala", undefined]) assert.equal((await call(push, { ...BC, token }, { token: ADMIN })).status, 401);
+  for (const url of ["https://malo.com", "//malo.com", "javascript:alert(1)"]) assert.equal((await call(push, { ...BC, url }, { token: ADMIN })).status, 400);
+  assert.equal((await call(push, { ...BC, topic: "a},b" }, { token: ADMIN })).status, 400);
   assert.equal(queries.length, 0);
-  assert.deepEqual((await call(push, { ...b, url: "reto.html" }, { token: ADMIN })).body, { sent: 0, removed: 0, failed: 0 });
-  assert.equal((await call(push, { action: "seller-approved", sellerId: "u-1", token: b.token }, { token: ADMIN })).status, 200);
-  assert.match(queries.at(-1), /seller_id=eq\.u-1/);
-  assert.equal((await call(push, { action: "event", type: "new-seller" }, { token: CODE })).status, 200);
-  assert.match(queries.at(-1), /topics=cs\.\{admin\}/);
+  assert.deepEqual((await call(push, { ...BC, url: "reto.html" }, { token: ADMIN })).body, { sent: 0, removed: 0, failed: 0 });
 });

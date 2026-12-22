@@ -572,8 +572,6 @@ window.ALQ = (function () {
     return d;
   }
   function pushBroadcast(o) { return callPushFn(Object.assign({ action: "broadcast" }, o || {})); }
-  function pushSellerApproved(o) { return callPushFn(Object.assign({ action: "seller-approved" }, o || {})); }
-  function pushEvent(type) { return callPushFn({ action: "event", type: type }).catch(function () {}); }
 
   // ---- perfil del comprador (localStorage, por navegador) ----
   function getBuyer() { try { return JSON.parse(localStorage.getItem("alq_buyer") || "null"); } catch (e) { return null; } }
@@ -606,7 +604,7 @@ window.ALQ = (function () {
     getCart, addToCart, setQty, removeFromCart, clearCart, cartCount, cartItems,
     getBuyer, saveBuyer, getSupported, addSupport,
     myBuyer, saveBuyerAccount, updateBuyer,
-    savePushSubscription, pushBroadcast, pushSellerApproved, pushEvent,
+    savePushSubscription, pushBroadcast,
     param
   };
 })();

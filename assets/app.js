@@ -343,7 +343,7 @@
             <a href="marketplace.html" class="${active==='marketplace'?'active':''}">${T("nav.marketplace")}</a>
             <a href="noticias.html" class="${active==='noticias'?'active':''}">${T("nav.news")}</a>
             <a href="contacto.html" class="${active==='contacto'?'active':''}">${T("nav.contact")}</a>
-            <span id="nav-account" class="nav-account" style="display:contents"><a href="create-profile.html?login=1" class="cta">${T("nav.login")}</a></span>
+            <span id="nav-account" class="nav-account" style="display:contents"><a href="comprador.html" class="cta">${T("nav.login")}</a></span>
           </div>
           <select id="langSelect" class="cur-toggle" title="${T("nav.langTitle")}" aria-label="${T("nav.langTitle")}"><option value="es" ${LANG()==="es"?"selected":""}>ES</option><option value="en" ${LANG()==="en"?"selected":""}>EN</option><option value="nl" ${LANG()==="nl"?"selected":""}>NL</option></select>
           <select id="curToggle" class="cur-toggle" title="${T("nav.curTitle")}" aria-label="${T("nav.curTitle")}">${A.currencyList().map(c => `<option value="${c}" ${A.displayCurrency()===c?"selected":""}>${c}</option>`).join("")}</select>
@@ -442,14 +442,8 @@
     let user = null;
     try { user = A.authUser ? await A.authUser() : null; } catch (e) {}
     if (user) {
-      let pid = (A.lastProfileId && A.lastProfileId()) || null;
-      if (!pid && A.myProfile) {
-        try { const mp = await A.myProfile(); if (mp && mp.id) { pid = mp.id; try { localStorage.setItem("alq_last_profile", pid); } catch (e) {} } } catch (e) {}
-      }
-      const profHref = pid ? ("profile.html?id=" + pid) : "create-profile.html";
-      // El perfil y el panel son la misma cosa: un solo acceso "Mi perfil" (que incluye el panel).
       slot.innerHTML =
-        `<a href="${profHref}" class="nav-ico ${(active==='profile'||active==='dashboard')?'active':''}" title="${T("nav.profile")}" aria-label="${T("nav.profile")}">${USER_ICON}</a>`;
+        `<a href="comprador.html" class="nav-ico ${active==='comprador'?'active':''}" title="${T("nav.profile")}" aria-label="${T("nav.profile")}">${USER_ICON}</a>`;
       // Salir va en su propio espacio (donde estaba el carrito)
       if (logoutSlot) {
         logoutSlot.innerHTML = `<a href="#" id="navLogout" class="nav-ico nav-logout" title="${T("nav.logout")}" aria-label="${T("nav.logout")}">${LOGOUT_ICON}</a>`;
@@ -465,7 +459,7 @@
       if (logoutSlot) logoutSlot.innerHTML = "";
       let buyer = null;
       try { buyer = (A.getBuyer && A.getBuyer()) || null; } catch (e) {}
-      const acctHref = buyer ? "comprador.html" : "create-profile.html?login=1";
+      const acctHref = "comprador.html";
       slot.innerHTML = `<a href="${acctHref}" class="nav-ico ${active==='comprador'?'active':''}" title="${T("nav.profile")}" aria-label="${T("nav.profile")}">${USER_ICON}</a>`;
     }
   }
@@ -765,7 +759,7 @@
         <div class="pilar-cta-row">
           <a class="btn btn-gold btn-lg" href="marketplace.html?cat=${encodeURIComponent(name)}">${T("pilpg.cta.market")}</a>
           <a class="btn btn-ghost btn-lg" href="noticia-${slug}.html">${T("pilpg.cta.news")}</a>
-          <a class="btn btn-ghost btn-lg" href="create-profile.html">${T("pilpg.cta.join")}</a>
+          <a class="btn btn-ghost btn-lg" href="registro.html">${T("pilpg.cta.join")}</a>
         </div>
         <a class="pilar-back" href="index.html">${T("pilpg.back")}</a>
       </section>`;
@@ -1156,7 +1150,7 @@
     try { user = A.authUser ? await A.authUser() : null; } catch (e) {}
     if (!user) { await new Promise(r => setTimeout(r, 900)); try { user = A.authUser ? await A.authUser() : null; } catch (e) {} }
     if (!user) {
-      root.innerHTML = `<div class="form-card"><h2 style="font-size:22px">${T("rp.title")}</h2><p class="muted mt8">${T("rp.nolink")}</p><div class="row mt24"><a class="btn btn-ghost" href="create-profile.html?login=1">${T("au.signin")}</a></div></div>`;
+      root.innerHTML = `<div class="form-card"><h2 style="font-size:22px">${T("rp.title")}</h2><p class="muted mt8">${T("rp.nolink")}</p><div class="row mt24"><a class="btn btn-ghost" href="comprador.html">${T("au.signin")}</a></div></div>`;
       return;
     }
     root.innerHTML = `<div class="form-card">
@@ -1174,7 +1168,7 @@
       try {
         await A.changePassword(p);
         msg.style.color = "var(--parchment-dim)"; msg.textContent = T("rp.saved");
-        setTimeout(() => location.href = "dashboard.html", 1500);
+        setTimeout(() => location.href = "comprador.html", 1500);
       } catch (e) { btn.disabled = false; msg.style.color = "var(--gold-2)"; msg.textContent = (e && e.message) ? e.message : T("au.err.generic"); }
     });
   }
@@ -1436,10 +1430,6 @@
           email: acctEmail, instagram: instagram, conciencia: conciencia, payUrl: pay, whatsapp: whatsapp, notifyChannel: notifyChannel, currency: val("p-currency") || "EUR", user_id: acctUser.id, newsletter: news, terms: true, media: media, listings: listings };
         await A.saveProfile(profile);
         try { fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "vendedora-nueva", evento: "Perfil completo enviado", nombre: name, email: acctEmail, rol: role, categorias: cat, instagram: instagram, boletin: news ? "Sí, quiere newsletters/descuentos" : "No" }).toString() }); } catch (e) {}
-        // Correo de bienvenida + "en espera de aprobación" a la vendedora (función Resend). Fire-and-forget: no bloquea el registro.
-        A.callFn("welcome-email", { name: name, lang: LANG() }).catch(function () {});
-        // Notificación push a Mónica (si tiene la app instalada y avisos activos).
-        if (A.pushEvent) A.pushEvent("new-seller");
         document.querySelector(".form-card").innerHTML = `<div class="success-box">
           <div class="check">✓</div>
           <h2 style="font-size:24px">${T("cp.pending.h")}</h2>
@@ -2499,18 +2489,6 @@
     btn.disabled = true; btn.textContent = "Guardando…";
     try {
       await A.setApproved(btn.dataset.id, value);
-      // Al APROBAR: correo de bienvenida "aliada" (Resend). _adminData aún tiene los datos de la vendedora.
-      if (value) {
-        try {
-          var _s = (_adminData || []).find(function (x) { return x.id === btn.dataset.id; }) || {};
-          if (_s.email) A.callFn("resend-welcome", { type: "aliada", email: _s.email, name: _s.name || "", producto: _s.role || _s.name || "", instagram: _s.instagram || "" }).catch(function () {});
-        } catch (e) {}
-      }
-      // Al APROBAR, avisamos a la vendedora por notificación (si el token del panel está guardado).
-      if (value && A.pushSellerApproved) {
-        let tk = ""; try { tk = localStorage.getItem("alq_push_token") || ""; } catch (e) {}
-        if (tk) { A.pushSellerApproved({ token: tk, sellerId: btn.dataset.id }).catch(function () {}); }
-      }
       _adminData = await A.adminSellers();
       adminRenderSellers(main, _adminData, adminStats(_adminData), user);
     } catch (e) {

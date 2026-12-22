@@ -1,23 +1,21 @@
 /* Alquimia — Conexión con Resend + disparo de eventos (triggers).
 
-   Dos flujos:
-     type "suscriptora" → al registrarse una compradora.  payload evento: { intereses }
-     type "aliada"      → al aprobar YO a una vendedora.   payload evento: { producto, instagram }
+   Un flujo: type "suscriptora", al registrarse una compradora. payload evento: { intereses }
+   (El de "aliada" se retiró el 22/12/2026, al cerrar los perfiles.)
 
    Qué hace (SOLO conexión + trigger; el ENVÍO lo hacen tus automatizaciones de Resend):
    1) CONEXIÓN: crea/actualiza el contacto en Resend (POST /contacts) con first_name + propiedades
-      (perfil + intereses  o  producto + instagram). Así la plantilla resuelve {{{FIRST_NAME}}}.
+      (perfil + intereses). Así la plantilla resuelve {{{FIRST_NAME}}}.
    2) TRIGGER: dispara el evento (POST /events/send) con su payload. La automatización montada
-      en Resend (suscriptora.bienvenida / aliada.aprobada) envía la plantilla publicada.
+      en Resend (suscriptora.bienvenida) envía la plantilla publicada.
 
    Env: RESEND_API_KEY (obligatoria) — nunca va en el frontend.
-   Fire-and-forget desde la web: si Resend falla, el registro/aprobación igual se completa.
+   Fire-and-forget desde la web: si Resend falla, el registro igual se completa.
 
    Protección:
-     · "suscriptora" exige una sesión abierta con el código del correo y usa SOLO ese correo.
-     · "aliada" exige la cuenta de administración de Mónica. */
+     · "suscriptora" exige una sesión abierta con el código del correo y usa SOLO ese correo. */
 
-import { secure, checkOrigin, readJson, limit, requireVerifiedUser, requireAdmin, plain, isEmail, HttpError } from "../lib/seguridad.mjs";
+import { secure, checkOrigin, readJson, limit, requireVerifiedUser, plain, HttpError } from "../lib/seguridad.mjs";
 
 const API = "https://api.resend.com";
 
@@ -47,30 +45,18 @@ export default secure("resend-welcome", async (req, context) => {
   limit("resend:" + context.ip, 30, 3600000);
   const d = await readJson(req, 4096);
 
-  let email, evName, payload;
-  if (d.type === "aliada") {
-    await requireAdmin(req);
-    email = typeof d.email === "string" ? d.email.trim().toLowerCase() : "";
-    if (!isEmail(email)) throw new HttpError(400, "El correo no es válido.");
-    evName = "aliada.aprobada";
-    const ig = String(d.instagram || "").trim();
-    payload = { producto: plain(d.producto, 80), instagram: /^(?:https:\/\/(?:www\.)?instagram\.com\/|@)?[\w.]{1,30}\/?$/i.test(ig) ? ig : "" };
-  } else if (d.type === "suscriptora") {
-    const user = await requireVerifiedUser(req);
-    limit("resend:" + user.id, 2, 86400000);
-    email = user.email;
-    evName = "suscriptora.bienvenida";
-    payload = { intereses: plain(d.intereses, 200) };
-  } else {
-    throw new HttpError(400, "Tipo no válido.");
-  }
+  if (d.type !== "suscriptora") throw new HttpError(400, "Tipo no válido.");
+  const user = await requireVerifiedUser(req);
+  limit("resend:" + user.id, 2, 86400000);
+  const email = user.email;
+  const payload = { intereses: plain(d.intereses, 200) };
   if (!process.env.RESEND_API_KEY) throw new Error("Falta RESEND_API_KEY");
 
   // 1) CONEXIÓN: sincroniza el contacto (nombre + propiedades).
   try { await upsertContact(email, plain(d.name, 60), Object.assign({ perfil: d.type }, payload)); }
   catch (e) { console.error("resend-welcome contacto:", e); }
   // 2) TRIGGER: dispara el evento → tu automatización de Resend envía la plantilla.
-  const r = await api("/events/send", { event: evName, email: email, payload: payload });
+  const r = await api("/events/send", { event: "suscriptora.bienvenida", email: email, payload: payload });
   if (!r.ok) throw new Error("Resend " + r.status + ": " + JSON.stringify(r.out).slice(0, 300));
   return { ok: true };
 });
