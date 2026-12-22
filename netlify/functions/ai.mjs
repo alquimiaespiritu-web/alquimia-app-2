@@ -4,7 +4,7 @@
      · action:"buyer"   -> recomienda los perfiles/publicaciones que mejor encajan
                             con lo que el cliente busca, explicando por qué.
 
-   Usa un modelo de código abierto (por defecto Llama 3.3 70B vía Groq, que es
+   Usa un modelo de código abierto (por defecto GPT-OSS 120B vía Groq, que es
    GRATIS y muy rápido). Como habla el formato estándar "OpenAI-compatible",
    puedes cambiar a otro proveedor open source (OpenRouter, Mistral, Together,
    tu propio servidor…) SOLO cambiando variables de entorno, sin tocar el código.
@@ -12,7 +12,7 @@
    Variables de entorno (Netlify → Project configuration → Environment variables):
      · AI_API_KEY   (obligatoria) — tu llave del proveedor (p. ej. la de Groq, gratis)
      · AI_BASE_URL  (opcional)    — por defecto https://api.groq.com/openai/v1
-     · AI_MODEL     (opcional)    — por defecto llama-3.3-70b-versatile
+     · AI_MODEL     (opcional)    — por defecto openai/gpt-oss-120b
    La llave NUNCA va en el código.
 
    Protección: solo desde la web, con límite por IP. "seller", "coach" y "buyer" se usan
@@ -22,7 +22,7 @@
 import { secure, checkOrigin, readJson, limit, requireAdmin, HttpError } from "../lib/seguridad.mjs";
 
 const BASE = (process.env.AI_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, "");
-const MODEL = process.env.AI_MODEL || "llama-3.3-70b-versatile";
+const MODEL = process.env.AI_MODEL || "openai/gpt-oss-120b";
 
 async function call(system, messages, maxTokens, json) {
   const body = {
@@ -32,6 +32,11 @@ async function call(system, messages, maxTokens, json) {
     messages: [{ role: "system", content: system }].concat(messages || [])
   };
   if (json) body.response_format = { type: "json_object" };
+  // GPT-OSS razona antes de responder y eso gasta tokens: poco razonamiento y margen extra.
+  if (MODEL.includes("gpt-oss")) {
+    body.reasoning_effort = "low";
+    body.max_tokens += 1000;
+  }
   const res = await fetch(BASE + "/chat/completions", {
     method: "POST",
     headers: { "Authorization": "Bearer " + process.env.AI_API_KEY, "Content-Type": "application/json" },
