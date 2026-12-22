@@ -9,7 +9,12 @@
      · RESEND_FROM     (opcional)    — remitente. Por defecto "Alquimia <onboarding@resend.dev>"
                                        (el de pruebas de Resend). Cuando verifiques el dominio
                                        alquimiasoy.com en Resend, ponlo a "Alquimia <hola@alquimiasoy.com>".
+
+   Protección: exige una sesión abierta con el código del correo y escribe SOLO al correo
+   de esa sesión. El navegador no puede elegir el destinatario.
 */
+
+import { secure, checkOrigin, readJson, limit, requireVerifiedUser, plain } from "../lib/seguridad.mjs";
 
 const FROM = process.env.RESEND_FROM || "Alquimia <onboarding@resend.dev>";
 
@@ -59,28 +64,27 @@ function buildEmail(name, lang) {
   return { subject, html };
 }
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
-  if (!process.env.RESEND_API_KEY) {
-    return { statusCode: 500, body: JSON.stringify({ error: "Falta configurar RESEND_API_KEY en Netlify." }) };
-  }
-  let data = {};
-  try { data = JSON.parse(event.body || "{}"); } catch (e) {}
-  const to = (data.email || "").trim();
-  if (!to) return { statusCode: 400, body: JSON.stringify({ error: "Falta el email de destino." }) };
+export default secure("welcome-email", async (req, context) => {
+  checkOrigin(req);
+  limit("welcome:" + context.ip, 10, 3600000);
+  const data = await readJson(req, 4096);
+  const user = await requireVerifiedUser(req);
+  limit("welcome:" + user.id, 2, 86400000);
+  if (!process.env.RESEND_API_KEY) throw new Error("Falta RESEND_API_KEY");
 
-  const { subject, html } = buildEmail(data.name, data.lang === "en" ? "en" : "es");
+  const { subject, html } = buildEmail(plain(data.name, 60), data.lang === "en" ? "en" : "es");
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Authorization": "Bearer " + process.env.RESEND_API_KEY,
+      "Content-Type": "application/json",
+      "Idempotency-Key": "welcome-" + user.id // Resend no repite el correo en 24 horas
+    },
+    body: JSON.stringify({ from: FROM, to: [user.email], subject: subject, html: html }),
+    signal: AbortSignal.timeout(8000)
+  });
+  if (!res.ok) throw new Error("Resend " + res.status + ": " + (await res.text()).slice(0, 300));
+  return { ok: true };
+});
 
-  try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: FROM, to: [to], subject: subject, html: html })
-    });
-    const out = await res.json();
-    if (!res.ok) return { statusCode: 502, body: JSON.stringify({ error: (out && (out.message || out.name)) || "Error de Resend" }) };
-    return { statusCode: 200, body: JSON.stringify({ ok: true, id: out.id || null }) };
-  } catch (e) {
-    return { statusCode: 500, body: JSON.stringify({ error: e.message }) };
-  }
-};
+export const config = { path: "/api/welcome-email" };

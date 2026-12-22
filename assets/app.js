@@ -6,9 +6,7 @@
 
   // Llama a la función de IA de Netlify (asistente vendedora / buscador comprador)
   async function callAI(payload) {
-    const res = await fetch("/.netlify/functions/ai", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
-    });
+    const res = await A.callFn("ai", payload);
     let data = {};
     try { data = await res.json(); } catch (e) { throw new Error(T("ai.err")); }
     if (!res.ok) throw new Error(data.error || T("ai.err"));
@@ -560,7 +558,7 @@
   }
 
   // Botón "Me interesa": enruta según el canal de avisos elegido por la vendedora.
-  // whatsapp -> wa.me ; instagram -> su Instagram ; email (o por defecto) -> formulario que le envía un correo.
+  // whatsapp -> wa.me ; instagram -> su Instagram ; si no, su Instagram o la página de contacto de Alquimia.
   function interestBtn(s, cls, listingTitle) {
     const label = T("ls.interest");
     const ch = s.notifyChannel || "email";
@@ -571,55 +569,21 @@
     if (ch === "instagram" && s.instagram) {
       return `<a class="${cls}" href="${igUrl(s.instagram)}" target="_blank" rel="noopener">${label}</a>`;
     }
-    if (s.email) {
-      return `<button type="button" class="${cls} js-interest" data-sid="${esc(s.id)}" data-sname="${esc(s.name || "")}" data-ltitle="${esc(listingTitle || "")}">${label}</button>`;
-    }
     if (s.instagram) return `<a class="${cls}" href="${igUrl(s.instagram)}" target="_blank" rel="noopener">${label}</a>`;
-    return "";
+    return `<a class="${cls}" href="contacto.html">${label}</a>`;
   }
 
-  // Modal de "Me interesa" para el canal por correo: el comprador deja su contacto y se le envía un email a la vendedora.
-  let leadWired = false;
-  function wireInterest() {
-    if (leadWired) return; leadWired = true;
-    document.addEventListener("click", function (e) {
-      const b = e.target.closest && e.target.closest(".js-interest");
-      if (!b) return;
-      e.preventDefault();
-      openLeadModal(b.getAttribute("data-sid"), b.getAttribute("data-sname"), b.getAttribute("data-ltitle"));
-    });
-  }
-  function openLeadModal(sid, sname, ltitle) {
-    const old = document.getElementById("leadOverlay"); if (old) old.remove();
-    const ov = document.createElement("div"); ov.id = "leadOverlay"; ov.className = "lead-overlay";
-    ov.innerHTML = `<div class="lead-modal">
-      <button class="lead-close" id="leadClose" aria-label="cerrar">✕</button>
-      <h3 style="font-size:20px;margin-bottom:4px">${T("lead.h").replace("{name}", esc(sname || ""))}</h3>
-      <p class="muted" style="margin-bottom:14px">${T("lead.p")}</p>
-      <div class="field"><label>${T("lead.name")}</label><input id="lead-name"></div>
-      <div class="field"><label>${T("lead.contact")}</label><input id="lead-contact" placeholder="${T("lead.contact.ph")}"></div>
-      <div class="field"><label>${T("lead.msg")}</label><textarea id="lead-msg" placeholder="${T("lead.msg.ph")}"></textarea></div>
-      <button class="btn btn-gold btn-lg btn-block" id="lead-send">${T("lead.send")}</button>
-      <p id="lead-msgout" class="note center mt8"></p>
-    </div>`;
-    document.body.appendChild(ov);
-    const close = () => ov.remove();
-    document.getElementById("leadClose").addEventListener("click", close);
-    ov.addEventListener("click", e => { if (e.target === ov) close(); });
-    document.getElementById("lead-send").addEventListener("click", async function () {
-      const nm = val("lead-name"), ct = val("lead-contact"), ms = val("lead-msg");
-      const out = document.getElementById("lead-msgout");
-      if (!nm || !ct) { out.style.color = "var(--gold-2)"; out.textContent = T("lead.err.req"); return; }
-      this.disabled = true; out.style.color = "var(--parchment-dim)"; out.textContent = T("au.loading");
-      try {
-        const r = await fetch("/.netlify/functions/lead-email", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sellerId: sid, buyerName: nm, buyerContact: ct, message: ms, listingTitle: ltitle, lang: (window.I18N && window.I18N.lang) || "es" }) });
-        const d = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(d.error || T("ai.err"));
-        out.style.color = "var(--emerald)"; out.textContent = T("lead.ok");
-        setTimeout(close, 1900);
-      } catch (e) { this.disabled = false; out.style.color = "var(--gold-2)"; out.textContent = (e && e.message) || T("ai.err"); }
-    });
+  // Aviso que reemplaza las páginas de cobro antiguas: la tienda usará Shopify.
+  function paymentsOffHTML() {
+    const L = LANG();
+    const t = L === "en" ? ["Online payments are resting for now", "We're preparing the new Alquimia store. If something caught your eye, write to us and we'll help you.", "Write to us"]
+      : L === "nl" ? ["Online betalen kan nu even niet", "We bereiden de nieuwe winkel van Alquimia voor. Heb je iets gezien dat je mooi vindt? Schrijf ons, we helpen je graag.", "Schrijf ons"]
+      : ["Los pagos en línea están en pausa", "Estamos preparando la nueva tienda de Alquimia. Si algo te gustó, escríbenos y te ayudamos.", "Escríbenos"];
+    return `<div class="success-box" style="grid-column:1/-1;max-width:540px;margin:0 auto">
+        <h2 style="font-size:24px">${t[0]}</h2>
+        <p class="muted mt8">${t[1]}</p>
+        <div class="row mt24" style="justify-content:center"><a class="btn btn-gold" href="contacto.html">${t[2]}</a></div>
+      </div>`;
   }
 
   function thumb(grad, kind) {
@@ -1473,7 +1437,9 @@
         await A.saveProfile(profile);
         try { fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "vendedora-nueva", evento: "Perfil completo enviado", nombre: name, email: acctEmail, rol: role, categorias: cat, instagram: instagram, boletin: news ? "Sí, quiere newsletters/descuentos" : "No" }).toString() }); } catch (e) {}
         // Correo de bienvenida + "en espera de aprobación" a la vendedora (función Resend). Fire-and-forget: no bloquea el registro.
-        try { fetch("/.netlify/functions/welcome-email", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: acctEmail, name: name, lang: (window.I18N && window.I18N.lang) || "es" }) }); } catch (e) {}
+        A.callFn("welcome-email", { name: name, lang: LANG() }).catch(function () {});
+        // Notificación push a Mónica (si tiene la app instalada y avisos activos).
+        if (A.pushEvent) A.pushEvent("new-seller");
         document.querySelector(".form-card").innerHTML = `<div class="success-box">
           <div class="check">✓</div>
           <h2 style="font-size:24px">${T("cp.pending.h")}</h2>
@@ -1497,173 +1463,21 @@
       if (pw !== pw2) { btn.disabled = false; msg.style.color = "var(--gold-2)"; msg.textContent = T("cp.err.passmatch"); return; }
       // Aviso a Alquimia de que alguien empezó el registro (independiente del envío del código).
       try { fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ "form-name": "vendedora-nueva", evento: "Nueva cuenta de vendedora", email: em }).toString() }); } catch (e) {}
-      // Notificación push a Mónica (si tiene la app instalada y avisos activos).
-      if (A.pushEvent) A.pushEvent("new-seller", val("p-name") || em);
       // Muestra SIEMPRE el paso del código (él mismo envía el código y muestra su estado/errores).
       msg.textContent = "";
       renderCodeStep(em, pw, finishProfile);
     });
   }
 
-  // ---------- CONNECT PAYOUT (Stripe Connect, modo prueba) ----------
-  async function initConnect() {
-    const card = document.querySelector(".form-card");
-    const steps = document.querySelectorAll(".pstep");
-    const done = document.getElementById("connectDone");
-    const btn = document.getElementById("connectBtn");
-    const msg = document.getElementById("connectMsg");
-
-    // Necesita sesión de vendedora
-    const user = (A.authUser ? await A.authUser() : null);
-    if (!user) {
-      if (card) card.innerHTML = `<p class="note">${T("pa.needLogin")} <a href="create-profile.html" style="color:var(--gold-2)">${T("pa.needLogin.link")}</a></p>`;
-      return;
-    }
-    const mine = (A.myProfile ? await A.myProfile() : null);
-    if (!mine || !mine.id) {
-      if (card) card.innerHTML = `<p class="note">${T("pa.needProfile")} <a href="create-profile.html" style="color:var(--gold-2)">${T("pa.needProfile.link")}</a></p>`;
-      return;
-    }
-
-    // ¿Vuelve de Stripe ya conectada?
-    if (A.param("connected") === "1" && mine.stripeAccountId) {
-      steps.forEach(s => s.classList.add("done"));
-      if (done) done.style.display = "block";
-      A.setPayoutConnected();
-    }
-
-    if (!btn) return;
-    btn.addEventListener("click", async () => {
-      const sel = card ? card.querySelector(".cn-country") : null;
-      const country = sel ? sel.value : "NL";
-      btn.disabled = true;
-      if (msg) { msg.style.color = "var(--parchment-dim)"; msg.textContent = T("pa.connecting"); }
-      try {
-        const res = await fetch("/.netlify/functions/connect-stripe", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            accountId: mine.stripeAccountId || null,
-            email: mine.email || user.email || "",
-            country: country,
-            returnUrl: location.origin + "/connect-payout.html?connected=1",
-            refreshUrl: location.origin + "/connect-payout.html?refresh=1"
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || data.error) throw new Error(data.error || "No se pudo conectar.");
-        if (data.accountId && data.accountId !== mine.stripeAccountId) {
-          try { await A.saveStripeAccount(mine.id, data.accountId); } catch (e) { console.warn("saveStripeAccount:", e); }
-        }
-        location.href = data.url; // onboarding de Stripe (modo prueba)
-      } catch (e) {
-        btn.disabled = false;
-        if (msg) { msg.style.color = "var(--gold-2)"; msg.textContent = (e && e.message) ? e.message : T("au.err.generic"); }
-      }
-    });
+  // ---------- COBROS ANTIGUOS (desactivados: connect-payout.html y checkout.html) ----------
+  function initConnect() {
+    const wrap = document.querySelector("main .wrap");
+    if (wrap) wrap.innerHTML = `<div style="padding:48px 0">${paymentsOffHTML()}</div>`;
   }
-
-  // ---------- CHECKOUT ----------
   function initCheckout() {
-    const items = A.cartItems();
-    const root = document.getElementById("checkoutRoot");
-    if (!items.length) { root.innerHTML = `<div class="empty">${T("co.empty")}</div>`; return; }
-    const disp = A.displayCurrency();
-    const subtotal = items.reduce((a, b) => a + A.convert(b.line, b.currency, disp), 0);
-    const fee = A.commissionFor(subtotal);
-    const net = Math.round((subtotal - fee) * 100) / 100;
-    const pct = Math.round(A.COMMISSION * 100);
-    const rows = items.map(it => `<div class="item"><div class="thumb ${gc(it.g)}"></div>
-        <div style="flex:1"><div class="serif" style="font-size:16px">${A.fld(it, "title")}</div><div class="note">${A.kindLabel(it.kind)} · ${it.sellerName} · x${it.qty}</div></div>
-        <div style="color:var(--gold-2)">${A.priceIn(A.convert(it.line, it.currency, disp), disp)}</div></div>`).join("");
-    root.innerHTML = `
-      <div>
-        <h2 style="font-size:24px;margin-bottom:8px">${T("co.h")}</h2>
-        <p class="muted" style="margin-bottom:18px">${T("co.p")}</p>
-        <div class="field"><label>${T("co.f.email")}</label><input id="c-email" type="email" placeholder="${T("rg.f.email.ph")}"></div>
-        <div class="field"><label>${T("co.f.cardName")}</label><input placeholder="${T("co.f.cardName.ph")}"></div>
-        <div class="field"><label>${T("co.f.cardNum")}</label><input inputmode="numeric" placeholder="4242 4242 4242 4242"></div>
-        <div class="grid-2">
-          <div class="field"><label>${T("co.f.exp")}</label><input placeholder="MM / AA"></div>
-          <div class="field"><label>${T("co.f.cvc")}</label><input placeholder="123"></div>
-        </div>
-        <button class="btn btn-gold btn-lg btn-block mt8" id="payBtn">${T("co.pay")} ${A.priceIn(subtotal, disp)}</button>
-        <p class="note center mt16">${T("co.secure")}</p>
-      </div>
-      <div class="order">
-        ${rows}
-        <div class="fee-row total"><span>${T("co.total")}</span><span>${A.priceIn(subtotal, disp)}</span></div>
-        <div class="divider"></div>
-        <div class="note" style="margin-bottom:10px">${T("co.split")}</div>
-        <div class="fee-row"><span class="muted">${T("co.fee", { pct: pct })}</span><span>${A.priceIn(fee, disp)}</span></div>
-        <div class="fee-row"><span class="muted">${T("co.receive")}</span><span style="color:var(--emerald)">${A.priceIn(net, disp)}</span></div>
-      </div>`;
-    // Éxito simulado (respaldo cuando Wompi aún no está configurado / no es COP)
-    function showSimulatedSuccess() {
-      A.clearCart(); updateCartCount();
-      root.innerHTML = `<div class="success-box" style="grid-column:1/-1;max-width:540px;margin:0 auto">
-        <div class="check">✓</div>
-        <h2 style="font-size:26px">${T("co.done.h")}</h2>
-        <p class="muted mt8">${T(items.length > 1 ? "co.done.supported.many" : "co.done.supported.one", { n: items.length })}</p>
-        <div class="fee-card mt24" style="text-align:left">
-          <div class="fee-row total"><span>${T("co.done.total")}</span><span>${A.priceIn(subtotal, disp)}</span></div>
-          <div class="fee-row"><span class="muted">${T("co.done.fee")}</span><span>${A.priceIn(fee, disp)}</span></div>
-          <div class="fee-row"><span class="muted">${T("co.receive")}</span><span style="color:var(--emerald)">${A.priceIn(net, disp)}</span></div>
-        </div>
-        <div class="row mt24" style="justify-content:center">
-          <a class="btn btn-ghost" href="marketplace.html">${T("co.keepExploring")}</a>
-          <a class="btn btn-gold" href="dashboard.html">${T("co.viewDash")}</a>
-        </div>
-        <p class="note center mt16">${T("co.noMoney")}</p>
-      </div>`;
-    }
-
-    // Envía al Checkout Web de Wompi mediante un formulario GET con la firma.
-    function goToWompi(cfg, email) {
-      const f = document.createElement("form");
-      f.method = "GET"; f.action = cfg.checkoutUrl;
-      const fields = {
-        "public-key": cfg.publicKey,
-        "currency": cfg.currency,
-        "amount-in-cents": cfg.amountInCents,
-        "reference": cfg.reference,
-        "signature:integrity": cfg.signature,
-        "redirect-url": location.origin + "/gracias.html"
-      };
-      if (cfg.expirationTime) fields["expiration-time"] = cfg.expirationTime;
-      if (email) fields["customer-data:email"] = email;
-      Object.keys(fields).forEach(k => {
-        const i = document.createElement("input");
-        i.type = "hidden"; i.name = k; i.value = fields[k];
-        f.appendChild(i);
-      });
-      document.body.appendChild(f);
-      f.submit();
-    }
-
-    const payBtn = document.getElementById("payBtn");
-    payBtn.addEventListener("click", async () => {
-      const email = (document.getElementById("c-email") || {}).value || "";
-      // Total en COP (Wompi solo cobra en pesos colombianos)
-      const copTotal = items.reduce((a, b) => a + A.convert(b.line, b.currency, "COP"), 0);
-      const amountInCents = Math.round(copTotal * 100);
-      payBtn.disabled = true; payBtn.textContent = T("co.processing") || "Procesando…";
-      try {
-        const res = await fetch("/.netlify/functions/wompi", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "create", amountInCents: amountInCents, customerEmail: email })
-        });
-        if (res.status === 503) { showSimulatedSuccess(); return; } // Wompi sin configurar todavía
-        const cfg = await res.json();
-        if (!res.ok || !cfg.publicKey) throw new Error(cfg.error || "Error iniciando el pago.");
-        goToWompi(cfg, email); // redirige a Wompi (no vuelve aquí hasta pagar)
-      } catch (e) {
-        payBtn.disabled = false; payBtn.textContent = T("co.pay") + " " + A.priceIn(subtotal, disp);
-        const note = document.createElement("p");
-        note.className = "note center mt8"; note.style.color = "var(--gold-2)";
-        note.textContent = (e && e.message) ? e.message : "Error iniciando el pago.";
-        payBtn.parentNode.insertBefore(note, payBtn.nextSibling);
-      }
-    });
+    const root = document.getElementById("checkoutRoot"), banner = document.querySelector(".demo-banner");
+    if (banner) banner.remove();
+    if (root) root.innerHTML = paymentsOffHTML();
   }
 
   // ---------- CART ----------
@@ -1724,12 +1538,8 @@
     if (bForm) bForm.addEventListener("submit", () => {
       const el = bForm.querySelector('[name="nombre"]');
       const nm = (el ? el.value : "").trim();
-      const em = ((bForm.querySelector('[name="email"]') || {}).value || "").trim();
-      const intereses = [].slice.call(bForm.querySelectorAll('[name="interes[]"]:checked')).map(function (c) { return c.value; }).join(", ");
       const ini = nm.split(" ").map(w => w[0]).slice(0, 2).join("").toUpperCase();
       A.saveBuyer({ name: nm, avatarImg: buyerAvatar, ini: ini });
-      // Correo de bienvenida a la suscriptora (Resend). keepalive: sobrevive la navegación a gracias.html.
-      if (em) { try { fetch("/.netlify/functions/resend-welcome", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ type: "suscriptora", email: em, name: nm, intereses: intereses }) }); } catch (e) {} }
     });
   }
 
@@ -2194,9 +2004,9 @@
     }
 
     // Dispara el correo de bienvenida (Resend, tipo suscriptora) sin bloquear.
-    function fireWelcome(email, name, intereses) {
-      if (!email) return;
-      try { fetch("/.netlify/functions/resend-welcome", { method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: JSON.stringify({ type: "suscriptora", email: email, name: name || "", intereses: intereses || "" }) }); } catch (e) {}
+    // El servidor lo envía al correo de la sesión, no a uno que mande el navegador.
+    function fireWelcome(name) {
+      A.callFn("resend-welcome", { type: "suscriptora", name: name || "", intereses: "" }, { keepalive: true }).catch(function () {});
     }
 
     // ENTRAR (correo + clave).
@@ -2281,7 +2091,7 @@
           await A.verifyCode(info.email, code);
           try { await A.changePassword(info.pass); } catch (e) {}
           await A.saveBuyerAccount({ name: info.name, email: info.email, impact: info.impact, ini: info.ini, avatarImg: info.avatarImg });
-          fireWelcome(info.email, info.name, "");
+          fireWelcome(info.name);
           showProfile(await A.myBuyer());
         } catch (e) { this.disabled = false; cmsg.style.color = "var(--gold-2)"; cmsg.textContent = (e && e.message) || T("cp.code.err.bad"); }
       });
@@ -2308,33 +2118,6 @@
       const p = document.querySelector('[data-i18n="gr.p"]');
       if (h) h.textContent = T("gr.seller.h");
       if (p) p.textContent = T("gr.seller.p");
-    }
-    // Vuelta de Wompi tras un pago: ?id=TRANSACTION_ID
-    const txId = A.param("id");
-    if (txId) {
-      const h = document.querySelector('[data-i18n="gr.h"]');
-      const p = document.querySelector('[data-i18n="gr.p"]');
-      if (h) h.textContent = T("co.checking") || "Confirmando tu pago…";
-      if (p) p.textContent = "";
-      fetch("/.netlify/functions/wompi", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "status", transactionId: txId })
-      }).then(r => r.json()).then(d => {
-        if (d && d.status === "APPROVED") {
-          if (A.clearCart) A.clearCart(); updateCartCount();
-          if (h) h.textContent = T("co.done.h");
-          if (p) p.textContent = T("co.paid.ok") || "Tu pago fue aprobado. ¡Gracias por apoyar a esta emprendedora!";
-        } else if (d && (d.status === "PENDING")) {
-          if (h) h.textContent = T("co.paid.pending.h") || "Tu pago está en proceso";
-          if (p) p.textContent = T("co.paid.pending.p") || "Te avisaremos por correo cuando se confirme.";
-        } else {
-          if (h) h.textContent = T("co.paid.fail.h") || "El pago no se completó";
-          if (p) p.textContent = T("co.paid.fail.p") || "No se realizó ningún cobro. Puedes intentarlo de nuevo.";
-        }
-      }).catch(() => {
-        if (h) h.textContent = T("gr.h");
-        if (p) p.textContent = T("gr.p");
-      });
     }
   }
 
@@ -2720,7 +2503,7 @@
       if (value) {
         try {
           var _s = (_adminData || []).find(function (x) { return x.id === btn.dataset.id; }) || {};
-          if (_s.email) fetch("/.netlify/functions/resend-welcome", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "aliada", email: _s.email, name: _s.name || "", producto: _s.role || _s.name || "", instagram: _s.instagram || "" }) }).catch(function () {});
+          if (_s.email) A.callFn("resend-welcome", { type: "aliada", email: _s.email, name: _s.name || "", producto: _s.role || _s.name || "", instagram: _s.instagram || "" }).catch(function () {});
         } catch (e) {}
       }
       // Al APROBAR, avisamos a la vendedora por notificación (si el token del panel está guardado).
@@ -2941,7 +2724,6 @@
     // Latido contextual del logo: en una página de pilar, solo late ese elemento
     if (document.body.dataset.pillar) setMarkPulse([document.body.dataset.pillar]);
     // Botón "Me interesa": activa el listener global (modal de contacto por correo)
-    wireInterest();
     // Ojo de ver/ocultar en todos los campos de contraseña (también los que se crean después)
     enhancePasswordFields(document);
     try {
