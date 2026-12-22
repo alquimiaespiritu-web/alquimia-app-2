@@ -16,7 +16,7 @@
     'Trabaja con Alquimia': 'Work with Alquimia', 'Transformar propósito en impacto': 'Turning purpose into impact',
     'Política de privacidad': 'Privacy policy',
     'Abrir menú': 'Open menu', 'Cerrar menú': 'Close menu',
-    'Tienda esotérica: cuencos tibetanos, tarot, piedras y más': 'Esoteric shop: Tibetan singing bowls, tarot, stones and more',
+    'Tienda esotérica: instrumentos ritualísticos, tarot, piedras y más': 'Esoteric shop: ritual instruments, tarot, stones and more',
     'Productos esotéricos y libros con intención': 'Esoteric products and books with intention',
     'El Primer Paso: elige la intención de tu ritual': 'The First Step: choose the intention of your ritual',
     'Blog de bienestar y propósito': 'Wellbeing and purpose blog', 'Producto': 'Product',
@@ -26,16 +26,16 @@
     'Limpieza': 'Cleansing', 'Protección': 'Protection', 'Abundancia': 'Abundance', 'Amor propio': 'Self-love', 'Abrir caminos': 'Opening paths', 'Calma': 'Calm',
 
     /* Categorías */
-    'Cuencos e instrumentos rituales': 'Singing bowls and ritual instruments', 'Cuencos e instrumentos': 'Bowls and instruments',
+    'Instrumentos ritualísticos': 'Ritual instruments',
     'Piedras y joyería': 'Stones and jewellery', 'Tarot y oráculos': 'Tarot and oracles', 'Librería': 'Bookshop', 'Plantas y sahumerios': 'Plants and smudging',
     'Lo que suena y vibra': 'What sounds and resonates', 'Lo que llevas contigo': 'What you carry with you', 'Lo que te ayuda a mirar adentro': 'What helps you look within',
     'Lo que aclara': 'What brings clarity', 'Lo que nace de la tierra': 'What is born of the earth',
-    'El sonido acompaña a los rituales desde hace siglos. Cuencos tibetanos, campanas y tambores para abrir y cerrar tus prácticas, meditar o crear un espacio de calma en casa.': 'Sound has accompanied rituals for centuries. Tibetan singing bowls, bells and drums to open and close your practice, meditate or create a calm space at home.',
+    'El sonido acompaña a los rituales desde hace siglos. Campanas, tingshas y tambores para abrir y cerrar tus prácticas, meditar o crear un espacio de calma en casa.': 'Sound has accompanied rituals for centuries. Bells, tingshas and drums to open and close your practice, meditate or create a calm space at home.',
     'Cada mineral tiene su historia y su tradición. Piedras en bruto o pulidas, y joyas hechas a mano para llevar tu intención contigo.': 'Every mineral has its own history and tradition. Raw or polished stones, and handmade jewellery to carry your intention with you.',
     'Herramientas para la reflexión y el diálogo contigo misma. Barajas clásicas y de autora, oráculos y runas, con todo lo necesario para tus lecturas.': 'Tools for reflection and for a conversation with yourself. Classic and artist-made decks, oracles and runes, with everything you need for your readings.',
     'Lecturas para aprender y profundizar, de autoras y editoriales independientes de Latinoamérica y Europa.': 'Books to learn from and go deeper, by independent authors and publishers from Latin America and Europe.',
     'Lo que la tierra ofrece para tus rituales de limpieza y aroma: sahumerios, copal, resinas, inciensos y mezclas de plantas para baños.': 'What the earth offers for your cleansing and scent rituals: smudge bundles, copal, resins, incense and plant blends for baths.',
-    'Cuencos tibetanos': 'Tibetan singing bowls', 'Campanas y tingshas': 'Bells and tingshas', 'Tambores': 'Drums', 'Sonajeros': 'Rattles', 'Diapasones': 'Tuning forks',
+    'Campanas y tingshas': 'Bells and tingshas', 'Tambores': 'Drums', 'Sonajeros': 'Rattles', 'Diapasones': 'Tuning forks',
     'Cuarzos y minerales': 'Quartz and minerals', 'Pulseras': 'Bracelets', 'Collares y colgantes': 'Necklaces and pendants', 'Anillos': 'Rings', 'Péndulos': 'Pendulums',
     'Barajas de tarot': 'Tarot decks', 'Cartas de oráculo': 'Oracle cards', 'Runas': 'Runes', 'Paños de lectura': 'Reading cloths', 'Bolsas y cajas': 'Pouches and boxes',
     'Astrología': 'Astrology', 'Plantas y rituales': 'Plants and rituals', 'Meditación': 'Meditation', 'Crecimiento personal': 'Personal growth',
@@ -43,7 +43,7 @@
 
     /* Tienda */
     'La tienda de': 'The', 'Alquimia': 'Alquimia shop', 'Categorías de la tienda': 'Shop categories',
-    'Herramientas para tu ritual, elegidas con intención: cuencos tibetanos, instrumentos rituales, piedras y joyería, tarot, libros, plantas y sahumerios.': 'Tools for your ritual, chosen with intention: Tibetan singing bowls, ritual instruments, stones and jewellery, tarot, books, plants and smudging.',
+    'Herramientas para tu ritual, elegidas con intención: instrumentos ritualísticos, piedras y joyería, tarot, libros, plantas y sahumerios.': 'Tools for your ritual, chosen with intention: ritual instruments, stones and jewellery, tarot, books, plants and smudging.',
     '¿No sabes por dónde empezar? Elige tu intención en': 'Not sure where to start? Choose your intention in',
     'Acompaña rituales de': 'Goes with rituals for', 'Primeras piezas muy pronto': 'First pieces coming soon', 'Avísame cuando llegue': 'Let me know when it arrives',
     '¿Creas piezas con intención?': 'Do you create pieces with intention?',
@@ -111,10 +111,10 @@
     'El Primer Paso · una guía inspirada en la tradición, no un consejo médico': 'The First Step · a guide inspired by tradition, not medical advice',
     'Despejar tu espacio y empezar de nuevo.': 'Clear your space and begin again.',
     'En muchas tradiciones, limpiar es el primer gesto de todo ritual: abrir ventanas, dejar que el humo y el sonido recorran la casa y soltar lo que ya no quieres cargar.': 'In many traditions, cleansing is the first gesture of every ritual: opening windows, letting smoke and sound move through the house and letting go of what you no longer want to carry.',
-    'Sahumerios, copal y plantas para baños': 'Smudge bundles, copal and plants for baths', 'Un cuenco o una campana para cerrar la limpieza': 'A singing bowl or a bell to close the cleansing',
+    'Sahumerios, copal y plantas para baños': 'Smudge bundles, copal and plants for baths', 'Una campana o un tambor para cerrar la limpieza': 'A bell or a drum to close the cleansing',
     'Cuarzo transparente o selenita, que la tradición asocia a la claridad': 'Clear quartz or selenite, which tradition associates with clarity',
     'Abre las ventanas y ordena un rincón de tu casa.': 'Open the windows and tidy a corner of your home.', 'Enciende un sahumerio y recorre los espacios de adentro hacia afuera.': 'Light a smudge bundle and walk through the rooms from the inside out.',
-    'Cierra con el sonido del cuenco y di tu intención en voz alta.': 'Close with the sound of the bowl and say your intention out loud.',
+    'Cierra con el sonido de la campana y di tu intención en voz alta.': 'Close with the sound of the bell and say your intention out loud.',
     'Cuidar tus límites.': 'Look after your boundaries.',
     'En la tradición, protegerse es poner un límite amoroso: decidir qué entra a tu espacio y qué no, y llevar contigo algo que te lo recuerde.': 'In tradition, protecting yourself means setting a loving boundary: deciding what enters your space and what does not, and carrying something that reminds you of it.',
     'Turmalina negra, obsidiana u ojo de tigre, tradicionalmente usadas como amuleto': "Black tourmaline, obsidian or tiger's eye, traditionally used as amulets", 'Ruda, romero y copal para sahumar la entrada': 'Rue, rosemary and copal to smudge the entrance',
@@ -130,8 +130,8 @@
     'Baños de plantas y sahumerios de copal': 'Plant baths and copal smudging', 'Una tirada para mirar tus opciones': 'A spread to look at your options', 'Sonido para cerrar un ciclo y abrir otro': 'Sound to close one cycle and open another',
     'Haz una limpieza con sahumerio.': 'Do a cleansing with a smudge bundle.', 'Saca tres cartas: lo que dejas, lo que llega y tu siguiente paso.': 'Draw three cards: what you leave, what arrives and your next step.', 'Haz hoy una acción pequeña en esa dirección.': 'Take one small action in that direction today.',
     'Bajar el ritmo.': 'Slow down.', 'Rituales sencillos para respirar, escuchar y quedarte en silencio un momento.': 'Simple rituals to breathe, listen and stay in silence for a moment.',
-    'Un cuenco tibetano para acompañar la meditación': 'A Tibetan singing bowl to accompany meditation', 'Lavanda e inciensos suaves': 'Lavender and gentle incense', 'Libros de meditación y respiración': 'Books on meditation and breathing',
-    'Busca un rincón tranquilo y silencia el teléfono.': 'Find a quiet corner and silence your phone.', 'Haz sonar el cuenco y respira hasta que el sonido se apague.': 'Play the bowl and breathe until the sound fades.', 'Repítelo tres veces.': 'Repeat three times.'
+    'Una campana suave para acompañar la meditación': 'A gentle bell to accompany meditation', 'Lavanda e inciensos suaves': 'Lavender and gentle incense', 'Libros de meditación y respiración': 'Books on meditation and breathing',
+    'Busca un rincón tranquilo y silencia el teléfono.': 'Find a quiet corner and silence your phone.', 'Haz sonar la campana y respira hasta que el sonido se apague.': 'Ring the bell and breathe until the sound fades.', 'Repítelo tres veces.': 'Repeat three times.'
   };
 
   var lang = 'es';

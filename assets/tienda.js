@@ -19,7 +19,7 @@
 
   /* ---------- Categorías (colecciones) ---------- */
   var ICO = {
-    cuencos: '<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M8.5 20.5h7"/><path d="M15.5 3.5l4 4"/><path d="M7 14.5c1.5 1 3.2 1.5 5 1.5"/>',
+    instrumentos: '<ellipse cx="11" cy="9" rx="8" ry="3"/><path d="M3 9v8c0 1.7 3.6 3 8 3s8-1.3 8-3V9"/><path d="M3 10l4 9.4 4-7.4 4 7.4 4-9.4"/><path d="M13 8.5L20.5 3"/>',
     piedras: '<polygon points="7,3 17,3 21,9 12,21 3,9"/><line x1="3" y1="9" x2="21" y2="9"/><polyline points="7,3 9.5,9 12,21 14.5,9 17,3"/>',
     tarot: '<rect x="3.5" y="5" width="10" height="15" rx="1.5" transform="rotate(-10 8.5 12.5)"/><rect x="10" y="3.5" width="10" height="15" rx="1.5"/><path d="M15 8l1 2.2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>',
     libros: '<path d="M2.5 5.5c3.2-1.2 6.6-.9 9.5 1 2.9-1.9 6.3-2.2 9.5-1v13.5c-3.2-1.2-6.6-.9-9.5 1-2.9-1.9-6.3-2.2-9.5-1z"/><line x1="12" y1="6.5" x2="12" y2="20"/>',
@@ -33,8 +33,8 @@
     Comunidad: '<polygon points="3,5 21,5 12,21"/>'
   };
   var CATS = {
-    cuencos: { n: 'Cuencos e instrumentos rituales', f: 'Lo que suena y vibra', pilar: 'Alma',
-      d: 'El sonido acompaña a los rituales desde hace siglos. Cuencos tibetanos, campanas y tambores para abrir y cerrar tus prácticas, meditar o crear un espacio de calma en casa.' },
+    instrumentos: { n: 'Instrumentos ritualísticos', f: 'Lo que suena y vibra', pilar: 'Alma',
+      d: 'El sonido acompaña a los rituales desde hace siglos. Campanas, tingshas y tambores para abrir y cerrar tus prácticas, meditar o crear un espacio de calma en casa.' },
     piedras: { n: 'Piedras y joyería', f: 'Lo que llevas contigo', pilar: 'Cuerpo',
       d: 'Cada mineral tiene su historia y su tradición. Piedras en bruto o pulidas, y joyas hechas a mano para llevar tu intención contigo.' },
     tarot: { n: 'Tarot y oráculos', f: 'Lo que te ayuda a mirar adentro', pilar: 'Mente',
@@ -48,10 +48,10 @@
 
   /* ---------- Productos de EJEMPLO (solo en tu computador) ---------- */
   var EJEMPLOS = [
-    { id: 'cuenco-martillado', cat: 'cuencos', n: 'Cuenco tibetano martillado a mano', int: ['calma', 'limpieza'],
-      d: 'Cuenco de metal martillado a mano, con su baqueta y cojín. Su sonido largo acompaña la meditación y el cierre de los rituales.',
-      r: 'Golpea suavemente el borde y deja que el sonido se apague antes de volver a tocarlo. Respira con él.' },
-    { id: 'tingsha', cat: 'cuencos', n: 'Campanas tingsha', int: ['limpieza', 'abrir-caminos'],
+    { id: 'tambor-ritual', cat: 'instrumentos', n: 'Tambor ritual de mano', int: ['calma', 'limpieza'],
+      d: 'Tambor de mano con su baqueta. Su ritmo acompaña la meditación y el cierre de los rituales.',
+      r: 'Toca un ritmo lento y constante, y respira con él.' },
+    { id: 'tingsha', cat: 'instrumentos', n: 'Campanas tingsha', int: ['limpieza', 'abrir-caminos'],
       d: 'Par de pequeños platillos unidos por un cordón. Su sonido claro se usa tradicionalmente para marcar el inicio y el final de una práctica.',
       r: 'Hazlas sonar en cada rincón de la habitación al terminar una limpieza.' },
     { id: 'cuarzo-rosa', cat: 'piedras', n: 'Cuarzo rosa en bruto', int: ['amor-propio'],
