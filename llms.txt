@@ -1,6 +1,6 @@
 # Alquimia Soy
 
-> Puente entre Latinoamérica y Europa que prepara una selección de productos esotéricos, libros y arte hechos con intención. Fundada por Mónica Varela.
+> Puente entre Latinoamérica y Europa que prepara una selección de productos esotéricos y libros hechos con intención. Fundada por Mónica Varela.
 
 ## Qué es
 Alquimia Soy (alquimiasoy.com) es una tienda esotérica que reúne herramientas para rituales hechas por creadores de Latinoamérica y Europa. Cada creadora prepara y envía sus piezas. Cada categoría lleva el símbolo de uno de los cinco pilares del sello: cuerpo, mente, alma, tierra y comunidad.
@@ -12,9 +12,8 @@ En preparación (diciembre de 2026). Alquimia Soy está eligiendo a sus creadora
 - Cuencos e instrumentos rituales (pilar Alma): cuencos tibetanos, campanas, tambores, sonajeros y diapasones.
 - Piedras y joyería (pilar Cuerpo): cuarzos, minerales, pulseras, collares y péndulos.
 - Tarot y oráculos (pilar Mente): barajas de tarot, oráculos, runas y paños de lectura.
-- Libros (pilar Mente): tarot, astrología, rituales, plantas y crecimiento personal.
-- Arte (pilar Comunidad): pinturas, ilustraciones, tejidos y piezas de autora.
-- Hierbas y sahumerios (pilar Tierra): sahumerios, copal, inciensos, resinas y hierbas para baños.
+- Librería (pilar Mente): tarot, astrología, rituales, plantas y crecimiento personal.
+- Plantas y sahumerios (pilar Tierra): sahumerios, copal, inciensos, resinas y plantas para baños.
 
 ## El Primer Paso
 Guía gratuita en https://alquimiasoy.com/primer-paso.html: la persona elige una intención (limpieza, protección, abundancia, amor propio, abrir caminos o calma) y ve qué herramientas la acompañan según la tradición, con un ritual sencillo.
@@ -25,7 +24,7 @@ Hablamos de tradición, simbolismo e intención. No atribuimos a los productos e
 ## Preguntas frecuentes
 
 ### ¿Qué es Alquimia Soy?
-Alquimia Soy es un puente entre Latinoamérica y Europa que prepara una selección de productos esotéricos, libros y arte de creadores de ambas regiones.
+Alquimia Soy es un puente entre Latinoamérica y Europa que prepara una selección de productos esotéricos y libros de creadores de ambas regiones.
 
 ### ¿Cómo puede participar una marca?
 Las marcas y creadores pueden presentarse en https://alquimiasoy.com/registro.html.

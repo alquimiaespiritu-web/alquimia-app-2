@@ -23,8 +23,7 @@
     piedras: '<polygon points="7,3 17,3 21,9 12,21 3,9"/><line x1="3" y1="9" x2="21" y2="9"/><polyline points="7,3 9.5,9 12,21 14.5,9 17,3"/>',
     tarot: '<rect x="3.5" y="5" width="10" height="15" rx="1.5" transform="rotate(-10 8.5 12.5)"/><rect x="10" y="3.5" width="10" height="15" rx="1.5"/><path d="M15 8l1 2.2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z"/>',
     libros: '<path d="M2.5 5.5c3.2-1.2 6.6-.9 9.5 1 2.9-1.9 6.3-2.2 9.5-1v13.5c-3.2-1.2-6.6-.9-9.5 1-2.9-1.9-6.3-2.2-9.5-1z"/><line x1="12" y1="6.5" x2="12" y2="20"/>',
-    arte: '<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.6"/>',
-    hierbas: '<path d="M5 21c0-6 3-10 10-11-1 7-4.5 10.5-10 11z"/><path d="M5 21c2.5-3.5 5-6 8-8"/><path d="M16 2.5c-1.4 1.4 1.4 2.8 0 4.2"/><path d="M19.5 3.5c-1.1 1.1 1.1 2.2 0 3.3"/>'
+    plantas: '<path d="M5 21c0-6 3-10 10-11-1 7-4.5 10.5-10 11z"/><path d="M5 21c2.5-3.5 5-6 8-8"/><path d="M16 2.5c-1.4 1.4 1.4 2.8 0 4.2"/><path d="M19.5 3.5c-1.1 1.1 1.1 2.2 0 3.3"/>'
   };
   var PILAR_ICO = {
     Cuerpo: '<circle cx="12" cy="12" r="8"/><line x1="4" y1="12" x2="20" y2="12"/>',
@@ -40,12 +39,10 @@
       d: 'Cada mineral tiene su historia y su tradición. Piedras en bruto o pulidas, y joyas hechas a mano para llevar tu intención contigo.' },
     tarot: { n: 'Tarot y oráculos', f: 'Lo que te ayuda a mirar adentro', pilar: 'Mente',
       d: 'Herramientas para la reflexión y el diálogo contigo misma. Barajas clásicas y de autora, oráculos y runas, con todo lo necesario para tus lecturas.' },
-    libros: { n: 'Libros', f: 'Lo que aclara', pilar: 'Mente',
+    libros: { n: 'Librería', f: 'Lo que aclara', pilar: 'Mente',
       d: 'Lecturas para aprender y profundizar, de autoras y editoriales independientes de Latinoamérica y Europa.' },
-    arte: { n: 'Arte', f: 'Lo que nos une', pilar: 'Comunidad',
-      d: 'Pinturas, ilustraciones y tejidos que llevan la simbología a tu casa. Piezas de autora, muchas de ellas únicas.' },
-    hierbas: { n: 'Hierbas y sahumerios', f: 'Lo que nace de la tierra', pilar: 'Tierra',
-      d: 'Lo que la tierra ofrece para tus rituales de limpieza y aroma: sahumerios, copal, resinas, inciensos y mezclas de hierbas para baños.' }
+    plantas: { n: 'Plantas y sahumerios', f: 'Lo que nace de la tierra', pilar: 'Tierra',
+      d: 'Lo que la tierra ofrece para tus rituales de limpieza y aroma: sahumerios, copal, resinas, inciensos y mezclas de plantas para baños.' }
   };
   var INTENCIONES = { 'limpieza': 'Limpieza', 'proteccion': 'Protección', 'abundancia': 'Abundancia', 'amor-propio': 'Amor propio', 'abrir-caminos': 'Abrir caminos', 'calma': 'Calma' };
 
@@ -75,16 +72,10 @@
     { id: 'libro-tarot', cat: 'libros', n: 'Introducción al tarot', int: ['abrir-caminos'],
       d: 'Guía para aprender el significado de cada carta y hacer tus primeras tiradas.',
       r: 'Acompaña tu baraja: una carta, una página, cada día.' },
-    { id: 'lamina-luna', cat: 'arte', n: 'Lámina ilustrada · Luna', int: ['calma', 'amor-propio'],
-      d: 'Lámina impresa con una ilustración de la luna y sus fases, para tu altar o tu rincón de calma.',
-      r: 'Colócala donde medites y obsérvala unos segundos antes de empezar.' },
-    { id: 'tejido-altar', cat: 'arte', n: 'Tejido para altar', int: ['abundancia', 'proteccion'],
-      d: 'Tejido hecho a mano para vestir tu altar o tu mesa de rituales.',
-      r: 'Pon sobre él los objetos de tu intención y cámbialos con cada luna.' },
-    { id: 'sahumerio-romero', cat: 'hierbas', n: 'Sahumerio de romero y lavanda', int: ['limpieza', 'calma'],
+    { id: 'sahumerio-romero', cat: 'plantas', n: 'Sahumerio de romero y lavanda', int: ['limpieza', 'calma'],
       d: 'Atado de romero y lavanda secos para sahumar tu casa con un aroma suave.',
       r: 'Enciende la punta, apaga la llama y recorre los espacios de adentro hacia afuera con las ventanas abiertas.' },
-    { id: 'copal', cat: 'hierbas', n: 'Copal en resina', int: ['proteccion', 'abrir-caminos'],
+    { id: 'copal', cat: 'plantas', n: 'Copal en resina', int: ['proteccion', 'abrir-caminos'],
       d: 'Resina de copal para quemar sobre carbón, usada en muchas tradiciones de Latinoamérica.',
       r: 'Pon un trozo pequeño sobre el carbón encendido y deja que el humo suba mientras dices tu intención.' }
   ];

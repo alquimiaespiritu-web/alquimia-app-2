@@ -232,24 +232,24 @@
 // El Primer Paso como guía ritual: la persona elige una intención y ve
 // qué herramientas la acompañan según la tradición (sin promesas de resultados).
 (function(){
-  var CAT = {"cuencos": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11h18a9 9 0 0 1-18 0z\"/><path d=\"M8.5 20.5h7\"/><path d=\"M15.5 3.5l4 4\"/><path d=\"M7 14.5c1.5 1 3.2 1.5 5 1.5\"/></svg>", "piedras": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"7,3 17,3 21,9 12,21 3,9\"/><line x1=\"3\" y1=\"9\" x2=\"21\" y2=\"9\"/><polyline points=\"7,3 9.5,9 12,21 14.5,9 17,3\"/></svg>", "tarot": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"10\" height=\"15\" rx=\"1.5\" transform=\"rotate(-10 8.5 12.5)\"/><rect x=\"10\" y=\"3.5\" width=\"10\" height=\"15\" rx=\"1.5\"/><path d=\"M15 8l1 2.2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z\"/></svg>", "libros": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 5.5c3.2-1.2 6.6-.9 9.5 1 2.9-1.9 6.3-2.2 9.5-1v13.5c-3.2-1.2-6.6-.9-9.5 1-2.9-1.9-6.3-2.2-9.5-1z\"/><line x1=\"12\" y1=\"6.5\" x2=\"12\" y2=\"20\"/></svg>", "arte": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"1.5\"/><path d=\"M3 16l5-5 4 4 3-3 6 6\"/><circle cx=\"16\" cy=\"8.5\" r=\"1.6\"/></svg>", "hierbas": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21c0-6 3-10 10-11-1 7-4.5 10.5-10 11z\"/><path d=\"M5 21c2.5-3.5 5-6 8-8\"/><path d=\"M16 2.5c-1.4 1.4 1.4 2.8 0 4.2\"/><path d=\"M19.5 3.5c-1.1 1.1 1.1 2.2 0 3.3\"/></svg>"};
-  var CATN = {cuencos:'Cuencos e instrumentos rituales',piedras:'Piedras y joyería',tarot:'Tarot y oráculos',libros:'Libros',arte:'Arte',hierbas:'Hierbas y sahumerios'};
+  var CAT = {"cuencos": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 11h18a9 9 0 0 1-18 0z\"/><path d=\"M8.5 20.5h7\"/><path d=\"M15.5 3.5l4 4\"/><path d=\"M7 14.5c1.5 1 3.2 1.5 5 1.5\"/></svg>", "piedras": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"7,3 17,3 21,9 12,21 3,9\"/><line x1=\"3\" y1=\"9\" x2=\"21\" y2=\"9\"/><polyline points=\"7,3 9.5,9 12,21 14.5,9 17,3\"/></svg>", "tarot": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"5\" width=\"10\" height=\"15\" rx=\"1.5\" transform=\"rotate(-10 8.5 12.5)\"/><rect x=\"10\" y=\"3.5\" width=\"10\" height=\"15\" rx=\"1.5\"/><path d=\"M15 8l1 2.2 2.2.3-1.6 1.5.4 2.2-2-1.1-2 1.1.4-2.2-1.6-1.5 2.2-.3z\"/></svg>", "libros": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 5.5c3.2-1.2 6.6-.9 9.5 1 2.9-1.9 6.3-2.2 9.5-1v13.5c-3.2-1.2-6.6-.9-9.5 1-2.9-1.9-6.3-2.2-9.5-1z\"/><line x1=\"12\" y1=\"6.5\" x2=\"12\" y2=\"20\"/></svg>", "plantas": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21c0-6 3-10 10-11-1 7-4.5 10.5-10 11z\"/><path d=\"M5 21c2.5-3.5 5-6 8-8\"/><path d=\"M16 2.5c-1.4 1.4 1.4 2.8 0 4.2\"/><path d=\"M19.5 3.5c-1.1 1.1 1.1 2.2 0 3.3\"/></svg>"};
+  var CATN = {cuencos:'Cuencos e instrumentos rituales',piedras:'Piedras y joyería',tarot:'Tarot y oráculos',libros:'Librería',plantas:'Plantas y sahumerios'};
   function svg(p){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'; }
   var INT = {
     'limpieza':{ n:'Limpieza', s:svg('<path d="M3 8c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/><path d="M3 13c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/><path d="M3 18c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/>'),
       t:'Despejar tu espacio y empezar de nuevo.',
       b:'En muchas tradiciones, limpiar es el primer gesto de todo ritual: abrir ventanas, dejar que el humo y el sonido recorran la casa y soltar lo que ya no quieres cargar.',
-      r:[['hierbas','Sahumerios, copal y hierbas para baños'],['cuencos','Un cuenco o una campana para cerrar la limpieza'],['piedras','Cuarzo transparente o selenita, que la tradición asocia a la claridad']],
+      r:[['plantas','Sahumerios, copal y plantas para baños'],['cuencos','Un cuenco o una campana para cerrar la limpieza'],['piedras','Cuarzo transparente o selenita, que la tradición asocia a la claridad']],
       p:['Abre las ventanas y ordena un rincón de tu casa.','Enciende un sahumerio y recorre los espacios de adentro hacia afuera.','Cierra con el sonido del cuenco y di tu intención en voz alta.'] },
     'proteccion':{ n:'Protección', s:svg('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'),
       t:'Cuidar tus límites.',
       b:'En la tradición, protegerse es poner un límite amoroso: decidir qué entra a tu espacio y qué no, y llevar contigo algo que te lo recuerde.',
-      r:[['piedras','Turmalina negra, obsidiana u ojo de tigre, tradicionalmente usadas como amuleto'],['hierbas','Ruda, romero y copal para sahumar la entrada'],['arte','Símbolos y piezas de autora para tu altar o tu puerta']],
+      r:[['piedras','Turmalina negra, obsidiana u ojo de tigre, tradicionalmente usadas como amuleto'],['plantas','Ruda, romero y copal para sahumar la entrada'],['cuencos','Una campana para marcar el inicio y el cierre del ritual']],
       p:['Haz primero una limpieza de tu espacio.','Sostén tu piedra en las manos y nombra lo que quieres cuidar.','Déjala en la entrada de tu casa o llévala contigo.'] },
     'abundancia':{ n:'Abundancia', s:svg('<circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>'),
       t:'Abrirte a recibir.',
       b:'Para muchas culturas, la abundancia empieza por agradecer lo que ya tienes y hacerle espacio a lo nuevo.',
-      r:[['piedras','Citrino y pirita, que la tradición asocia a la prosperidad'],['hierbas','Canela, laurel y mezclas para baños'],['arte','Piezas que celebran la tierra y la cosecha']],
+      r:[['piedras','Citrino y pirita, que la tradición asocia a la prosperidad'],['plantas','Canela, laurel y mezclas para baños'],['libros','Lecturas sobre rituales y gratitud']],
       p:['Escribe tres cosas que agradeces hoy.','Escribe en una hoja de laurel lo que quieres recibir.','Guárdala junto a tu piedra en un lugar que veas cada día.'] },
     'amor-propio':{ n:'Amor propio', s:svg('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'),
       t:'Volver a ti con ternura.',
@@ -259,12 +259,12 @@
     'abrir-caminos':{ n:'Abrir caminos', s:svg('<path d="M4 20h16"/><path d="M7 20V9a5 5 0 0 1 10 0v11"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/>'),
       t:'Empezar algo nuevo.',
       b:'Cuando buscas un cambio, la tradición propone despejar, pedir claridad y dar un primer paso concreto.',
-      r:[['hierbas','Baños de hierbas y sahumerios de copal'],['tarot','Una tirada para mirar tus opciones'],['cuencos','Sonido para cerrar un ciclo y abrir otro']],
+      r:[['plantas','Baños de plantas y sahumerios de copal'],['tarot','Una tirada para mirar tus opciones'],['cuencos','Sonido para cerrar un ciclo y abrir otro']],
       p:['Haz una limpieza con sahumerio.','Saca tres cartas: lo que dejas, lo que llega y tu siguiente paso.','Haz hoy una acción pequeña en esa dirección.'] },
     'calma':{ n:'Calma', s:svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'),
       t:'Bajar el ritmo.',
       b:'Rituales sencillos para respirar, escuchar y quedarte en silencio un momento.',
-      r:[['cuencos','Un cuenco tibetano para acompañar la meditación'],['hierbas','Lavanda e inciensos suaves'],['libros','Libros de meditación y respiración']],
+      r:[['cuencos','Un cuenco tibetano para acompañar la meditación'],['plantas','Lavanda e inciensos suaves'],['libros','Libros de meditación y respiración']],
       p:['Busca un rincón tranquilo y silencia el teléfono.','Haz sonar el cuenco y respira hasta que el sonido se apague.','Repítelo tres veces.'] }
   };
   var ORDEN = ['limpieza','proteccion','abundancia','amor-propio','abrir-caminos','calma'];
