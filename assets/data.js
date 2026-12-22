@@ -432,6 +432,16 @@ window.ALQ = (function () {
   async function authUser() { try { const c = await ensureClient(); const { data } = await c.auth.getUser(); return data.user || null; } catch (e) { return null; } }
   async function signUp(email, password) { const c = await ensureClient(); const { data, error } = await c.auth.signUp({ email: email, password: password }); if (error) throw error; return data; }
   async function signIn(email, password) { const c = await ensureClient(); const { data, error } = await c.auth.signInWithPassword({ email: email, password: password }); if (error) throw error; return data; }
+  // Llama a una función del servidor enviando la sesión, para que compruebe quién la pide.
+  async function callFn(name, payload, opts) {
+    const headers = { "Content-Type": "application/json" };
+    try {
+      const c = await ensureClient();
+      const { data } = await c.auth.getSession();
+      if (data && data.session) headers.Authorization = "Bearer " + data.session.access_token;
+    } catch (e) {}
+    return fetch("/api/" + name, Object.assign({ method: "POST", headers: headers, body: JSON.stringify(payload) }, opts || {}));
+  }
   async function signOut() { try { const c = await ensureClient(); await c.auth.signOut(); } catch (e) {} }
   async function myProfile() {
     const u = await authUser(); if (!u) return null;
@@ -556,16 +566,14 @@ window.ALQ = (function () {
   }
   // Llama a la función de Netlify que envía las notificaciones.
   async function callPushFn(payload) {
-    const res = await fetch("/.netlify/functions/push-send", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
-    });
+    const res = await callFn("push-send", payload);
     let d = {}; try { d = await res.json(); } catch (e) {}
     if (!res.ok) throw new Error((d && d.error) || "No se pudo enviar el aviso.");
     return d;
   }
   function pushBroadcast(o) { return callPushFn(Object.assign({ action: "broadcast" }, o || {})); }
   function pushSellerApproved(o) { return callPushFn(Object.assign({ action: "seller-approved" }, o || {})); }
-  function pushEvent(type, name) { return callPushFn({ action: "event", type: type, name: name || "" }).catch(function () {}); }
+  function pushEvent(type) { return callPushFn({ action: "event", type: type }).catch(function () {}); }
 
   // ---- perfil del comprador (localStorage, por navegador) ----
   function getBuyer() { try { return JSON.parse(localStorage.getItem("alq_buyer") || "null"); } catch (e) { return null; } }
@@ -588,7 +596,7 @@ window.ALQ = (function () {
   return {
     COMMISSION, CURRENCY, categories,
     getSellers, getSeller, fetchSeller, getListings, getListing,
-    authUser, signUp, signIn, signOut, myProfile,
+    authUser, signUp, signIn, signOut, callFn, myProfile,
     saveProfile, updateProfile, changePassword, resetPassword, sendSignupCode, verifyCode, addListing, updateListing, deleteListing, addMedia, lastProfileId, saveStripeAccount, load, adminSellers, setApproved, listDocuments, addDocument, deleteDocument, uploadPhoto, uploadFile,
     L, fld, catLabel, catsLabel, catList, kindLabel,
     price, priceIn, commissionFor,

@@ -14,7 +14,12 @@
      · AI_BASE_URL  (opcional)    — por defecto https://api.groq.com/openai/v1
      · AI_MODEL     (opcional)    — por defecto llama-3.3-70b-versatile
    La llave NUNCA va en el código.
+
+   Protección: solo desde la web, con límite por IP. "seller", "coach" y "buyer" se usan
+   antes de tener cuenta, así que no piden sesión; "admin" exige la cuenta de Mónica.
 */
+
+import { secure, checkOrigin, readJson, limit, requireAdmin, HttpError } from "../lib/seguridad.mjs";
 
 const BASE = (process.env.AI_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/$/, "");
 const MODEL = process.env.AI_MODEL || "llama-3.3-70b-versatile";
@@ -30,10 +35,11 @@ async function call(system, messages, maxTokens, json) {
   const res = await fetch(BASE + "/chat/completions", {
     method: "POST",
     headers: { "Authorization": "Bearer " + process.env.AI_API_KEY, "Content-Type": "application/json" },
-    body: JSON.stringify(body)
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(25000)
   });
-  const data = await res.json();
-  if (!res.ok) throw new Error((data.error && (data.error.message || data.error)) || "Error de la IA");
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error("Proveedor de IA " + res.status + ": " + JSON.stringify(data.error || ""));
   return (data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) || "";
 }
 
@@ -68,7 +74,7 @@ async function seller(p) {
 
 async function buyer(p) {
   const lang = p.lang === "en" ? "en" : "es";
-  const items = Array.isArray(p.items) ? p.items.slice(0, 60) : [];
+  const items = (Array.isArray(p.items) ? p.items.slice(0, 60) : []).filter(it => it && /^[\w-]{1,64}$/.test(String(it.id)));
   if (!items.length) return { message: lang === "en" ? "There are no listings yet to recommend." : "Aún no hay publicaciones para recomendar.", results: [] };
   const list = items.map(function (it) {
     return "- id:" + it.id + " | " + clip(it.title, 90) + " | " + clip(it.cat, 40) + " | " + clip(it.kind, 30) + " | " + clip(it.seller, 60) + " | " + clip(it.desc, 200);
@@ -79,8 +85,9 @@ async function buyer(p) {
   const user = (lang === "en" ? "Client need: " : "Necesidad del cliente: ") + clip(p.query, 600) + "\n\n" + (lang === "en" ? "LIST:\n" : "LISTA:\n") + list;
   const out = parseJson(await ask(sys, user, 700));
   if (!out) throw new Error("La IA no devolvió un resultado válido.");
-  const valid = {}; items.forEach(function (it) { valid[it.id] = true; });
-  const results = (out.results || []).filter(function (r) { return r && valid[r.id]; }).slice(0, 4);
+  const valid = new Set(items.map(it => String(it.id)));
+  const results = (Array.isArray(out.results) ? out.results : []).filter(r => r && valid.has(String(r.id))).slice(0, 4)
+    .map(r => ({ id: String(r.id), reason: clip(r.reason, 200) }));
   return { message: clip(out.message, 300), results: results };
 }
 
@@ -89,7 +96,7 @@ async function coach(p) {
   const sys = lang === "en"
     ? "You are a warm personal-brand coach for Alquimia, a marketplace for conscious entrepreneurs (body, mind, soul, planet, community). You help the person create their profile: their name/brand, their craft, their story (bio), why they are a conscious entrepreneur, and what they offer (titles, descriptions, prices). Be encouraging and human, never hype. Ask ONE focused question at a time and build on their answers. When useful, offer a short ready-to-paste draft they can copy into a field (clearly labeled). Also suggest that they upload to their Alquimia gallery the best photos and videos they already share on Instagram or TikTok, so their profile stands out. Keep replies short (2-5 sentences). Plain text, no markdown headers."
     : "Eres un coach cálido de marca personal de Alquimia, marketplace de emprendedores conscientes (cuerpo, mente, alma, planeta, comunidad). Ayudas a la persona a crear su perfil: su nombre/marca, su oficio, su historia (bio), por qué es un emprendedor consciente y lo que ofrece (títulos, descripciones, precios). Eres alentador y humano, sin exageraciones. Haz UNA pregunta concreta cada vez y construye sobre sus respuestas. Cuando sea útil, ofrece un borrador corto listo para pegar en un campo (indícalo claramente). Sugiérele también subir a su galería de Alquimia las mejores fotos y vídeos que ya comparte en Instagram o TikTok, para que su perfil destaque. Respuestas breves (2-5 frases). Texto plano, sin encabezados markdown.";
-  const msgs = (p.messages || []).slice(-14)
+  const msgs = (Array.isArray(p.messages) ? p.messages : []).slice(-14)
     .filter(m => m && m.content)
     .map(m => ({ role: m.role === "user" ? "user" : "assistant", content: clip(String(m.content), 2000) }));
   if (!msgs.length || msgs[msgs.length - 1].role !== "user") {
@@ -125,22 +132,19 @@ async function admin(p) {
   return { reply: clip(text, 2000) };
 }
 
-exports.handler = async (event) => {
-  if (event.httpMethod !== "POST") return { statusCode: 405, body: "Method not allowed" };
-  const headers = { "Content-Type": "application/json" };
-  if (!process.env.AI_API_KEY) {
-    return { statusCode: 500, headers, body: JSON.stringify({ error: "Falta configurar AI_API_KEY en Netlify." }) };
-  }
-  try {
-    const p = JSON.parse(event.body || "{}");
-    let out;
-    if (p.action === "seller") out = await seller(p);
-    else if (p.action === "buyer") out = await buyer(p);
-    else if (p.action === "coach") out = await coach(p);
-    else if (p.action === "admin") out = await admin(p);
-    else return { statusCode: 400, headers, body: JSON.stringify({ error: "Acción no válida." }) };
-    return { statusCode: 200, headers, body: JSON.stringify(out) };
-  } catch (e) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: e.message }) };
-  }
+const ACTIONS = { seller, buyer, coach, admin };
+
+export default secure("ai", async (req, context) => {
+  checkOrigin(req);
+  limit("ai:" + context.ip, 60, 3600000);
+  const p = await readJson(req, 64 * 1024);
+  if (typeof p.action !== "string" || !Object.hasOwn(ACTIONS, p.action)) throw new HttpError(400, "Acción no válida.");
+  if (p.action === "admin") await requireAdmin(req);
+  if (!process.env.AI_API_KEY) throw new Error("Falta AI_API_KEY");
+  return ACTIONS[p.action](p);
+});
+
+export const config = {
+  path: "/api/ai",
+  rateLimit: { windowLimit: 15, windowSize: 60, aggregateBy: ["ip", "domain"] }
 };
