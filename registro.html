@@ -165,6 +165,7 @@
 
     <form name="trabaja" method="POST" action="/registro.html" data-netlify="true" netlify-honeypot="bot-field" class="panel">
       <input type="hidden" name="form-name" value="trabaja">
+      <input type="hidden" name="idioma" value="es">
       <p hidden><label>No llenar: <input name="bot-field"></label></p>
       <div class="field"><label for="f-nombre">Tu nombre</label><input id="f-nombre" type="text" name="nombre" required maxlength="80" autocomplete="name"></div>
       <div class="field"><label for="f-marca">Marca o taller</label><input id="f-marca" type="text" name="marca" maxlength="80"></div>
@@ -176,7 +177,7 @@
       <div class="field"><label for="f-web">Instagram o web</label><input id="f-web" type="text" name="web" maxlength="200" placeholder="@tumarca o https://..."></div>
       <div class="field"><label for="f-msg">Cuéntanos de tus piezas</label><textarea id="f-msg" name="mensaje" rows="5" required maxlength="2000" placeholder="Qué haces, cómo lo haces y de dónde viene."></textarea></div>
       <button type="submit" class="btn btn-oro" style="width:100%;justify-content:center">Enviar mi propuesta</button>
-      <p class="form-ok" role="status" hidden>Gracias. Recibimos tu propuesta y te escribimos pronto.</p>
+      <p class="form-ok" role="status" hidden>Gracias. Recibimos tu propuesta. Te mandamos un correo de confirmación; si no lo ves, mira en spam.</p>
       <p class="avisame-priv">Usamos tus datos solo para responderte. <a href="privacidad.html">Política de privacidad</a></p>
       <p class="form-error" role="alert" hidden>No pudimos enviar tus datos. Inténtalo de nuevo en un momento.</p>
     </form>

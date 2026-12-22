@@ -81,7 +81,7 @@
     'Leemos cada mensaje. Si tu propuesta encaja, te escribimos para conocer tus piezas y acordar las condiciones.': "We read every message. If your proposal fits, we'll write to get to know your pieces and agree on terms.",
     'Marca o taller': 'Brand or workshop', 'País': 'Country', '¿Qué creas?': 'What do you make?', 'Instagram o web': 'Instagram or website', '@tumarca o https://...': '@yourbrand or https://...',
     'Cuéntanos de tus piezas': 'Tell us about your pieces', 'Qué haces, cómo lo haces y de dónde viene.': 'What you make, how you make it and where it comes from.',
-    'Enviar mi propuesta': 'Send my proposal', 'Gracias. Recibimos tu propuesta y te escribimos pronto.': "Thank you. We've received your proposal and will write to you soon.",
+    'Enviar mi propuesta': 'Send my proposal', 'Gracias. Recibimos tu propuesta. Te mandamos un correo de confirmación; si no lo ves, mira en spam.': 'Thank you. We received your proposal. We have sent you a confirmation email; if you do not see it, check your spam folder.',
 
     /* Contacto */
     'Hablemos': "Let's talk", '¿Tienes una pregunta o quieres ser parte de Alquimia? Escríbenos y te respondemos pronto.': "Do you have a question or want to be part of Alquimia? Write to us and we'll reply soon.",
