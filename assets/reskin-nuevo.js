@@ -27,14 +27,16 @@
   var PAIS =
     '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">' +
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg>';
-  var USER =
-    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">' +
-    '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg>';
+  var BOLSA =
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">' +
+    '<path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
 
   function activo(href) {
     var p = (location.pathname.split('/').pop() || 'index.html');
     return p === href ? ' class="active"' : '';
   }
+
+  var EN = window.I18N && window.I18N.lang === 'en';
 
   function build() {
     if (document.querySelector('header.nbar')) return; // no duplicar
@@ -44,8 +46,8 @@
       '<div class="naq">' +
         '<a class="nbrand" href="index.html">' + LOGO + '<b>ALQUIMIA SOY</b></a>' +
         '<nav class="nnav">' +
-          '<a href="marketplace.html"' + activo('marketplace.html') + '>Tienda</a>' +
-          '<a href="primer-paso.html"' + activo('primer-paso.html') + '>Primer Paso</a>' +
+          '<a href="marketplace.html"' + activo('marketplace.html') + '>' + (EN ? 'Shop' : 'Tienda') + '</a>' +
+          '<a href="primer-paso.html"' + activo('primer-paso.html') + '>' + (EN ? 'First Step' : 'Primer Paso') + '</a>' +
           '<a href="noticias.html"' + activo('noticias.html') + '>Blog</a>' +
         '</nav>' +
         '<div class="nright">' +
@@ -53,10 +55,10 @@
             '<button type="button" class="nsel nlang-t" aria-haspopup="true"><span id="nlangLabel">ES</span>' +
               '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 9l6 6 6-6"/></svg></button>' +
             '<div class="nlang-menu">' +
-              '<a data-l="es">Español</a><a data-l="en">English</a><a data-l="nl">Nederlands</a>' +
+              '<a data-l="es">Español</a><a data-l="en">English</a>' +
             '</div>' +
           '</div>' +
-          '<a class="navatar" href="registro.html" title="Tu perfil">' + USER + '</a>' +
+          '<a class="navatar" href="marketplace.html" title="' + (EN ? 'Shop' : 'Tienda') + '" aria-label="' + (EN ? 'Shop' : 'Tienda') + '">' + BOLSA + '</a>' +
         '</div>' +
       '</div>';
     document.body.insertBefore(bar, document.body.firstChild);

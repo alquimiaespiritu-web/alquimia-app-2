@@ -39,6 +39,7 @@
         'header.bar .bar-in,.nbar .naq{gap:8px}' +
         'header.bar .brand{gap:7px}header.bar .brand b{font-size:.95rem;letter-spacing:.05em}header.bar .brand .sello{width:30px;height:30px}' +
         'header.bar .bar-right{gap:7px}header.bar .selector{padding:5px 9px;font-size:.82rem}' +
+        '.nbar .naq{padding-left:14px;padding-right:14px}.nbar .nbrand{gap:7px}.nbar .nbrand b{font-size:.95rem;letter-spacing:.05em}.nbar .nsello{width:30px;height:30px}.nbar .nright{gap:7px}.nbar .nsel{padding:5px 9px;font-size:.82rem}.nbar .navatar{width:33px;height:33px}' +
         'header.bar .avatar,header.bar .avatar-nav{width:33px;height:33px}.mm-btn{padding:4px;margin-left:0}' +
       '}';
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);

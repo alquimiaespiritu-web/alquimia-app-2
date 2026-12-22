@@ -330,6 +330,16 @@
       el.classList.add('magia-oculto');
       io.observe(el);
     }
+    // Si la página salta a un ancla (#avisame…), muestra lo que quedó a la vista
+    function revisar() {
+      var ocultos = document.querySelectorAll('.magia-oculto');
+      for (var j = 0; j < ocultos.length; j++) {
+        var rr = ocultos[j].getBoundingClientRect();
+        if (rr.top < window.innerHeight && rr.bottom > 0) { ocultos[j].classList.add('magia-visible'); ocultos[j].classList.remove('magia-oculto'); io.unobserve(ocultos[j]); }
+      }
+    }
+    window.addEventListener('load', function () { setTimeout(revisar, 60); });
+    window.addEventListener('hashchange', function () { setTimeout(revisar, 60); });
   }
 
   /* ---------- 7. Tarjetas que se inclinan con una luz que sigue al ratón ---------- */

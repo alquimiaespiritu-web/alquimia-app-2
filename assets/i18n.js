@@ -31,7 +31,7 @@ window.I18N = (function () {
       "footer.privacy": "Política de Privacidad",
       "nav.contact": "Contacto",
       "footer.cookies": "Cookies",
-      "footer.legal": "Alquimia · Utrecht, Países Bajos · alquimiaespiritu@gmail.com · KvK y BTW: en registro",
+      "footer.legal": "Alquimia Soy · alquimiaespiritu@gmail.com",
       "cookie.aria": "Aviso de cookies",
       "cookie.text": "Usamos cookies y almacenamiento local propios para que la web funcione (idioma, sesión y carrito). No usamos cookies de publicidad ni de seguimiento de terceros.",
       "cookie.more": "Más información",
@@ -92,7 +92,7 @@ window.I18N = (function () {
       "ab.why.p2": "El nombre lo dice todo: la alquimia es el arte de transformar. Aquí transformamos propósito en impacto, y trabajo consciente en negocios prósperos. Por eso decimos que es el lugar donde el propósito se vuelve oro.",
       "ab.dim.eyebrow": "El corazón de Alquimia",
       "ab.dim.h": "Las cinco dimensiones",
-      "ab.dim.intro": "Todo en Alquimia gira alrededor de cinco formas de cuidado. Son la brújula de cada negocio que entra a la comunidad.",
+      "ab.dim.intro": "Todo en Alquimia gira alrededor de cinco formas de conexión. Son la brújula de cada negocio que entra a la comunidad.",
       "ab.dim.body.t": "Conexión con el cuerpo",
       "ab.dim.body.d": "Bienestar, salud, movimiento y nutrición: todo lo que ayuda a habitar el cuerpo con plenitud.",
       "ab.dim.mind.t": "Conexión con la mente",
@@ -695,7 +695,7 @@ window.I18N = (function () {
       "badge.featured": "Featured",
       "badge.ambassador": "Ambassador",
       "nav.langLabel": "NL",
-      "nav.langTitle": "Overschakelen naar Nederlands",
+      "nav.langTitle": "Cambiar a español",
       "nav.curTitle": "Change currency",
       "footer.slogan": "Where purpose turns to gold.",
       "footer.about": "About us",
@@ -703,7 +703,7 @@ window.I18N = (function () {
       "footer.privacy": "Privacy Policy",
       "nav.contact": "Contact",
       "footer.cookies": "Cookies",
-      "footer.legal": "Alquimia · Utrecht, Netherlands · alquimiaespiritu@gmail.com · KvK & BTW: registering",
+      "footer.legal": "Alquimia Soy · alquimiaespiritu@gmail.com",
       "cookie.aria": "Cookie notice",
       "cookie.text": "We use our own cookies and local storage to make the site work (language, session and cart). We don't use advertising or third-party tracking cookies.",
       "cookie.more": "Learn more",
@@ -764,7 +764,7 @@ window.I18N = (function () {
       "ab.why.p2": "The name says it all: alchemy is the art of transformation. Here we turn purpose into impact, and conscious work into thriving businesses. That's why we say it's the place where purpose turns to gold.",
       "ab.dim.eyebrow": "The heart of Alquimia",
       "ab.dim.h": "The five dimensions",
-      "ab.dim.intro": "Everything in Alquimia revolves around five kinds of care. They're the compass of every business that joins the community.",
+      "ab.dim.intro": "Everything in Alquimia revolves around five kinds of connection. They're the compass of every business that joins the community.",
       "ab.dim.body.t": "Connection with the body",
       "ab.dim.body.d": "Wellbeing, health, movement and nutrition: everything that helps you inhabit your body fully.",
       "ab.dim.mind.t": "Connection with the mind",
@@ -2022,7 +2022,8 @@ nl: {
   };
 
   let lang = localStorage.getItem("alq_lang");
-  if (lang !== "es" && lang !== "en" && lang !== "nl") lang = "es"; // por defecto español
+  if (lang === "nl") { lang = "en"; localStorage.setItem("alq_lang", lang); } // el neerlandés ya no se ofrece
+  if (lang !== "es" && lang !== "en") lang = "es"; // por defecto español
 
   function t(key, vars) {
     let s = (DICT[lang] && DICT[lang][key]);
@@ -2032,13 +2033,13 @@ nl: {
   }
 
   function set(l) {
-    if (l !== "es" && l !== "en" && l !== "nl") return;
+    if (l !== "es" && l !== "en") return;
     localStorage.setItem("alq_lang", l);
     location.reload();
   }
 
-  // Rota entre los tres idiomas: ES → EN → NL → ES
-  function toggle() { set(lang === "es" ? "en" : lang === "en" ? "nl" : "es"); }
+  // Cambia entre los dos idiomas: ES ↔ EN
+  function toggle() { set(lang === "es" ? "en" : "es"); }
 
   function applyStatic(root) {
     const scope = root || document;

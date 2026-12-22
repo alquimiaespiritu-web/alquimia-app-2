@@ -270,7 +270,7 @@
           '<button type="button" class="btn btn-amatista" id="t-anadir">Añadir al carrito</button></div>' +
           '<details open><summary>Cómo usarlo en tu ritual</summary><p>' + esc(p.r) + '</p></details>' +
           '<details><summary>Origen y creadora</summary><p>' + (p.ejemplo ? 'Aquí irá el nombre de la creadora, su país y cómo se hace la pieza.' : esc(p.origen || '')) + '</p></details>' +
-          '<details><summary>Envío</summary><p>Cada creadora prepara y envía tu pedido. Enviamos a Europa y Sudamérica; el costo y el plazo se calculan en el pago.</p></details>' +
+          '<details><summary>Envío</summary><p>Cada creadora prepara y envía tu pedido. Enviamos a España y otros países de Europa; el costo y el plazo se calculan en el pago.</p></details>' +
           '<p class="t-aviso">Productos para acompañar tus rituales según la tradición. No sustituyen ningún tratamiento médico ni prometen resultados.</p>' +
         '</div>' +
       '</div>' +
@@ -281,9 +281,31 @@
     root.querySelector('#t-anadir').addEventListener('click', function () { anadir(p.id, q); });
   }
 
+  /* ---------- Formularios (Netlify Forms): gracias sin salir de la página ---------- */
+  function formularios() {
+    document.querySelectorAll('input[name="form-name"]').forEach(function (i) {
+      var f = i.form, ok = f.querySelector('.form-ok'), mal = f.querySelector('.form-error');
+      if (!ok || !mal || !window.fetch) return; // sin esto, el formulario se envía de la forma normal
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var b = f.querySelector('[type=submit]'); b.disabled = true; ok.hidden = mal.hidden = true;
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); f.reset(); ok.hidden = false; })
+          .catch(function () { mal.hidden = false; })
+          .then(function () { b.disabled = false; });
+      });
+    });
+    // "Avísame cuando llegue" de cada categoría: deja marcada esa categoría en el newsletter
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-avisa]'); if (!a) return;
+      var c = document.querySelector('#avisame input[type=checkbox][value="' + a.dataset.avisa + '"]'); if (c) c.checked = true;
+    });
+  }
+
   /* ---------- Arranque ---------- */
   function iniciar() {
     botonCarrito();
+    formularios();
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-anadir]');
       if (b) { e.preventDefault(); anadir(b.dataset.anadir, 1); }

@@ -288,7 +288,6 @@
         <div class="dd-menu dd-right">
           <a href="#" data-lang="es">Español</a>
           <a href="#" data-lang="en">English</a>
-          <a href="#" data-lang="nl">Nederlands</a>
         </div>
       </div>
       <a class="avatar" href="registro.html" title="Tu perfil"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/></svg></a>
@@ -421,7 +420,7 @@
         <div class="num">3</div>
         <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5"/><line x1="12" y1="13" x2="12" y2="21"/></svg></div>
         <h3 data-i18n="paso3.h">Recíbela en casa</h3>
-        <p data-i18n="paso3.p">Cada creadora prepara y envía tu pedido, en Europa y Sudamérica.</p>
+        <p data-i18n="paso3.p">Cada creadora prepara y envía tu pedido, en España y otros países de Europa.</p>
       </div>
     </div>
   </div>
@@ -457,6 +456,37 @@
   </div>
 </section>
 
+<div class="aq">
+  <section class="avisame" id="avisame" aria-labelledby="avisame-t">
+    <div class="avisame-txt">
+      <span class="eyebrow">Comunidad Alquimia</span>
+      <h2 id="avisame-t">Únete a la <em>comunidad</em></h2>
+      <p>Déjanos tu correo y sé de las primeras en conocer la tienda.</p>
+      <ul class="avisame-lista">
+        <li>Te avisamos cuando abra la tienda y puedas crear tu cuenta</li>
+        <li>Descuentos para quienes son parte de la comunidad</li>
+        <li>Ideas para tus rituales y novedades de Alquimia Soy</li>
+      </ul>
+    </div>
+    <form name="newsletter" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" class="avisame-form">
+      <input type="hidden" name="form-name" value="newsletter">
+      <input type="hidden" name="idioma" value="es">
+      <input type="hidden" name="origen" value="portada">
+      <p hidden><label>No llenar: <input name="bot-field"></label></p>
+      <div class="dos">
+        <div class="campo"><label for="a-nombre">Tu nombre <span>(opcional)</span></label><input id="a-nombre" type="text" name="nombre" maxlength="80" autocomplete="given-name"></div>
+        <div class="campo"><label for="a-email">Correo</label><input id="a-email" type="email" name="email" required maxlength="120" autocomplete="email"></div>
+      </div>
+      <fieldset class="campo"><legend>¿Qué te interesa?</legend><div class="opcs"><label class="opc"><input type="checkbox" name="intereses[]" value="cuencos"><span>Cuencos e instrumentos</span></label><label class="opc"><input type="checkbox" name="intereses[]" value="piedras"><span>Piedras y joyería</span></label><label class="opc"><input type="checkbox" name="intereses[]" value="tarot"><span>Tarot y oráculos</span></label><label class="opc"><input type="checkbox" name="intereses[]" value="libros"><span>Libros</span></label><label class="opc"><input type="checkbox" name="intereses[]" value="arte"><span>Arte</span></label><label class="opc"><input type="checkbox" name="intereses[]" value="hierbas"><span>Hierbas y sahumerios</span></label></div></fieldset>
+      <label class="acepto"><input type="checkbox" name="acepto" value="si" required><span>Quiero recibir por correo novedades y descuentos de Alquimia Soy. Puedo darme de baja cuando quiera.</span></label>
+      <button type="submit" class="btn btn-amatista">Unirme</button>
+      <p class="avisame-priv">Solo usamos tu correo para escribirte sobre Alquimia Soy. <a href="privacidad.html">Política de privacidad</a></p>
+      <p class="form-ok" role="status" hidden>Gracias por unirte. Te escribimos en cuanto haya novedades.</p>
+      <p class="form-error" role="alert" hidden>No pudimos enviar tus datos. Inténtalo de nuevo en un momento.</p>
+    </form>
+  </section>
+</div>
+
 <section class="cierre">
   <div class="aq">
     <div class="breathe"><svg class="sello"><use href="#sello"/></svg></div>
@@ -481,6 +511,7 @@
         <a href="noticias.html" data-i18n="nav.blog">Blog</a>
         <a href="contacto.html" data-i18n="foot.contacto">Contacto</a>
         <a href="registro.html" data-i18n="foot.trabaja">Trabaja con Alquimia</a>
+        <a href="privacidad.html" data-i18n="foot.privacidad">Privacidad</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -520,13 +551,13 @@
       "rec.eyebrow":"Cómo funciona","rec.title":"De tu intención a tu casa","rec.sub":"Tres pasos sencillos.",
       "paso1.h":"Elige tu intención","paso1.p":"Limpieza, protección, calma… El Primer Paso te muestra qué herramientas acompañan tu ritual.",
       "paso2.h":"Encuentra tu pieza","paso2.p":"Productos elegidos uno a uno, de creadores reales y con su origen claro.",
-      "paso3.h":"Recíbela en casa","paso3.p":"Cada creadora prepara y envía tu pedido, en Europa y Sudamérica.",
+      "paso3.h":"Recíbela en casa","paso3.p":"Cada creadora prepara y envía tu pedido, en España y otros países de Europa.",
       "alq.title":"Detrás de cada pieza hay una persona","alq.p":"Artesanas, talleres y marcas de Latinoamérica y Europa que trabajan con intención y respeto por la tradición.","alq.btn":"Trabaja con Alquimia",
       "tipo.artesanas":"Artesanas","tipo.talleres":"Talleres","tipo.marcas":"Marcas conscientes","tipo.artistas":"Artistas y autoras",
       "hon.eyebrow":"Nuestro sello","hon.title":"La honestidad es el diferencial","hon.p":"Preferimos empezar con pocas creadoras y conocerlas bien. Aquí solo verás personas y productos reales.",
       "val1":"Creadoras y productos reales","val2":"Origen claro de cada pieza","val3":"Sin promesas milagrosas",
       "cierre.title":"Todo ritual empieza <em>por ti.</em>","cierre.p":"Elige tu intención y encuentra lo que la acompaña.","cierre.btn":"Elegir mi intención",
-      "foot.lema":"Transformar propósito en impacto","foot.contacto":"Contacto","foot.trabaja":"Trabaja con Alquimia",
+      "foot.lema":"Transformar propósito en impacto","foot.contacto":"Contacto","foot.trabaja":"Trabaja con Alquimia","foot.privacidad":"Privacidad",
       "foot.puente":"Puente entre Latinoamérica y Europa","foot.pilares":"Cuerpo · Mente · Alma · Tierra · Comunidad",
       "pilares":[["Cuerpo","conexión con el cuerpo","sym-left"],["Mente","conexión con la mente","sym-eye"],["Alma","conexión con el alma","sym-soul"],["Tierra","conexión con la tierra","sym-right"],["Comunidad","conexión con la comunidad","sym-tri"]]
     },
@@ -549,44 +580,15 @@
       "rec.eyebrow":"How it works","rec.title":"From your intention to your home","rec.sub":"Three simple steps.",
       "paso1.h":"Choose your intention","paso1.p":"Cleansing, protection, calm… The First Step shows you which tools go with your ritual.",
       "paso2.h":"Find your piece","paso2.p":"Products chosen one by one, from real makers, with a clear origin.",
-      "paso3.h":"Receive it at home","paso3.p":"Each maker prepares and ships your order, in Europe and South America.",
+      "paso3.h":"Receive it at home","paso3.p":"Each maker prepares and ships your order, in Spain and other European countries.",
       "alq.title":"Behind every piece there is a person","alq.p":"Artisans, workshops and brands from Latin America and Europe who work with intention and respect for tradition.","alq.btn":"Work with Alquimia",
       "tipo.artesanas":"Artisans","tipo.talleres":"Workshops","tipo.marcas":"Conscious brands","tipo.artistas":"Artists and authors",
       "hon.eyebrow":"Our seal","hon.title":"Honesty is the difference","hon.p":"We would rather start with a few makers and get to know them well. You will only see real people and products here.",
       "val1":"Real makers and products","val2":"Clear origin for every piece","val3":"No miracle promises",
       "cierre.title":"Every ritual starts <em>with you.</em>","cierre.p":"Choose your intention and find what goes with it.","cierre.btn":"Choose my intention",
-      "foot.lema":"Turning purpose into impact","foot.contacto":"Contact","foot.trabaja":"Work with Alquimia",
+      "foot.lema":"Turning purpose into impact","foot.contacto":"Contact","foot.trabaja":"Work with Alquimia","foot.privacidad":"Privacy",
       "foot.puente":"A bridge between Latin America and Europe","foot.pilares":"Body · Mind · Soul · Earth · Community",
       "pilares":[["Body","connection with the body","sym-left"],["Mind","connection with the mind","sym-eye"],["Soul","connection with the soul","sym-soul"],["Earth","connection with the earth","sym-right"],["Community","connection with the community","sym-tri"]]
-    },
-    nl:{
-      "nav.tienda":"Winkel","nav.primerpaso":"Eerste Stap","nav.creadores":"Makers","nav.blog":"Blog",
-      "dd.categorias":"Categorieën","dd.vertienda":"Bekijk de hele winkel",
-      "hero.eyebrow":"Esoterische winkel",
-      "hero.h1":"Hulpmiddelen voor je ritueel,<br><em>met intentie gekozen.</em>",
-      "hero.lede":"Tibetaanse klankschalen, rituele instrumenten, stenen en sieraden, tarot, boeken, kunst, kruiden en rookwerk van makers uit Latijns-Amerika en Europa.",
-      "pp.label":"Met welke intentie kom je vandaag?","pp.note":"Kies er een en we laten zien wat bij je ritueel past","pp.btn":"Ontdek de winkel",
-      "int.limpieza":"Reiniging","int.proteccion":"Bescherming","int.abundancia":"Overvloed","int.amor":"Zelfliefde","int.caminos":"Wegen openen","int.calma":"Rust",
-      "cats.eyebrow":"De winkel","cats.title":"Wat je vindt","cats.sub":"Zes wegen voor je praktijk. Elk stuk draagt het symbool van de pijler waar het bij hoort.","cats.btn":"Bekijk de hele winkel",
-      "cat.cuencos.h":"Klankschalen en rituele instrumenten","cat.cuencos.f":"Wat klinkt en trilt","cat.cuencos.p":"Tibetaanse klankschalen, belletjes, trommels, rammelaars en stemvorken",
-      "cat.piedras.h":"Stenen en sieraden","cat.piedras.f":"Wat je bij je draagt","cat.piedras.p":"Kwarts, mineralen, armbanden, kettingen en pendels",
-      "cat.tarot.h":"Tarot en orakels","cat.tarot.f":"Wat je helpt naar binnen te kijken","cat.tarot.p":"Tarotkaarten, orakelkaarten, runen en leesdoeken",
-      "cat.libros.h":"Boeken","cat.libros.f":"Wat helderheid geeft","cat.libros.p":"Tarot, astrologie, rituelen, planten en persoonlijke groei",
-      "cat.arte.h":"Kunst","cat.arte.f":"Wat ons verbindt","cat.arte.p":"Schilderijen, illustraties, textiel en unieke stukken",
-      "cat.hierbas.h":"Kruiden en rookwerk","cat.hierbas.f":"Wat uit de aarde komt","cat.hierbas.p":"Rookbundels, copal, wierook, harsen en kruiden voor baden",
-      "pilar.cuerpo":"Lichaam","pilar.mente":"Geest","pilar.alma":"Ziel","pilar.planeta":"Aarde","pilar.comunidad":"Gemeenschap",
-      "rec.eyebrow":"Hoe het werkt","rec.title":"Van je intentie naar je huis","rec.sub":"Drie eenvoudige stappen.",
-      "paso1.h":"Kies je intentie","paso1.p":"Reiniging, bescherming, rust… De Eerste Stap laat zien welke hulpmiddelen bij je ritueel passen.",
-      "paso2.h":"Vind jouw stuk","paso2.p":"Producten één voor één gekozen, van echte makers en met een duidelijke herkomst.",
-      "paso3.h":"Ontvang het thuis","paso3.p":"Elke maker bereidt en verstuurt je bestelling, in Europa en Zuid-Amerika.",
-      "alq.title":"Achter elk stuk staat een mens","alq.p":"Ambachtslieden, ateliers en merken uit Latijns-Amerika en Europa die werken met intentie en respect voor traditie.","alq.btn":"Werk met Alquimia",
-      "tipo.artesanas":"Ambachtslieden","tipo.talleres":"Ateliers","tipo.marcas":"Bewuste merken","tipo.artistas":"Kunstenaars en auteurs",
-      "hon.eyebrow":"Ons zegel","hon.title":"Eerlijkheid is het verschil","hon.p":"We beginnen liever met een paar makers die we goed leren kennen. Je ziet hier alleen echte mensen en producten.",
-      "val1":"Echte makers en producten","val2":"Duidelijke herkomst van elk stuk","val3":"Geen wonderbeloftes",
-      "cierre.title":"Elk ritueel begint <em>bij jou.</em>","cierre.p":"Kies je intentie en vind wat erbij past.","cierre.btn":"Kies mijn intentie",
-      "foot.lema":"Doel omzetten in impact","foot.contacto":"Contact","foot.trabaja":"Werk met Alquimia",
-      "foot.puente":"Een brug tussen Latijns-Amerika en Europa","foot.pilares":"Lichaam · Geest · Ziel · Aarde · Gemeenschap",
-      "pilares":[["Lichaam","verbinding met het lichaam","sym-left"],["Geest","verbinding met de geest","sym-eye"],["Ziel","verbinding met de ziel","sym-soul"],["Aarde","verbinding met de aarde","sym-right"],["Gemeenschap","verbinding met de gemeenschap","sym-tri"]]
     }
   };
   var cur='es';
@@ -603,10 +605,11 @@
   }
   if(pn){pn.style.transition=ps.style.transition='opacity .26s ease';
     setInterval(function(){pi++;pn.style.opacity=0;ps.style.opacity=0;setTimeout(function(){renderPilar();pn.style.opacity=1;ps.style.opacity=1;},260);},2600);}
-  document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();applyLang(a.getAttribute('data-lang'));document.querySelectorAll('.dd.open').forEach(function(o){o.classList.remove('open');});});});
+  document.querySelectorAll('[data-lang]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var l=a.getAttribute('data-lang');try{localStorage.setItem('alq_lang',l);}catch(er){}location.reload();document.querySelectorAll('.dd.open').forEach(function(o){o.classList.remove('open');});});});
   document.querySelectorAll('[data-dd]').forEach(function(t){t.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var dd=t.closest('.dd');var open=dd.classList.contains('open');document.querySelectorAll('.dd.open').forEach(function(o){o.classList.remove('open');});if(!open)dd.classList.add('open');});});
   document.addEventListener('click',function(){document.querySelectorAll('.dd.open').forEach(function(o){o.classList.remove('open');});});
-  applyLang('es');
+  var guardado='es';try{var g=localStorage.getItem('alq_lang');guardado=(g==='en'||g==='nl')?'en':'es';}catch(e){}
+  applyLang(guardado);
 
 </script>
 
@@ -614,5 +617,6 @@
 
 <script src="assets/magia.js" defer></script>
 <script src="assets/tienda.js" defer></script>
+<script src="assets/idioma.js" defer></script>
 </body>
 </html>

@@ -158,12 +158,12 @@
         <li>Piezas hechas con intención y respeto por la tradición</li>
         <li>Origen claro: quién la hace, dónde y con qué</li>
         <li>Sin promesas milagrosas ni curas</li>
-        <li>Capacidad de enviar a Europa o Sudamérica</li>
+        <li>Capacidad de enviar a España y otros países de Europa</li>
       </ul>
       <p class="nota">Leemos cada mensaje. Si tu propuesta encaja, te escribimos para conocer tus piezas y acordar las condiciones.</p>
     </div>
 
-    <form name="trabaja" method="POST" action="/registro.html?enviado=1" data-netlify="true" netlify-honeypot="bot-field" class="panel">
+    <form name="trabaja" method="POST" action="/registro.html" data-netlify="true" netlify-honeypot="bot-field" class="panel">
       <input type="hidden" name="form-name" value="trabaja">
       <p hidden><label>No llenar: <input name="bot-field"></label></p>
       <div class="field"><label for="f-nombre">Tu nombre</label><input id="f-nombre" type="text" name="nombre" required maxlength="80" autocomplete="name"></div>
@@ -172,18 +172,17 @@
         <div class="field"><label for="f-email">Correo</label><input id="f-email" type="email" name="email" required maxlength="120" autocomplete="email"></div>
         <div class="field"><label for="f-pais">País</label><input id="f-pais" type="text" name="pais" required maxlength="60" autocomplete="country-name"></div>
       </div>
-      <fieldset class="field"><legend>¿Qué creas?</legend><div class="opcs"><label class="opc"><input type="checkbox" name="categorias" value="cuencos"><span>Cuencos e instrumentos rituales</span></label><label class="opc"><input type="checkbox" name="categorias" value="piedras"><span>Piedras y joyería</span></label><label class="opc"><input type="checkbox" name="categorias" value="tarot"><span>Tarot y oráculos</span></label><label class="opc"><input type="checkbox" name="categorias" value="libros"><span>Libros</span></label><label class="opc"><input type="checkbox" name="categorias" value="arte"><span>Arte</span></label><label class="opc"><input type="checkbox" name="categorias" value="hierbas"><span>Hierbas y sahumerios</span></label></div></fieldset>
+      <fieldset class="field"><legend>¿Qué creas?</legend><div class="opcs"><label class="opc"><input type="checkbox" name="categorias[]" value="cuencos"><span>Cuencos e instrumentos rituales</span></label><label class="opc"><input type="checkbox" name="categorias[]" value="piedras"><span>Piedras y joyería</span></label><label class="opc"><input type="checkbox" name="categorias[]" value="tarot"><span>Tarot y oráculos</span></label><label class="opc"><input type="checkbox" name="categorias[]" value="libros"><span>Libros</span></label><label class="opc"><input type="checkbox" name="categorias[]" value="arte"><span>Arte</span></label><label class="opc"><input type="checkbox" name="categorias[]" value="hierbas"><span>Hierbas y sahumerios</span></label></div></fieldset>
       <div class="field"><label for="f-web">Instagram o web</label><input id="f-web" type="text" name="web" maxlength="200" placeholder="@tumarca o https://..."></div>
       <div class="field"><label for="f-msg">Cuéntanos de tus piezas</label><textarea id="f-msg" name="mensaje" rows="5" required maxlength="2000" placeholder="Qué haces, cómo lo haces y de dónde viene."></textarea></div>
       <button type="submit" class="btn btn-oro" style="width:100%;justify-content:center">Enviar mi propuesta</button>
-      <p class="ok" id="f-ok" hidden>Gracias. Recibimos tu propuesta y te escribimos pronto.</p>
+      <p class="form-ok" role="status" hidden>Gracias. Recibimos tu propuesta y te escribimos pronto.</p>
+      <p class="avisame-priv">Usamos tus datos solo para responderte. <a href="privacidad.html">Política de privacidad</a></p>
+      <p class="form-error" role="alert" hidden>No pudimos enviar tus datos. Inténtalo de nuevo en un momento.</p>
     </form>
   </div>
 </div>
 
-<script>
-  if (new URLSearchParams(location.search).get('enviado')) { var ok=document.getElementById('f-ok'); if (ok) { ok.hidden=false; ok.scrollIntoView({block:'center'}); } }
-</script>
 
 <footer>
   <div class="aq foot">
@@ -196,5 +195,6 @@
 
 <script src="assets/magia.js" defer></script>
 <script src="assets/tienda.js" defer></script>
+<script src="assets/idioma.js" defer></script>
 </body>
 </html>
