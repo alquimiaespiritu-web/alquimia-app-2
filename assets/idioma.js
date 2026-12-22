@@ -69,7 +69,7 @@
     'Tu nombre': 'Your name', '(opcional)': '(optional)', 'Correo': 'Email', '¿Qué te interesa?': 'What are you interested in?',
     'Quiero recibir por correo novedades y descuentos de Alquimia Soy. Puedo darme de baja cuando quiera.': 'I want to receive news and discounts from Alquimia Soy by email. I can unsubscribe at any time.',
     'Unirme': 'Join', 'Solo usamos tu correo para escribirte sobre Alquimia Soy.': 'We only use your email to write to you about Alquimia Soy.',
-    'Gracias por unirte. Te escribimos en cuanto haya novedades.': "Thank you for joining. We'll write to you as soon as there is news.",
+    'Gracias por unirte. Te mandamos un correo de bienvenida; si no lo ves, mira en spam.': 'Thank you for joining. We have sent you a welcome email; if you do not see it, check your spam folder.',
     'No pudimos enviar tus datos. Inténtalo de nuevo en un momento.': "We couldn't send your details. Please try again in a moment.",
     'Usamos tus datos solo para responderte.': 'We only use your details to reply to you.',
 
